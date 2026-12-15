@@ -109,6 +109,15 @@ nav.bottomnav a{flex:1;text-align:center;color:#cfe0f2;text-decoration:none;padd
 nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
 @media(min-width:900px){nav.bottomnav{display:none}}
 .err{color:#ffd166}
+.socialbar{max-width:1280px;margin:auto;padding:0 16px 12px;display:flex;gap:10px;flex-wrap:wrap}
+.socialbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;
+  padding:12px 18px;border-radius:12px;line-height:1.25;min-height:48px;transition:transform .15s,box-shadow .15s}
+.socialbtn.yt{background:linear-gradient(135deg,#ff2e2e,#c40000);color:#fff;box-shadow:0 6px 18px rgba(255,46,46,.35)}
+.socialbtn.wa{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+.socialbtn:hover{transform:translateY(-1px)}
+.socialbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer .socialbar{padding:0 0 14px}
+@media(max-width:640px){.socialbtn{flex:1 1 100%;justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -128,6 +137,10 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <div class="price" id="price">Loading…</div>
       <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
     </div>
+  </div>
+  <div class="socialbar">
+    <a class="socialbtn yt" href="https://youtube.com/@guardeerfree" target="_blank" rel="noopener">▶ YouTube par Seekhein — Guardeer Courses</a>
+    <a class="socialbtn wa" href="#" onclick="return false" aria-disabled="true" title="WhatsApp community link jald aa raha hai">💬 WhatsApp Community (link jald aa raha hai)</a>
   </div>
 </header>
 
@@ -246,6 +259,10 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
 </main>
 
 <footer>
+  <div class="socialbar">
+    <a class="socialbtn yt" href="https://youtube.com/@guardeerfree" target="_blank" rel="noopener">▶ YouTube par Seekhein — Guardeer Courses</a>
+    <a class="socialbtn wa" href="#" onclick="return false" aria-disabled="true" title="WhatsApp community link jald aa raha hai">💬 WhatsApp Community (link jald aa raha hai)</a>
+  </div>
   <p class="warn">⚠️ Risk warning: Trading mein nuqsan ka khatra hota hai. Ye website sirf educational analysis ke liye hai, financial advice nahi, aur profit ki koi guarantee nahi.</p>
   <p>Star Trading Zone ka design original hai. Live chart TradingView ke official free widget se aata hai. Order-flow data free public gold-backed PAXG market orders aur order book se liya jata hai — broker ka asal forex footprint paid feed hota hai, is liye levels ko guide samjhein, exact broker data nahi. Data har 5 second mein refresh hota hai.</p>
 </footer>
