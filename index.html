@@ -53,11 +53,30 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#040a1
 button{background:var(--btn);color:#fff;border:1px solid var(--btnline);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
 button:hover{border-color:var(--gold)}
 button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
-.chartrow{display:flex;gap:8px}
+.chartrow{display:flex;gap:8px;align-items:stretch}
 .toolsbar{display:flex;flex-direction:column;gap:6px}
 .toolsbar button{padding:8px 9px;font-size:15px;line-height:1}
 #tvchart{flex:1;min-width:0;height:72vh;min-height:560px;max-height:920px;border-radius:12px;overflow:hidden;background:#040a16}
-@media(max-width:640px){#tvchart{height:68vh;min-height:520px}.toolsbar{display:none}main{padding:8px 8px 8px}#chart-sec{padding:10px}}
+.indpanel{width:182px;flex:0 0 182px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.indhead{font-weight:800;font-size:15px}
+.indnote{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+#indtoggles{display:flex;flex-direction:column;gap:7px}
+.indbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;padding:9px 11px;font-size:13.5px}
+.indbtn .pill{font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 7px;border-radius:999px;background:var(--line2);color:var(--muted);flex:0 0 auto}
+.indbtn.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.indbtn.on .pill{background:#1a1400;color:var(--gold)}
+#indclear{font-size:13px;padding:8px 10px}
+#indstatus{font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:640px){
+  #tvchart{height:68vh;min-height:520px;width:100%}
+  .toolsbar{display:none}
+  main{padding:8px 8px 8px}
+  #chart-sec{padding:10px}
+  .chartrow{flex-direction:column}
+  .indpanel{width:auto;flex:none}
+  #indtoggles{flex-direction:row;flex-wrap:wrap}
+  .indbtn{width:auto;flex:1 1 30%;min-width:104px}
+}
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gauge{text-align:center;background:var(--panel2);border-radius:14px;padding:14px 8px}
 .ring{width:112px;height:112px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900}
@@ -122,8 +141,15 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
+        <aside class="indpanel" aria-label="Indicator options">
+          <div class="indhead">📊 Indicators</div>
+          <p class="indnote">Chart saaf load hota hai. Jo indicator chahiye, click karke apply karein — dobara click se hat jayega.</p>
+          <div id="indtoggles"></div>
+          <button id="indclear" type="button">🧹 Sab off — Clean chart</button>
+          <div id="indstatus" role="status">Chart clean hai — koi indicator apply nahi.</div>
+        </aside>
       </div>
-      <p class="hint">Drawing tools, indicators aur timeframes chart ke andar available hain. Upar se symbol aur timeframe badlein.</p>
+      <p class="hint">Drawing tools chart ke andar available hain. Upar se symbol aur timeframe badlein, side panel se indicators jab dil kare apply karein.</p>
     </section>
     <div class="hero wide" style="grid-column:1/-1">
       <h1 style="font-size:clamp(22px,3.5vw,32px)">Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
@@ -522,6 +548,30 @@ setInterval(killzone,30000);
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 var tvSymbol='OANDA:XAUUSD',tvInterval='15';
+/* Indicators default sab OFF — chart clean load hota hai.
+   Side panel se toggle click karne par hi apply hota hai. */
+var INDICATORS=[
+  ['EMA','STD;EMA'],
+  ['RSI','STD;RSI'],
+  ['MACD','STD;MACD'],
+  ['VWAP','STD;VWAP'],
+  ['Volume','STD;Volume'],
+  ['Bollinger Bands','STD;Bollinger_Bands'],
+  ['Stochastic','STD;Stochastic'],
+  ['ATR','STD;ATR']
+];
+var tvStudiesOn={};
+function selectedStudies(){
+  return INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
+    .map(function(ind){return ind[1];});
+}
+function updateIndStatus(){
+  var names=INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
+    .map(function(ind){return ind[0];});
+  document.getElementById('indstatus').textContent=names.length
+    ? 'Apply hai: '+names.join(', ')
+    : 'Chart clean hai — koi indicator apply nahi.';
+}
 function loadTV(){
   try{
     document.getElementById('tvchart').innerHTML='';
@@ -529,13 +579,45 @@ function loadTV(){
       container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
       timezone:'Asia/Karachi',theme:'dark',style:'1',locale:'en',
       allow_symbol_change:true,
-      studies:['STD;EMA','STD;RSI','STD;MACD','STD;VWAP','STD;Volume'],
+      studies:selectedStudies(),
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
     });
   }catch(e){
     document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart load nahi hua — internet check karke page refresh karein.</div>';
   }
 }
+(function buildIndToggles(){
+  var box=document.getElementById('indtoggles');
+  INDICATORS.forEach(function(ind){
+    var name=ind[0],id=ind[1];
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='indbtn';
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span>'+name+'</span><span class="pill">OFF</span>';
+    b.addEventListener('click',function(){
+      tvStudiesOn[id]=!tvStudiesOn[id];
+      b.classList.toggle('on',!!tvStudiesOn[id]);
+      b.setAttribute('aria-pressed',tvStudiesOn[id]?'true':'false');
+      b.querySelector('.pill').textContent=tvStudiesOn[id]?'ON':'OFF';
+      updateIndStatus();
+      loadTV();
+    });
+    box.appendChild(b);
+  });
+  document.getElementById('indclear').addEventListener('click',function(){
+    if(!selectedStudies().length)return;
+    tvStudiesOn={};
+    Array.prototype.forEach.call(box.children,function(b){
+      b.classList.remove('on');
+      b.setAttribute('aria-pressed','false');
+      b.querySelector('.pill').textContent='OFF';
+    });
+    updateIndStatus();
+    loadTV();
+  });
+  updateIndStatus();
+})();
 function chipGroup(elId,items,onPick,initial){
   var box=document.getElementById(elId);
   items.forEach(function(item,idx){
