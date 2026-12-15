@@ -5,8 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Star Trading Zone — Gold XAUUSD SMC/ICT Order Flow</title>
-<meta name="description" content="Star Trading Zone: live Gold XAUUSD chart, order book heatmap, volume footprint, delta, buying/selling pressure aur SMC/ICT setup engine.">
+<title>Star Trading Charts — Free Live XAUUSD Gold Chart, Forex Charts &amp; Order Flow</title>
+<meta name="description" content="Star Trading Charts by Star Trading Zone: free live trading charts — XAUUSD gold chart, forex charts (EUR/USD, GBP/USD), BTC, oil and indices — plus order flow, volume footprint, delta, liquidity heatmap and an SMC/ICT setup engine. No sign-up.">
+<meta name="keywords" content="free trading charts, live gold chart, XAUUSD chart, forex charts, gold price chart, order flow, volume footprint, delta, liquidity heatmap, SMC, ICT, smart money concepts, EURUSD chart, BTC chart, trading charts online">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Star Trading Zone">
+<link rel="canonical" href="https://startradingzone.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="Star Trading Charts — Free Live XAUUSD Gold Chart, Forex Charts &amp; Order Flow">
+<meta property="og:description" content="Free live trading charts: gold XAUUSD, forex majors, BTC, oil, US100 &amp; US30 — with order flow, volume footprint, delta and SMC/ICT setups.">
+<meta property="og:url" content="https://startradingzone.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Star Trading Charts — Free Live XAUUSD Gold Chart &amp; Forex Charts">
+<meta name="twitter:description" content="Free live trading charts with order flow, volume footprint, delta, liquidity heatmap and SMC/ICT setup engine.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Star Trading Charts","alternateName":"Star Trading Zone","url":"https://startradingzone.github.io/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free live trading charts — XAUUSD gold chart, forex charts, BTC, oil and indices — with order flow, volume footprint, delta, liquidity heatmap and an SMC/ICT setup engine.","inLanguage":"en"}
+</script>
 <style>
 :root{
   --bg:#050d1d; --panel:#0b1c36; --panel2:#081426; --line:#1d3d6b; --line2:#17345c;
@@ -152,14 +167,21 @@ footer .socialbar{padding:0 0 12px}
 @media(max-width:640px){
   .socialbtn{font-size:13px;padding:7px 12px;min-height:34px}
 }
+.langbar{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.langbar .globe{font-size:15px}
+#google_translate_element .goog-te-gadget{font-size:0;color:transparent}
+#google_translate_element .goog-te-combo{background:var(--btn);color:#fff;border:1px solid var(--btnline);
+  border-radius:999px;padding:7px 10px;font-size:13px;font-weight:600;min-height:34px;cursor:pointer;max-width:170px}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
 </style>
 </head>
 <body>
 <header>
   <div class="hwrap">
     <div>
-      <div class="logo">⭐ STAR <span>TRADING ZONE</span></div>
-      <div class="sub">Gold XAUUSD • SMC/ICT • Order Flow</div>
+      <div class="logo">⭐ STAR <span>TRADING CHARTS</span></div>
+      <div class="sub">by Star Trading Zone • Gold XAUUSD • SMC/ICT • Order Flow</div>
     </div>
     <nav class="topnav" aria-label="Sections">
       <a href="#chart-sec">Live Chart</a>
@@ -176,7 +198,8 @@ footer .socialbar{padding:0 0 12px}
     <a class="socialbtn yt" href="https://youtube.com/@guardeerfree" target="_blank" rel="noopener">▶ YouTube Channel</a>
     <a class="socialbtn wa" href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" target="_blank" rel="noopener">💬 WhatsApp Community</a>
     <a class="socialbtn apk" href="https://startradingzone.github.io/Star-Trading-Zone.apk" download>📱 Download APK</a>
-    <p class="apknote">Android ke liye — install karte waqt 'Install unknown apps' allow karna pad sakta hai.</p>
+    <span class="langbar"><span class="globe" aria-hidden="true">🌐</span><span id="google_translate_element" aria-label="Choose your language"></span></span>
+    <p class="apknote">For Android — you may need to allow 'Install unknown apps' while installing. Use the 🌐 language menu to read this site in Urdu, Hindi, Arabic, Spanish and many more languages.</p>
   </div>
 </header>
 
@@ -189,8 +212,8 @@ footer .socialbar{padding:0 0 12px}
         <form class="symbolsearch" id="symbolSearch">
           <label class="sr-only" for="symbolInput">Symbol search</label>
           <span class="searchicon" aria-hidden="true">⌕</span>
-          <input id="symbolInput" type="search" placeholder="Symbol likhein — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button type="submit">Chart kholein</button>
+          <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit">Open Chart</button>
         </form>
         <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
         <div class="toolgrid">
@@ -203,24 +226,24 @@ footer .socialbar{padding:0 0 12px}
             <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
           </div>
         </div>
-        <div class="symbolstatus" id="symbolStatus" role="status">Abhi chart: <b>OANDA:XAUUSD</b> • Sirf symbol likhne par OANDA feed khulega; crypto ke liye BINANCE:BTCUSDT jaisa full symbol likhein.</div>
+        <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>OANDA:XAUUSD</b> • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.</div>
       </div>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
         <aside class="indpanel" aria-label="Indicator options">
           <div class="indhead">📊 Indicators</div>
-          <p class="indnote">Chart saaf load hota hai. Jo indicator chahiye, click karke apply karein — dobara click se hat jayega.</p>
+          <p class="indnote">The chart loads clean. Click any indicator to apply it — click again to remove it.</p>
           <div id="indtoggles"></div>
-          <button id="indclear" type="button">🧹 Sab off — Clean chart</button>
-          <div id="indstatus" role="status">Chart clean hai — koi indicator apply nahi.</div>
+          <button id="indclear" type="button">🧹 All off — Clean chart</button>
+          <div id="indstatus" role="status">Clean chart — no indicators applied.</div>
         </aside>
       </div>
-      <p class="hint">Drawing tools chart ke andar available hain. Upar watchlist ya search se symbol, timeframe aur chart type badlein; side panel se indicators jab dil kare apply karein. Chart ka symbol badalne par neeche wala order-flow Gold par hi rehta hai.</p>
+      <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Changing the chart symbol does not affect the gold order flow below.</p>
     </section>
     <div class="hero wide" style="grid-column:1/-1">
-      <h1 style="font-size:clamp(22px,3.5vw,32px)">Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
-      <p>Upar OANDA ka live chart hai. Neeche liquidity heatmap, volume footprint, delta aur buying/selling pressure — SMC/ICT setup engine ke saath. Market orders dekh kar samjhein ke bare players kis taraf hain.</p>
+      <h1 style="font-size:clamp(22px,3.5vw,32px)">Free live <span class="gold">gold (XAUUSD) trading charts</span> &amp; order flow, on one screen</h1>
+      <p>Above is the live OANDA chart. Below: liquidity heatmap, volume footprint, delta and buying/selling pressure with an SMC/ICT setup engine — watch real market orders to see which side the big players are on. Free forex charts for EUR/USD, GBP/USD, USD/JPY and more, plus BTC, oil, US100 and US30.</p>
     </div>
 
     <section class="card wide" id="setup">
@@ -229,12 +252,12 @@ footer .socialbar{padding:0 0 12px}
       <div class="bar"><i id="scorebar"></i></div>
       <p class="muted" id="score" style="margin:8px 0 0"></p>
       <div id="plan"></div>
-      <p class="hint">Score bias, premium/discount zone, killzone timing, delta aur pressure ko mila kar banta hai. Ye educational analysis hai — trade ka faisla aur risk hamesha aap ka apna hai.</p>
+      <p class="hint">The score combines bias, premium/discount zone, killzone timing, delta and pressure. This is educational analysis — every trade decision and its risk are always your own.</p>
     </section>
     <section class="card wide" id="flow">
       <h2>🔥 Order Book Heatmap + Volume Dots</h2>
       <canvas id="heat" width="1200" height="480"></canvas>
-      <p class="hint">Bright levels = zyada resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot ka size volume ke hisaab se. Time left se right jata hai.</p>
+      <p class="hint">Bright levels = heavy resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot size follows volume. Time runs left to right.</p>
     </section>
     <section class="card">
       <h2>⚖️ Buying vs Selling Pressure</h2>
@@ -245,15 +268,15 @@ footer .socialbar{padding:0 0 12px}
       <table>
         <tr><td>Delta</td><td id="delta">—</td></tr>
         <tr><td>CVD trend</td><td id="cvd">—</td></tr>
-        <tr><td>POC (sab se zyada volume)</td><td id="poc">—</td></tr>
-        <tr><td>Whale prints (bare orders)</td><td id="whale">—</td></tr>
+        <tr><td>POC (highest volume)</td><td id="poc">—</td></tr>
+        <tr><td>Whale prints (large orders)</td><td id="whale">—</td></tr>
         <tr><td>Bid/Ask imbalance</td><td id="imb">—</td></tr>
       </table>
     </section>
     <section class="card">
       <h2>🧊 Absorption / Iceberg Alerts</h2>
       <div id="alerts" class="muted">Analyzing…</div>
-      <p class="hint">Jahan heavy volume ke bawajood price level hold kare, wahan bare player ke chhupe hue (iceberg) orders ho sakte hain.</p>
+      <p class="hint">Where a price level holds despite heavy volume, a big player may be hiding iceberg orders there.</p>
     </section>
     <section class="card">
       <h2>👣 Volume Footprint Ladder</h2>
@@ -262,12 +285,12 @@ footer .socialbar{padding:0 0 12px}
     <section class="card">
       <h2>📚 DOM — Market Orders Book</h2>
       <div id="dom" class="muted">Loading…</div>
-      <p class="hint">Bid = kharidne walon ke resting orders, Ask = bechne walon ke. Qty zyada matlab us level par zyada liquidity.</p>
+      <p class="hint">Bid = buyers’ resting orders, Ask = sellers’. Higher quantity means more liquidity at that level.</p>
     </section>
     <section class="card">
       <h2>📶 Volume Profile</h2>
       <canvas id="vprofile" width="1000" height="400"></canvas>
-      <p class="hint">Har price level par traded volume — lambi bar matlab zyada volume. POC (sab se zyada volume wala level) gold rang mein highlight hai. Green = buying, red = selling.</p>
+      <p class="hint">Traded volume at every price level — a longer bar means more volume. The POC (highest-volume level) is outlined in gold. Green = buying, red = selling.</p>
     </section>
     <section class="card">
       <h2>📊 Indicators Panel</h2>
@@ -281,8 +304,8 @@ footer .socialbar{padding:0 0 12px}
     <section class="card wide">
       <h2>🕯️ Star Chart + Liquidity Levels</h2>
       <canvas id="chart" width="1200" height="440"></canvas>
-      <p class="hint">Gold lines = Buy-Side Liquidity (BSL, purane highs ke upar stops), blue lines = Sell-Side Liquidity (SSL, purane lows ke neeche stops).</p>
-      <p class="hint">Note: Upar wala TradingView chart OANDA ka XAUUSD spot price dikhata hai, jabke ye Star chart aur order flow gold-backed PAXG ke live market data par chalta hai — is liye TradingView se chhota sa price farq normal hai. Data har 5 second mein refresh hota hai.</p>
+      <p class="hint">Gold lines = Buy-Side Liquidity (BSL, stops above old highs), blue lines = Sell-Side Liquidity (SSL, stops below old lows).</p>
+      <p class="hint">Note: the chart above shows the OANDA XAUUSD spot price, while this Star chart and the order flow run on live gold-backed PAXG market data — so a small price difference is normal. Data refreshes every 5 seconds.</p>
     </section>
     <section class="card" id="tools">
       <h2>🧮 Risk Calculator</h2>
@@ -290,7 +313,7 @@ footer .socialbar{padding:0 0 12px}
       <label>Risk (%)<input id="risk" type="number" value="1" step="0.1" min="0"></label>
       <label>Stop-loss distance ($)<input id="sld" type="number" value="5" step="0.1" min="0"></label>
       <div id="lot" style="margin-top:14px;font-size:16px"></div>
-      <p class="hint">Gold par 1.00 lot = 100 oz, is liye $1 move = $100 per lot. SL distance setup engine se khud bhar jata hai, aap badal bhi sakte hain.</p>
+      <p class="hint">On gold, 1.00 lot = 100 oz, so a $1 move = $100 per lot. The stop-loss distance fills in automatically from the setup engine; you can change it.</p>
     </section>
     <section class="card">
       <h2>📓 Trade Journal</h2>
@@ -299,16 +322,16 @@ footer .socialbar{padding:0 0 12px}
         <button id="dlj" type="button">Download journal (.txt)</button>
       </div>
       <div id="journal" style="margin-top:10px"></div>
-      <p class="hint">Journal is page ke session mein rehta hai — page band karne se pehle download kar lein taake record mehfooz rahe.</p>
+      <p class="hint">The journal lives in this page session — download it before closing the page to keep your record.</p>
     </section>
 
   </div>
 
   <div class="features" aria-label="Features">
-    <div class="feat"><b>🔥 Liquidity Heatmap</b><p>Resting orders ke bright levels aur executed market orders ke volume dots ek saath.</p></div>
-    <div class="feat"><b>👣 Volume Footprint</b><p>Har price level par bid/ask volume aur delta — kahan buyers ya sellers aggressive hain.</p></div>
-    <div class="feat"><b>🎯 SMC/ICT Setup Engine</b><p>Bias, premium/discount, killzone aur order-flow confluence se BUY / SELL / NO TRADE score.</p></div>
-    <div class="feat"><b>📈 Live Pro Chart</b><p>Metals, tamam Forex majors, BTC, ETH, Oil, US100 aur US30 — symbol search, chart types, drawing tools aur indicators ke saath.</p></div>
+    <div class="feat"><b>🔥 Liquidity Heatmap</b><p>Bright resting-order levels and executed market-order volume dots, together.</p></div>
+    <div class="feat"><b>👣 Volume Footprint</b><p>Bid/ask volume and delta at every price level — see where buyers or sellers are aggressive.</p></div>
+    <div class="feat"><b>🎯 SMC/ICT Setup Engine</b><p>Bias, premium/discount, killzone and order-flow confluence combined into a BUY / SELL / NO TRADE score.</p></div>
+    <div class="feat"><b>📈 Live Pro Chart</b><p>Metals, all forex majors, BTC, ETH, oil, US100 and US30 — with symbol search, chart types, drawing tools and indicators.</p></div>
   </div>
 </main>
 
@@ -317,10 +340,10 @@ footer .socialbar{padding:0 0 12px}
     <a class="socialbtn yt" href="https://youtube.com/@guardeerfree" target="_blank" rel="noopener">▶ YouTube Channel</a>
     <a class="socialbtn wa" href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" target="_blank" rel="noopener">💬 WhatsApp Community</a>
     <a class="socialbtn apk" href="https://startradingzone.github.io/Star-Trading-Zone.apk" download>📱 Download APK</a>
-    <p class="apknote">Android ke liye — install karte waqt 'Install unknown apps' allow karna pad sakta hai.</p>
+    <p class="apknote">For Android — you may need to allow 'Install unknown apps' while installing.</p>
   </div>
-  <p class="warn">⚠️ Risk warning: Trading mein nuqsan ka khatra hota hai. Ye website sirf educational analysis ke liye hai, financial advice nahi, aur profit ki koi guarantee nahi.</p>
-  <p>Star Trading Zone ka design original hai. Live chart TradingView ke official free widget se aata hai. Order-flow data free public gold-backed PAXG market orders aur order book se liya jata hai — broker ka asal forex footprint paid feed hota hai, is liye levels ko guide samjhein, exact broker data nahi. Data har 5 second mein refresh hota hai.</p>
+  <p class="warn">⚠️ Risk warning: trading carries a risk of loss. This website is for educational analysis only, not financial advice, and profit is never guaranteed.</p>
+  <p>Star Trading Charts (by Star Trading Zone) has an original design. The live chart is provided by the official free TradingView widget. Order-flow data comes from free public gold-backed PAXG market orders and order book — a broker’s true forex footprint is a paid feed, so treat the levels as a guide, not exact broker data. Data refreshes every 5 seconds.</p>
 </footer>
 
 <nav class="bottomnav" aria-label="Mobile">
@@ -447,16 +470,16 @@ function renderJ(){
     ? journal.map(function(x){
         return '<div class="jrow"><span>'+new Date(x.time).toLocaleString()+'</span><span><b>'+x.signal+'</b> • $'+fmt(x.price)+' • '+x.score+'/100</span></div>';
       }).join('')
-    : '<div class="muted">Journal empty hai. Setup pasand aaye to "Save current setup" dabayein.</div>';
+    : '<div class="muted">Journal is empty. When you like a setup, press "Save current setup".</div>';
 }
 $('savej').addEventListener('click',function(){
-  if(!state.signal){$('journal').innerHTML='<div class="muted err">Data abhi load ho raha hai — thodi dair baad try karein.</div>';return;}
+  if(!state.signal){$('journal').innerHTML='<div class="muted err">Data is still loading — try again in a moment.</div>';return;}
   journal.unshift({price:state.price,signal:state.signal,score:state.score,time:new Date().toISOString()});
   journal=journal.slice(0,50);
   renderJ();
 });
 $('dlj').addEventListener('click',function(){
-  var lines=['Star Trading Zone — Trade Journal',''];
+  var lines=['Star Trading Charts — Trade Journal',''];
   if(!journal.length)lines.push('(empty)');
   journal.forEach(function(x){
     lines.push(new Date(x.time).toLocaleString()+' | '+x.signal+' | $'+fmt(x.price)+' | Score '+x.score+'/100');
@@ -464,7 +487,7 @@ $('dlj').addEventListener('click',function(){
   var blob=new Blob([lines.join('\n')],{type:'text/plain'});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='star-trading-zone-journal.txt';
+  a.download='star-trading-charts-journal.txt';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 });
@@ -559,13 +582,13 @@ function load(){
       var p=row[0],v=row[1],tot=v.b+v.s;
       if(tot>3&&Math.abs(last.c-+p)<atr*1.5){
         alerts.push((v.s>v.b?'🧊 Possible buy absorption near $':'🧊 Possible sell absorption near $')
-          +fmt(+p,0)+' — volume '+fmt(tot,2)+' oz, price level hold kar raha hai.');
+          +fmt(+p,0)+' — volume '+fmt(tot,2)+' oz, price level is holding.');
       }
     });
-    if(whaleCount(t)>=5)alerts.push('🐋 Whale activity zyada hai — bare market orders aa rahe hain.');
+    if(whaleCount(t)>=5)alerts.push('🐋 Heavy whale activity — large market orders are coming in.');
     $('alerts').innerHTML=alerts.length
       ? alerts.map(function(a){return '<div class="alert">'+a+'</div>';}).join('')
-      : '<div class="muted">Abhi koi strong absorption/iceberg signal nahi.</div>';
+      : '<div class="muted">No strong absorption/iceberg signal right now.</div>';
 
     var vp=$('vprofile'),vg=vp.getContext('2d');
     vg.clearRect(0,0,vp.width,vp.height);
@@ -611,7 +634,7 @@ function load(){
   }).catch(function(){
     $('price').textContent='Data error';
     $('livedot').style.background='#ff5c5c';
-    $('clock').textContent='Internet / data source check karein — dobara try ho raha hai';
+    $('clock').textContent='Check your internet / data source — retrying';
   }).then(function(){loading=false;});
 }
 load();
@@ -621,8 +644,8 @@ setInterval(killzone,30000);
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 var tvSymbol='OANDA:XAUUSD',tvInterval='15',tvStyle='1';
-/* Indicators default sab OFF — chart clean load hota hai.
-   Side panel se toggle click karne par hi apply hota hai. */
+/* Indicators default OFF — the chart loads clean.
+   They apply only when toggled in the side panel. */
 var INDICATORS=[
   ['EMA','STD;EMA'],
   ['RSI','STD;RSI'],
@@ -642,8 +665,8 @@ function updateIndStatus(){
   var names=INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
     .map(function(ind){return ind[0];});
   document.getElementById('indstatus').textContent=names.length
-    ? 'Apply hai: '+names.join(', ')
-    : 'Chart clean hai — koi indicator apply nahi.';
+    ? 'Applied: '+names.join(', ')
+    : 'Clean chart — no indicators applied.';
 }
 function loadTV(){
   try{
@@ -657,7 +680,7 @@ function loadTV(){
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
     });
   }catch(e){
-    document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart load nahi hua — internet check karke page refresh karein.</div>';
+    document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart failed to load — check your internet and refresh the page.</div>';
   }
 }
 (function buildIndToggles(){
@@ -721,8 +744,8 @@ var WATCHLIST=[
 ];
 function updateSymbolUI(){
   document.getElementById('chartSymbolTitle').textContent=tvSymbol;
-  document.getElementById('symbolStatus').innerHTML='Abhi chart: <b>'+tvSymbol+'</b>'
-    +' • Sirf symbol likhne par OANDA feed khulega; crypto ke liye BINANCE:BTCUSDT jaisa full symbol likhein.';
+  document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'
+    +' • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.';
   Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
     var on=b.getAttribute('data-symbol')===tvSymbol;
     b.classList.toggle('active',on);
@@ -771,7 +794,7 @@ document.getElementById('symbolSearch').addEventListener('submit',function(e){
   e.preventDefault();
   var sym=normalizeSymbol(document.getElementById('symbolInput').value);
   if(!sym){
-    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol samajh nahi aaya — misaal: XAUUSD, EURUSD ya BINANCE:BTCUSDT likhein.</span>';
+    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol not recognised — try XAUUSD, EURUSD or BINANCE:BTCUSDT.</span>';
     return;
   }
   setSymbol(sym);
@@ -786,11 +809,22 @@ updateSymbolUI();
 ['✏️','📏','↗️','⬜','🔤','🧲','🔍'].forEach(function(t){
   var b=document.createElement('button');
   b.type='button';b.textContent=t;b.tabIndex=-1;
-  b.title='Drawing tools chart ke left toolbar mein hain';
+  b.title='Drawing tools are in the chart’s left toolbar';
   b.addEventListener('click',function(){document.getElementById('tvchart').scrollIntoView({behavior:'smooth',block:'center'});});
   document.getElementById('toolsbar').appendChild(b);
 });
 loadTV();
 </script>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'en',
+    includedLanguages:'en,ur,hi,ar,es,fr,de,pt,ru,zh-CN,ja,ko,tr,id,bn,fa,ps',
+    layout:google.translate.TranslateElement.InlineLayout.SIMPLE,
+    autoDisplay:false
+  },'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
