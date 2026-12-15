@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Star Trading Zone — Gold XAUUSD SMC/ICT Order Flow</title>
+<meta name="description" content="Star Trading Zone: live Gold XAUUSD chart, order book heatmap, volume footprint, delta, buying/selling pressure aur SMC/ICT setup engine.">
+<style>
+:root{
+  --bg:#050d1d; --panel:#0b1c36; --panel2:#081426; --line:#1d3d6b; --line2:#17345c;
+  --ink:#eaf1fb; --muted:#9fb3c8; --gold:#ffc107; --green:#00c896; --red:#ff5c5c;
+  --blue:#4da3ff; --btn:#132c52; --btnline:#2a4d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select{min-height:2.25rem}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#081426,#132c52);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:.3px}
+.logo span{color:var(--gold)}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{color:#cfe0f2;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600}
+.topnav a:hover{background:var(--btn)}
+.headprice{text-align:right}
+.price{font-size:26px;font-weight:900;line-height:1}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
+main{max-width:1280px;margin:auto;padding:14px 16px 8px}
+.hero{padding:18px 2px 6px}
+.hero h1{margin:0;font-size:clamp(26px,4.5vw,42px);line-height:1.12;font-weight:900}
+.hero h1 .gold{color:var(--gold)}
+.hero p{color:var(--muted);font-size:15px;line-height:1.6;max-width:760px;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .wide{grid-column:1/-1}
+  body{padding-bottom:24px}
+}
+@media(max-width:899px){.topnav{display:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);min-width:0}
+.card h2{margin:0 0 6px;font-size:18px}
+.card .hint{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#040a16}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--btn);border:1px solid var(--btnline);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+button{background:var(--btn);color:#fff;border:1px solid var(--btnline);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.chartrow{display:flex;gap:8px}
+.toolsbar{display:flex;flex-direction:column;gap:6px}
+.toolsbar button{padding:8px 9px;font-size:15px;line-height:1}
+#tvchart{flex:1;min-width:0;height:540px;border-radius:12px;overflow:hidden;background:#040a16}
+@media(max-width:640px){#tvchart{height:440px}.toolsbar{display:none}}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gauge{text-align:center;background:var(--panel2);border-radius:14px;padding:14px 8px}
+.ring{width:112px;height:112px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900}
+.ring.buy{background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line2) 0)}
+.ring.sell{background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line2) 0)}
+.ring i{background:var(--panel);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:7px 5px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.big{font-size:34px;font-weight:900;margin:4px 0 10px}
+.bar{height:12px;background:var(--line2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .5s}
+.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.alert{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}
+label{display:block;font-size:14px;color:#cfe0f2;margin:12px 0 0}
+input{background:var(--btn);color:#fff;border:1px solid var(--btnline);border-radius:10px;padding:10px 12px;font-size:16px;width:100%;margin-top:6px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.jrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:14px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.feat{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:14px}
+.feat b{display:block;font-size:15px;margin-bottom:5px}
+.feat p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+footer{max-width:1280px;margin:auto;padding:18px 16px 10px;color:var(--muted);font-size:13px;line-height:1.65}
+.warn{color:#ffd166}
+nav.bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--panel2);border-top:1px solid var(--line);display:flex;z-index:30;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.bottomnav a{flex:1;text-align:center;color:#cfe0f2;text-decoration:none;padding:9px 2px 11px;font-size:12px;font-weight:600;min-height:52px}
+nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
+@media(min-width:900px){nav.bottomnav{display:none}}
+.err{color:#ffd166}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div>
+      <div class="logo">⭐ STAR <span>TRADING ZONE</span></div>
+      <div class="sub">Gold XAUUSD • SMC/ICT • Order Flow</div>
+    </div>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#chart-sec">Live Chart</a>
+      <a href="#flow">Order Flow</a>
+      <a href="#setup">Setup Engine</a>
+      <a href="#tools">Tools</a>
+    </nav>
+    <div class="headprice">
+      <div class="price" id="price">Loading…</div>
+      <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
+    <p>Live chart, liquidity heatmap, volume footprint, delta aur buying/selling pressure — SMC/ICT setup engine ke saath. Market orders dekh kar samjhein ke bare players kis taraf hain.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card wide" id="chart-sec">
+      <h2>📈 Live Pro Chart</h2>
+      <div class="chips" id="watchlist" aria-label="Watchlist"></div>
+      <div class="chips" id="timeframes" aria-label="Timeframes" style="margin-top:0"></div>
+      <div class="chartrow">
+        <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
+        <div id="tvchart"></div>
+      </div>
+      <p class="hint">Drawing tools, indicators aur timeframes chart ke andar available hain. Upar se symbol aur timeframe badlein.</p>
+    </section>
+
+    <section class="card">
+      <h2>📶 Volume Profile</h2>
+      <canvas id="vprofile" width="1000" height="400"></canvas>
+      <p class="hint">Har price level par traded volume — lambi bar matlab zyada volume. POC (sab se zyada volume wala level) gold rang mein highlight hai. Green = buying, red = selling.</p>
+    </section>
+
+    <section class="card">
+      <h2>📊 Indicators Panel</h2>
+      <div id="indicators" class="muted">Loading…</div>
+      <div class="chips" style="margin-bottom:0">
+        <span class="chip" id="bias">Bias —</span>
+        <span class="chip" id="zone">Zone —</span>
+        <span class="chip" id="kill">Killzone —</span>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>🕯️ Star Chart + Liquidity Levels</h2>
+      <canvas id="chart" width="1200" height="440"></canvas>
+      <p class="hint">Gold lines = Buy-Side Liquidity (BSL, purane highs ke upar stops), blue lines = Sell-Side Liquidity (SSL, purane lows ke neeche stops).</p>
+    </section>
+
+    <section class="card wide" id="setup">
+      <h2>🎯 SMC/ICT Setup Engine</h2>
+      <div class="big" id="signal">—</div>
+      <div class="bar"><i id="scorebar"></i></div>
+      <p class="muted" id="score" style="margin:8px 0 0"></p>
+      <div id="plan"></div>
+      <p class="hint">Score bias, premium/discount zone, killzone timing, delta aur pressure ko mila kar banta hai. Ye educational analysis hai — trade ka faisla aur risk hamesha aap ka apna hai.</p>
+    </section>
+
+    <section class="card wide" id="flow">
+      <h2>🔥 Order Book Heatmap + Volume Dots</h2>
+      <canvas id="heat" width="1200" height="480"></canvas>
+      <p class="hint">Bright levels = zyada resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot ka size volume ke hisaab se. Time left se right jata hai.</p>
+    </section>
+
+    <section class="card">
+      <h2>⚖️ Buying vs Selling Pressure</h2>
+      <div class="gauges">
+        <div class="gauge"><div class="ring buy" id="buyring" style="--p:0"><i id="buypct">—</i></div><b class="green">BUYING</b><div class="muted" id="buyvol"></div></div>
+        <div class="gauge"><div class="ring sell" id="sellring" style="--p:0"><i id="sellpct">—</i></div><b class="red">SELLING</b><div class="muted" id="sellvol"></div></div>
+      </div>
+      <table>
+        <tr><td>Delta</td><td id="delta">—</td></tr>
+        <tr><td>CVD trend</td><td id="cvd">—</td></tr>
+        <tr><td>POC (sab se zyada volume)</td><td id="poc">—</td></tr>
+        <tr><td>Whale prints (bare orders)</td><td id="whale">—</td></tr>
+        <tr><td>Bid/Ask imbalance</td><td id="imb">—</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>🧊 Absorption / Iceberg Alerts</h2>
+      <div id="alerts" class="muted">Analyzing…</div>
+      <p class="hint">Jahan heavy volume ke bawajood price level hold kare, wahan bare player ke chhupe hue (iceberg) orders ho sakte hain.</p>
+    </section>
+
+    <section class="card">
+      <h2>👣 Volume Footprint Ladder</h2>
+      <div id="ladder" class="muted">Loading…</div>
+    </section>
+
+    <section class="card">
+      <h2>📚 DOM — Market Orders Book</h2>
+      <div id="dom" class="muted">Loading…</div>
+      <p class="hint">Bid = kharidne walon ke resting orders, Ask = bechne walon ke. Qty zyada matlab us level par zyada liquidity.</p>
+    </section>
+
+    <section class="card" id="tools">
+      <h2>🧮 Risk Calculator</h2>
+      <label>Balance ($)<input id="bal" type="number" value="1000" min="0"></label>
+      <label>Risk (%)<input id="risk" type="number" value="1" step="0.1" min="0"></label>
+      <label>Stop-loss distance ($)<input id="sld" type="number" value="5" step="0.1" min="0"></label>
+      <div id="lot" style="margin-top:14px;font-size:16px"></div>
+      <p class="hint">Gold par 1.00 lot = 100 oz, is liye $1 move = $100 per lot. SL distance setup engine se khud bhar jata hai, aap badal bhi sakte hain.</p>
+    </section>
+
+    <section class="card">
+      <h2>📓 Trade Journal</h2>
+      <div class="btnrow" style="margin-top:4px">
+        <button id="savej" type="button">Save current setup</button>
+        <button id="dlj" type="button">Download journal (.txt)</button>
+      </div>
+      <div id="journal" style="margin-top:10px"></div>
+      <p class="hint">Journal is page ke session mein rehta hai — page band karne se pehle download kar lein taake record mehfooz rahe.</p>
+    </section>
+  </div>
+
+  <div class="features" aria-label="Features">
+    <div class="feat"><b>🔥 Liquidity Heatmap</b><p>Resting orders ke bright levels aur executed market orders ke volume dots ek saath.</p></div>
+    <div class="feat"><b>👣 Volume Footprint</b><p>Har price level par bid/ask volume aur delta — kahan buyers ya sellers aggressive hain.</p></div>
+    <div class="feat"><b>🎯 SMC/ICT Setup Engine</b><p>Bias, premium/discount, killzone aur order-flow confluence se BUY / SELL / NO TRADE score.</p></div>
+    <div class="feat"><b>📈 Live Pro Chart</b><p>Gold, Silver, EUR/USD, GBP/USD, BTC aur Oil — drawing tools aur indicators ke saath.</p></div>
+  </div>
+</main>
+
+<footer>
+  <p class="warn">⚠️ Risk warning: Trading mein nuqsan ka khatra hota hai. Ye website sirf educational analysis ke liye hai, financial advice nahi, aur profit ki koi guarantee nahi.</p>
+  <p>Star Trading Zone ka design original hai. Live chart TradingView ke official free widget se aata hai. Order-flow data free public gold-backed PAXG market orders aur order book se liya jata hai — broker ka asal forex footprint paid feed hota hai, is liye levels ko guide samjhein, exact broker data nahi. Data har 20 second mein refresh hota hai.</p>
+</footer>
+
+<nav class="bottomnav" aria-label="Mobile">
+  <a href="#chart-sec"><b>📈</b>Chart</a>
+  <a href="#flow"><b>🔥</b>Order Flow</a>
+  <a href="#setup"><b>🎯</b>Setup</a>
+  <a href="#tools"><b>🧮</b>Tools</a>
+</nav>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var state={}, heatHist=[], lastTrades=[], journal=[];
+var fmt=function(n,d){if(d===undefined)d=2;return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})};
+
+/* Free public market data: Binance public mirror first, main API as fallback */
+var API_HOSTS=['https://data-api.binance.vision','https://api.binance.com'];
+function api(path){
+  var tryHost=function(i){
+    return fetch(API_HOSTS[i]+path).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json();
+    }).catch(function(e){
+      if(i+1<API_HOSTS.length)return tryHost(i+1);
+      throw e;
+    });
+  };
+  return tryHost(0);
+}
+
+function swings(c){var hi=[],lo=[];
+  for(var i=2;i<c.length-2;i++){
+    if(c[i].h>c[i-1].h&&c[i].h>c[i-2].h&&c[i].h>c[i+1].h&&c[i].h>c[i+2].h)hi.push(c[i]);
+    if(c[i].l<c[i-1].l&&c[i].l<c[i-2].l&&c[i].l<c[i+1].l&&c[i].l<c[i+2].l)lo.push(c[i]);
+  }
+  return{hi:hi.slice(-6),lo:lo.slice(-6)};
+}
+
+function drawChart(c,sw){
+  var x=$('chart'),g=x.getContext('2d');g.clearRect(0,0,x.width,x.height);
+  var d=c.slice(-80);
+  var min=Math.min.apply(null,d.map(function(v){return v.l}));
+  var max=Math.max.apply(null,d.map(function(v){return v.h}));
+  var pad=(max-min)*.08;min-=pad;max+=pad;
+  var Y=function(p){return 25+(max-p)/(max-min)*390},W=x.width/d.length;
+  g.strokeStyle='#132c52';g.lineWidth=1;
+  for(var i=0;i<6;i++){g.beginPath();g.moveTo(0,25+i*78);g.lineTo(x.width,25+i*78);g.stroke();}
+  d.forEach(function(v,i){var cx=i*W+W/2;
+    g.strokeStyle=v.c>=v.o?'#00c896':'#ff5c5c';g.fillStyle=g.strokeStyle;
+    g.beginPath();g.moveTo(cx,Y(v.h));g.lineTo(cx,Y(v.l));g.stroke();
+    g.fillRect(cx-W*.32,Math.min(Y(v.o),Y(v.c)),W*.64,Math.max(2,Math.abs(Y(v.o)-Y(v.c))));
+  });
+  g.setLineDash([7,6]);g.font='20px Arial';
+  sw.hi.forEach(function(v){if(v.h<min||v.h>max)return;
+    g.strokeStyle='#ffc107';g.fillStyle='#ffc107';
+    g.beginPath();g.moveTo(0,Y(v.h));g.lineTo(x.width,Y(v.h));g.stroke();
+    g.fillText('BSL '+fmt(v.h,0),12,Y(v.h)-6);});
+  sw.lo.forEach(function(v){if(v.l<min||v.l>max)return;
+    g.strokeStyle='#4da3ff';g.fillStyle='#4da3ff';
+    g.beginPath();g.moveTo(0,Y(v.l));g.lineTo(x.width,Y(v.l));g.stroke();
+    g.fillText('SSL '+fmt(v.l,0),12,Y(v.l)+22);});
+  g.setLineDash([]);
+}
+
+function drawHeat(depth,price){
+  heatHist.push({bids:depth.bids.slice(0,40),asks:depth.asks.slice(0,40),price:price});
+  if(heatHist.length>36)heatHist.shift();
+  var x=$('heat'),g=x.getContext('2d');g.clearRect(0,0,x.width,x.height);
+  var levels=[],maxQ=0;
+  heatHist.forEach(function(h){
+    h.bids.concat(h.asks).forEach(function(v){levels.push(+v[0]);if(+v[1]>maxQ)maxQ=+v[1];});
+  });
+  var min=Math.min.apply(null,levels),max=Math.max.apply(null,levels);
+  if(max===min){max=min+1;}
+  var cw=x.width/36;
+  heatHist.forEach(function(h,ti){
+    var draw=function(arr,color){arr.forEach(function(v){
+      var p=+v[0],q=+v[1];
+      var y=20+(max-p)/(max-min)*440,a=Math.min(1,q/maxQ);
+      g.fillStyle=color.replace('A',(.12+a*.88).toFixed(2));
+      g.fillRect(ti*cw,y-5,cw-1,10);
+    });};
+    draw(h.bids,'rgba(0,200,150,A)');
+    draw(h.asks,'rgba(255,92,92,A)');
+  });
+  var py=20+(max-price)/(max-min)*440;
+  g.strokeStyle='#fff';g.lineWidth=2;
+  g.beginPath();g.moveTo(0,py);g.lineTo(x.width,py);g.stroke();
+  g.fillStyle='#fff';g.font='bold 22px Arial';
+  g.fillText('$'+fmt(price),14,Math.max(24,py-10));
+  /* Volume dots: executed market orders */
+  var recent=lastTrades.slice(-220);
+  recent.forEach(function(tr,i){
+    var p=+tr.p;if(p<min||p>max)return;
+    var dx=40+(recent.length>1?i/(recent.length-1):0)*(x.width-80);
+    var y=20+(max-p)/(max-min)*440;
+    var r=Math.min(16,3+Math.sqrt(+tr.q)*7);
+    g.beginPath();g.arc(dx,y,r,0,7);
+    g.fillStyle=tr.m?'rgba(255,60,60,.75)':'rgba(0,230,160,.75)';
+    g.fill();
+  });
+}
+
+function whaleCount(t){return t.filter(function(tr){return +tr.q>=2;}).length;}
+
+function killzone(){
+  var pkt=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
+  var h=pkt.getHours()+pkt.getMinutes()/60,z='Outside Killzone';
+  if(h>=12&&h<15)z='London Killzone';
+  else if(h>=17&&h<20)z='New York Killzone';
+  else if(h>=5&&h<8)z='Asian Session';
+  $('clock').textContent='PKT '+pkt.toLocaleTimeString();
+  $('kill').textContent=z;
+  return z!=='Outside Killzone';
+}
+
+function calc(){
+  var r=+$('bal').value*+$('risk').value/100,d=+$('sld').value;
+  $('lot').innerHTML='Risk: <b>$'+fmt(r)+'</b> &nbsp;•&nbsp; Lot size: <b class="gold">'+fmt(d>0?r/(d*100):0,3)+'</b>';
+}
+['bal','risk','sld'].forEach(function(id){$(id).addEventListener('input',calc);});
+
+function renderJ(){
+  $('journal').innerHTML=journal.length
+    ? journal.map(function(x){
+        return '<div class="jrow"><span>'+new Date(x.time).toLocaleString()+'</span><span><b>'+x.signal+'</b> • $'+fmt(x.price)+' • '+x.score+'/100</span></div>';
+      }).join('')
+    : '<div class="muted">Journal empty hai. Setup pasand aaye to "Save current setup" dabayein.</div>';
+}
+$('savej').addEventListener('click',function(){
+  if(!state.signal){$('journal').innerHTML='<div class="muted err">Data abhi load ho raha hai — thodi dair baad try karein.</div>';return;}
+  journal.unshift({price:state.price,signal:state.signal,score:state.score,time:new Date().toISOString()});
+  journal=journal.slice(0,50);
+  renderJ();
+});
+$('dlj').addEventListener('click',function(){
+  var lines=['Star Trading Zone — Trade Journal',''];
+  if(!journal.length)lines.push('(empty)');
+  journal.forEach(function(x){
+    lines.push(new Date(x.time).toLocaleString()+' | '+x.signal+' | $'+fmt(x.price)+' | Score '+x.score+'/100');
+  });
+  var blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='star-trading-zone-journal.txt';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+renderJ();calc();
+
+function load(){
+  Promise.all([
+    api('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=320'),
+    api('/api/v3/aggTrades?symbol=PAXGUSDT&limit=1000'),
+    api('/api/v3/depth?symbol=PAXGUSDT&limit=100')
+  ]).then(function(res){
+    var k=res[0],t=res[1],dep=res[2];
+    var c=k.map(function(v){return{o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
+    var last=c[c.length-1],sw=swings(c);
+    var recent=c.slice(-96);
+    var hi=Math.max.apply(null,recent.map(function(v){return v.h;}));
+    var lo=Math.min.apply(null,recent.map(function(v){return v.l;}));
+    var eq=(hi+lo)/2;
+    var bull=last.c>c[c.length-50].c,premium=last.c>eq;
+    var atr=c.slice(-14).reduce(function(s,v){return s+v.h-v.l;},0)/14;
+    $('price').textContent='$'+fmt(last.c);
+    $('livedot').style.background='#00c896';
+    $('bias').textContent='Bias: '+(bull?'Bullish':'Bearish');
+    $('zone').textContent=(premium?'Premium':'Discount')+' • EQ $'+fmt(eq);
+
+    var ema=function(arr,n){var kk=2/(n+1),e=arr[0];arr.forEach(function(v){e=v*kk+e*(1-kk);});return e;};
+    var closes=c.map(function(v){return v.c;});
+    var e20=ema(closes.slice(-80),20),e50=ema(closes.slice(-120),50);
+    var gains=0,losses=0;
+    for(var i=c.length-14;i<c.length;i++){var d=c[i].c-c[i-1].c;if(d>0)gains+=d;else losses-=d;}
+    var rsi=losses?100-100/(1+gains/losses):100;
+    var vwapNum=0,vwapDen=0;
+    recent.forEach(function(v){vwapNum+=(v.h+v.l+v.c)/3*v.v;vwapDen+=v.v;});
+    var vwap=vwapDen?vwapNum/vwapDen:last.c;
+    $('indicators').innerHTML='<table>'
+      +'<tr><td>EMA 20</td><td>$'+fmt(e20)+'</td></tr>'
+      +'<tr><td>EMA 50</td><td>$'+fmt(e50)+'</td></tr>'
+      +'<tr><td>Trend</td><td>'+(e20>e50?'<b class="green">Bullish</b>':'<b class="red">Bearish</b>')+'</td></tr>'
+      +'<tr><td>RSI 14</td><td>'+fmt(rsi,1)+(rsi>70?' (Overbought)':rsi<30?' (Oversold)':'')+'</td></tr>'
+      +'<tr><td>VWAP</td><td>$'+fmt(vwap)+'</td></tr>'
+      +'<tr><td>24h range (96 × 15m)</td><td>$'+fmt(lo,0)+' – $'+fmt(hi,0)+'</td></tr></table>';
+
+    var inKZ=killzone();
+    lastTrades=t;
+    drawChart(c,sw);
+    drawHeat(dep,last.c);
+
+    var buy=0,sell=0,levels={},cvdSeries=[],run=0;
+    t.forEach(function(tr){
+      var q=+tr.q,p=Math.round(+tr.p);
+      if(!levels[p])levels[p]={b:0,s:0};
+      if(tr.m){sell+=q;levels[p].s+=q;run-=q;}
+      else{buy+=q;levels[p].b+=q;run+=q;}
+      cvdSeries.push(run);
+    });
+    var total=buy+sell,bp=total?buy/total*100:50,delta=buy-sell;
+    $('buyring').style.setProperty('--p',bp);
+    $('sellring').style.setProperty('--p',100-bp);
+    $('buypct').textContent=fmt(bp,0)+'%';
+    $('sellpct').textContent=fmt(100-bp,0)+'%';
+    $('buyvol').textContent=fmt(buy,3)+' oz';
+    $('sellvol').textContent=fmt(sell,3)+' oz';
+
+    var entries=Object.keys(levels).map(function(p){return[p,levels[p]];});
+    var poc=entries.slice().sort(function(a,b){return (b[1].b+b[1].s)-(a[1].b+a[1].s);})[0];
+    $('delta').innerHTML='<b class="'+(delta>=0?'green':'red')+'">'+fmt(delta,3)+'</b>';
+    $('cvd').textContent=cvdSeries[cvdSeries.length-1]>cvdSeries[0]?'Rising (buyers)':'Falling (sellers)';
+    $('poc').textContent='$'+fmt(+poc[0],0);
+    $('whale').textContent=whaleCount(t);
+    var bidQ=dep.bids.reduce(function(s,v){return s+ +v[1];},0);
+    var askQ=dep.asks.reduce(function(s,v){return s+ +v[1];},0);
+    $('imb').textContent=fmt(bidQ/(bidQ+askQ)*100,1)+'% bids';
+
+    var rows=entries.slice().sort(function(a,b){return b[0]-a[0];}).slice(0,14);
+    $('ladder').innerHTML='<table><tr><th>Price</th><th>Bid vol</th><th>Ask vol</th><th>Delta</th></tr>'
+      +rows.map(function(row){
+          var p=row[0],v=row[1];
+          return '<tr><td>$'+fmt(+p,0)+'</td><td class="green">'+fmt(v.b,2)+'</td><td class="red">'+fmt(v.s,2)+'</td><td>'+fmt(v.b-v.s,2)+'</td></tr>';
+        }).join('')+'</table>';
+
+    var alerts=[];
+    rows.slice(0,6).forEach(function(row){
+      var p=row[0],v=row[1],tot=v.b+v.s;
+      if(tot>3&&Math.abs(last.c-+p)<atr*1.5){
+        alerts.push((v.s>v.b?'🧊 Possible buy absorption near $':'🧊 Possible sell absorption near $')
+          +fmt(+p,0)+' — volume '+fmt(tot,2)+' oz, price level hold kar raha hai.');
+      }
+    });
+    if(whaleCount(t)>=5)alerts.push('🐋 Whale activity zyada hai — bare market orders aa rahe hain.');
+    $('alerts').innerHTML=alerts.length
+      ? alerts.map(function(a){return '<div class="alert">'+a+'</div>';}).join('')
+      : '<div class="muted">Abhi koi strong absorption/iceberg signal nahi.</div>';
+
+    var vp=$('vprofile'),vg=vp.getContext('2d');
+    vg.clearRect(0,0,vp.width,vp.height);
+    var vrows=entries.slice().sort(function(a,b){return b[0]-a[0];}).slice(0,22);
+    var vmax=0.001;
+    vrows.forEach(function(row){var tot=row[1].b+row[1].s;if(tot>vmax)vmax=tot;});
+    vrows.forEach(function(row,i){
+      var p=row[0],v=row[1],y=8+i*17.5,tot=v.b+v.s;
+      vg.fillStyle='#00c896';vg.fillRect(150,y,(v.b/vmax)*720,12);
+      vg.fillStyle='#ff5c5c';vg.fillRect(150+(v.b/vmax)*720,y,(v.s/vmax)*720,12);
+      if(+p===+poc[0]){vg.strokeStyle='#ffc107';vg.lineWidth=2;vg.strokeRect(148,y-2,724,16);}
+      vg.fillStyle='#cfe0f2';vg.font='17px Arial';
+      vg.fillText('$'+fmt(+p,0),10,y+12);
+      vg.fillText(fmt(tot,2),890,y+12);
+    });
+
+    $('dom').innerHTML='<table><tr><th>Bid</th><th>Qty</th><th>Ask</th><th>Qty</th></tr>'
+      +Array.from({length:10},function(_,i){
+          return '<tr><td class="green">'+fmt(+dep.bids[i][0])+'</td><td>'+fmt(+dep.bids[i][1],3)
+            +'</td><td class="red">'+fmt(+dep.asks[i][0])+'</td><td>'+fmt(+dep.asks[i][1],3)+'</td></tr>';
+        }).join('')+'</table>';
+
+    var checks=[true, bull?!premium:premium, inKZ, bull?delta>0:delta<0, bull?bp>52:bp<48,
+      bull?sw.hi.some(function(v){return v.h>last.c;}):sw.lo.some(function(v){return v.l<last.c;})];
+    var score=Math.round(checks.filter(Boolean).length/checks.length*100);
+    var signal=score>=60?(bull?'BUY SETUP':'SELL SETUP'):'NO TRADE';
+    $('signal').textContent=signal;
+    $('signal').className='big '+(signal==='NO TRADE'?'gold':bull?'green':'red');
+    $('scorebar').style.width=score+'%';
+    $('score').textContent='Confluence '+score+'/100 • Grade '+(score>=80?'A':score>=60?'B':'C')
+      +' • '+(bull?'Bullish':'Bearish')+' bias • '+(premium?'Premium':'Discount')+' zone';
+    var sl=bull?last.c-atr*1.2:last.c+atr*1.2;
+    var targets=(bull
+      ? sw.hi.filter(function(v){return v.h>last.c;}).map(function(v){return v.h;})
+      : sw.lo.filter(function(v){return v.l<last.c;}).map(function(v){return v.l;})).slice(0,3);
+    $('plan').innerHTML='<table>'
+      +'<tr><td>Entry zone</td><td>$'+fmt(last.c-atr*.2)+' – $'+fmt(last.c+atr*.2)+'</td></tr>'
+      +'<tr><td>Stop loss</td><td>$'+fmt(sl)+'</td></tr>'
+      +targets.map(function(v,i){return '<tr><td>TP'+(i+1)+' (liquidity)</td><td>$'+fmt(v)+'</td></tr>';}).join('')
+      +'</table>';
+    if(document.activeElement!==$('sld')){$('sld').value=Math.abs(last.c-sl).toFixed(2);calc();}
+    state={price:last.c,signal:signal,score:score};
+  }).catch(function(){
+    $('price').textContent='Data error';
+    $('livedot').style.background='#ff5c5c';
+    $('clock').textContent='Internet / data source check karein — dobara try ho raha hai';
+  });
+}
+load();
+setInterval(load,20000);
+setInterval(killzone,30000);
+</script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+var tvSymbol='OANDA:XAUUSD',tvInterval='15';
+function loadTV(){
+  try{
+    document.getElementById('tvchart').innerHTML='';
+    new TradingView.widget({
+      container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
+      timezone:'Asia/Karachi',theme:'dark',style:'1',locale:'en',
+      allow_symbol_change:true,
+      studies:['STD;EMA','STD;RSI','STD;MACD','STD;VWAP','STD;Volume'],
+      width:'100%',height:document.getElementById('tvchart').clientHeight||540
+    });
+  }catch(e){
+    document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart load nahi hua — internet check karke page refresh karein.</div>';
+  }
+}
+function chipGroup(elId,items,onPick,initial){
+  var box=document.getElementById(elId);
+  items.forEach(function(item,idx){
+    var b=document.createElement('button');
+    b.type='button';b.textContent=item[0];
+    if(idx===initial)b.className='active';
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(box.children,function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      onPick(item[1]);
+    });
+    box.appendChild(b);
+  });
+}
+chipGroup('watchlist',
+  [['Gold','OANDA:XAUUSD'],['Silver','OANDA:XAGUSD'],['EUR/USD','OANDA:EURUSD'],
+   ['GBP/USD','OANDA:GBPUSD'],['BTC','BINANCE:BTCUSDT'],['Oil','TVC:USOIL']],
+  function(sym){tvSymbol=sym;loadTV();},0);
+chipGroup('timeframes',
+  [['1m','1'],['5m','5'],['15m','15'],['1H','60'],['4H','240'],['1D','D']],
+  function(i){tvInterval=i;loadTV();},2);
+['✏️','📏','↗️','⬜','🔤','🧲','🔍'].forEach(function(t){
+  var b=document.createElement('button');
+  b.type='button';b.textContent=t;b.tabIndex=-1;
+  b.title='Drawing tools chart ke left toolbar mein hain';
+  b.addEventListener('click',function(){document.getElementById('tvchart').scrollIntoView({behavior:'smooth',block:'center'});});
+  document.getElementById('toolsbar').appendChild(b);
+});
+loadTV();
+</script>
+</body>
+</html>
