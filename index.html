@@ -53,6 +53,32 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#040a1
 button{background:var(--btn);color:#fff;border:1px solid var(--btnline);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
 button:hover{border-color:var(--gold)}
 button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.tvtoolbar{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px;margin:10px 0}
+.symbolsearch{display:flex;gap:8px;align-items:center}
+.symbolsearch label{margin:0}
+.searchicon{font-size:22px;color:var(--gold);line-height:1}
+.symbolsearch input{margin:0;flex:1;min-width:0;text-transform:uppercase}
+.symbolsearch button{background:var(--gold);border-color:var(--gold);color:#1a1400;flex:0 0 auto}
+.watchgroups{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+@media(min-width:900px){.watchgroups{grid-template-columns:1fr 1fr}}
+.watchgroup{min-width:0}
+.tool-label{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:5px}
+.chipscroll{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin;scrollbar-color:var(--btnline) transparent}
+.chipscroll::-webkit-scrollbar{height:5px}
+.chipscroll::-webkit-scrollbar-thumb{background:var(--btnline);border-radius:999px}
+.chipscroll button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:13px;border-radius:999px}
+.toolgrid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
+@media(min-width:900px){.toolgrid{grid-template-columns:1.25fr 1fr}}
+.toolblock{min-width:0}
+.symbolstatus{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:4px}
+.symbolstatus b{color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:640px){
+  .tvtoolbar{padding:10px}
+  .symbolsearch{align-items:stretch}
+  .searchicon{display:none}
+  .symbolsearch button{padding:9px 11px}
+}
 .chartrow{display:flex;gap:8px;align-items:stretch}
 .toolsbar{display:flex;flex-direction:column;gap:6px}
 .toolsbar button{padding:8px 9px;font-size:15px;line-height:1}
@@ -148,9 +174,27 @@ footer .socialbar{padding:0 0 14px}
 
   <div class="grid">
     <section class="card wide" id="chart-sec">
-      <h2>📈 Live Pro Chart — OANDA XAUUSD<span class="livebadge">LIVE</span></h2>
-      <div class="chips" id="watchlist" aria-label="Watchlist"></div>
-      <div class="chips" id="timeframes" aria-label="Timeframes" style="margin-top:0"></div>
+      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">OANDA:XAUUSD</span><span class="livebadge">LIVE</span></h2>
+      <div class="tvtoolbar" aria-label="Chart toolbar">
+        <form class="symbolsearch" id="symbolSearch">
+          <label class="sr-only" for="symbolInput">Symbol search</label>
+          <span class="searchicon" aria-hidden="true">⌕</span>
+          <input id="symbolInput" type="search" placeholder="Symbol likhein — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit">Chart kholein</button>
+        </form>
+        <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
+        <div class="toolgrid">
+          <div class="toolblock">
+            <span class="tool-label">Timeframe</span>
+            <div class="chipscroll" id="timeframes" aria-label="Timeframes"></div>
+          </div>
+          <div class="toolblock">
+            <span class="tool-label">Chart type</span>
+            <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
+          </div>
+        </div>
+        <div class="symbolstatus" id="symbolStatus" role="status">Abhi chart: <b>OANDA:XAUUSD</b> • Sirf symbol likhne par OANDA feed khulega; crypto ke liye BINANCE:BTCUSDT jaisa full symbol likhein.</div>
+      </div>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
@@ -162,7 +206,7 @@ footer .socialbar{padding:0 0 14px}
           <div id="indstatus" role="status">Chart clean hai — koi indicator apply nahi.</div>
         </aside>
       </div>
-      <p class="hint">Drawing tools chart ke andar available hain. Upar se symbol aur timeframe badlein, side panel se indicators jab dil kare apply karein.</p>
+      <p class="hint">Drawing tools chart ke andar available hain. Upar watchlist ya search se symbol, timeframe aur chart type badlein; side panel se indicators jab dil kare apply karein. Chart ka symbol badalne par neeche wala order-flow Gold par hi rehta hai.</p>
     </section>
     <div class="hero wide" style="grid-column:1/-1">
       <h1 style="font-size:clamp(22px,3.5vw,32px)">Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
@@ -254,7 +298,7 @@ footer .socialbar{padding:0 0 14px}
     <div class="feat"><b>🔥 Liquidity Heatmap</b><p>Resting orders ke bright levels aur executed market orders ke volume dots ek saath.</p></div>
     <div class="feat"><b>👣 Volume Footprint</b><p>Har price level par bid/ask volume aur delta — kahan buyers ya sellers aggressive hain.</p></div>
     <div class="feat"><b>🎯 SMC/ICT Setup Engine</b><p>Bias, premium/discount, killzone aur order-flow confluence se BUY / SELL / NO TRADE score.</p></div>
-    <div class="feat"><b>📈 Live Pro Chart</b><p>Gold, Silver, EUR/USD, GBP/USD, BTC aur Oil — drawing tools aur indicators ke saath.</p></div>
+    <div class="feat"><b>📈 Live Pro Chart</b><p>Metals, tamam Forex majors, BTC, ETH, Oil, US100 aur US30 — symbol search, chart types, drawing tools aur indicators ke saath.</p></div>
   </div>
 </main>
 
@@ -564,7 +608,7 @@ setInterval(killzone,30000);
 </script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-var tvSymbol='OANDA:XAUUSD',tvInterval='15';
+var tvSymbol='OANDA:XAUUSD',tvInterval='15',tvStyle='1';
 /* Indicators default sab OFF — chart clean load hota hai.
    Side panel se toggle click karne par hi apply hota hai. */
 var INDICATORS=[
@@ -594,8 +638,9 @@ function loadTV(){
     document.getElementById('tvchart').innerHTML='';
     new TradingView.widget({
       container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
-      timezone:'Asia/Karachi',theme:'dark',style:'1',locale:'en',
-      allow_symbol_change:true,
+      timezone:'Asia/Karachi',theme:'dark',style:tvStyle,locale:'en',
+      allow_symbol_change:true,enable_publishing:false,
+      hide_side_toolbar:false,withdateranges:true,
       studies:selectedStudies(),
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
     });
@@ -640,22 +685,92 @@ function chipGroup(elId,items,onPick,initial){
   items.forEach(function(item,idx){
     var b=document.createElement('button');
     b.type='button';b.textContent=item[0];
+    b.setAttribute('aria-pressed',idx===initial?'true':'false');
     if(idx===initial)b.className='active';
     b.addEventListener('click',function(){
-      Array.prototype.forEach.call(box.children,function(x){x.classList.remove('active');});
+      Array.prototype.forEach.call(box.children,function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed','false');
+      });
       b.classList.add('active');
+      b.setAttribute('aria-pressed','true');
       onPick(item[1]);
     });
     box.appendChild(b);
   });
 }
-chipGroup('watchlist',
-  [['Gold','OANDA:XAUUSD'],['Silver','OANDA:XAGUSD'],['EUR/USD','OANDA:EURUSD'],
-   ['GBP/USD','OANDA:GBPUSD'],['BTC','BINANCE:BTCUSDT'],['Oil','TVC:USOIL']],
-  function(sym){tvSymbol=sym;loadTV();},0);
+var WATCHLIST=[
+  ['Metals',[['Gold','OANDA:XAUUSD'],['Silver','OANDA:XAGUSD']]],
+  ['Forex Majors',[['EUR/USD','OANDA:EURUSD'],['GBP/USD','OANDA:GBPUSD'],
+    ['USD/JPY','OANDA:USDJPY'],['AUD/USD','OANDA:AUDUSD'],['USD/CAD','OANDA:USDCAD'],
+    ['USD/CHF','OANDA:USDCHF'],['NZD/USD','OANDA:NZDUSD']]],
+  ['Crypto',[['BTC','BINANCE:BTCUSDT'],['ETH','BINANCE:ETHUSDT']]],
+  ['Energy / Indices',[['Oil','TVC:USOIL'],['US100','OANDA:NAS100USD'],['US30','OANDA:US30USD']]]
+];
+function updateSymbolUI(){
+  document.getElementById('chartSymbolTitle').textContent=tvSymbol;
+  document.getElementById('symbolStatus').innerHTML='Abhi chart: <b>'+tvSymbol+'</b>'
+    +' • Sirf symbol likhne par OANDA feed khulega; crypto ke liye BINANCE:BTCUSDT jaisa full symbol likhein.';
+  Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
+    var on=b.getAttribute('data-symbol')===tvSymbol;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+function setSymbol(sym){
+  tvSymbol=sym;
+  document.getElementById('symbolInput').value=sym;
+  updateSymbolUI();
+  loadTV();
+}
+(function buildWatchlist(){
+  var box=document.getElementById('watchlist');
+  WATCHLIST.forEach(function(group){
+    var wrap=document.createElement('div');
+    wrap.className='watchgroup';
+    var label=document.createElement('span');
+    label.className='tool-label';
+    label.textContent=group[0];
+    wrap.appendChild(label);
+    var row=document.createElement('div');
+    row.className='chipscroll';
+    row.setAttribute('aria-label',group[0]);
+    group[1].forEach(function(item){
+      var b=document.createElement('button');
+      b.type='button';
+      b.textContent=item[0];
+      b.title=item[1];
+      b.setAttribute('data-symbol',item[1]);
+      b.setAttribute('aria-pressed',item[1]===tvSymbol?'true':'false');
+      if(item[1]===tvSymbol)b.className='active';
+      b.addEventListener('click',function(){setSymbol(item[1]);});
+      row.appendChild(b);
+    });
+    wrap.appendChild(row);
+    box.appendChild(wrap);
+  });
+})();
+function normalizeSymbol(raw){
+  var s=String(raw||'').trim().toUpperCase().replace(/[\s\/]+/g,'');
+  if(!/^[A-Z0-9][A-Z0-9._-]*(:[A-Z0-9][A-Z0-9._-]*)?$/.test(s))return null;
+  return s.indexOf(':')>=0?s:'OANDA:'+s;
+}
+document.getElementById('symbolSearch').addEventListener('submit',function(e){
+  e.preventDefault();
+  var sym=normalizeSymbol(document.getElementById('symbolInput').value);
+  if(!sym){
+    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol samajh nahi aaya — misaal: XAUUSD, EURUSD ya BINANCE:BTCUSDT likhein.</span>';
+    return;
+  }
+  setSymbol(sym);
+});
 chipGroup('timeframes',
-  [['1m','1'],['5m','5'],['15m','15'],['1H','60'],['4H','240'],['1D','D']],
+  [['1m','1'],['5m','5'],['15m','15'],['30m','30'],['1H','60'],['4H','240'],['1D','D'],['1W','W']],
   function(i){tvInterval=i;loadTV();},2);
+chipGroup('charttypes',
+  [['Candles','1'],['Bars','0'],['Line','2'],['Area','3'],['Heikin Ashi','8']],
+  function(s){tvStyle=s;loadTV();},0);
+updateSymbolUI();
 ['✏️','📏','↗️','⬜','🔤','🧲','🔍'].forEach(function(t){
   var b=document.createElement('button');
   b.type='button';b.textContent=t;b.tabIndex=-1;
