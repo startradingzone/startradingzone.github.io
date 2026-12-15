@@ -104,7 +104,7 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
     </nav>
     <div class="headprice">
       <div class="price" id="price">Loading…</div>
-      <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span></div>
+      <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
     </div>
   </div>
 </header>
@@ -147,6 +147,7 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <h2>🕯️ Star Chart + Liquidity Levels</h2>
       <canvas id="chart" width="1200" height="440"></canvas>
       <p class="hint">Gold lines = Buy-Side Liquidity (BSL, purane highs ke upar stops), blue lines = Sell-Side Liquidity (SSL, purane lows ke neeche stops).</p>
+      <p class="hint">Note: Upar wala TradingView chart OANDA ka XAUUSD spot price dikhata hai, jabke ye Star chart aur order flow gold-backed PAXG ke live market data par chalta hai — is liye TradingView se chhota sa price farq normal hai. Data har 5 second mein refresh hota hai.</p>
     </section>
 
     <section class="card wide" id="setup">
@@ -226,7 +227,7 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
 
 <footer>
   <p class="warn">⚠️ Risk warning: Trading mein nuqsan ka khatra hota hai. Ye website sirf educational analysis ke liye hai, financial advice nahi, aur profit ki koi guarantee nahi.</p>
-  <p>Star Trading Zone ka design original hai. Live chart TradingView ke official free widget se aata hai. Order-flow data free public gold-backed PAXG market orders aur order book se liya jata hai — broker ka asal forex footprint paid feed hota hai, is liye levels ko guide samjhein, exact broker data nahi. Data har 20 second mein refresh hota hai.</p>
+  <p>Star Trading Zone ka design original hai. Live chart TradingView ke official free widget se aata hai. Order-flow data free public gold-backed PAXG market orders aur order book se liya jata hai — broker ka asal forex footprint paid feed hota hai, is liye levels ko guide samjhein, exact broker data nahi. Data har 5 second mein refresh hota hai.</p>
 </footer>
 
 <nav class="bottomnav" aria-label="Mobile">
@@ -238,7 +239,7 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
 
 <script>
 var $=function(id){return document.getElementById(id)};
-var state={}, heatHist=[], lastTrades=[], journal=[];
+var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null;
 var fmt=function(n,d){if(d===undefined)d=2;return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})};
 
 /* Free public market data: Binance public mirror first, main API as fallback */
@@ -377,6 +378,8 @@ $('dlj').addEventListener('click',function(){
 renderJ();calc();
 
 function load(){
+  if(loading)return;
+  loading=true;
   Promise.all([
     api('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=320'),
     api('/api/v3/aggTrades?symbol=PAXGUSDT&limit=1000'),
@@ -391,8 +394,15 @@ function load(){
     var eq=(hi+lo)/2;
     var bull=last.c>c[c.length-50].c,premium=last.c>eq;
     var atr=c.slice(-14).reduce(function(s,v){return s+v.h-v.l;},0)/14;
-    $('price').textContent='$'+fmt(last.c);
+    var livePrice=t.length?+t[t.length-1].p:last.c;
+    $('price').textContent='$'+fmt(livePrice);
+    if(lastShownPrice!==null&&livePrice!==lastShownPrice){
+      $('price').style.color=livePrice>lastShownPrice?'#00c896':'#ff5c5c';
+    }
+    lastShownPrice=livePrice;
     $('livedot').style.background='#00c896';
+    var pktNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
+    $('updated').textContent='• Updated '+pktNow.toLocaleTimeString();
     $('bias').textContent='Bias: '+(bull?'Bullish':'Bearish');
     $('zone').textContent=(premium?'Premium':'Discount')+' • EQ $'+fmt(eq);
 
@@ -509,10 +519,10 @@ function load(){
     $('price').textContent='Data error';
     $('livedot').style.background='#ff5c5c';
     $('clock').textContent='Internet / data source check karein — dobara try ho raha hai';
-  });
+  }).then(function(){loading=false;});
 }
 load();
-setInterval(load,20000);
+setInterval(load,5000);
 setInterval(killzone,30000);
 </script>
 <script src="https://s3.tradingview.com/tv.js"></script>
