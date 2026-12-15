@@ -29,12 +29,15 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#08142
 .headprice{text-align:right}
 .price{font-size:26px;font-weight:900;line-height:1}
 .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
-main{max-width:1280px;margin:auto;padding:14px 16px 8px}
-.hero{padding:18px 2px 6px}
+main{max-width:1440px;margin:auto;padding:10px 12px 8px}
+.hero{padding:16px 2px 2px}
+#chart-sec{padding:12px;border-color:var(--btnline);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#chart-sec h2{font-size:20px}
+.livebadge{display:inline-block;background:var(--green);color:#03251c;font-size:11px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:8px}
 .hero h1{margin:0;font-size:clamp(26px,4.5vw,42px);line-height:1.12;font-weight:900}
 .hero h1 .gold{color:var(--gold)}
 .hero p{color:var(--muted);font-size:15px;line-height:1.6;max-width:760px;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:0}
 @media(min-width:900px){
   .grid{grid-template-columns:1fr 1fr}
   .wide{grid-column:1/-1}
@@ -53,8 +56,8 @@ button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .chartrow{display:flex;gap:8px}
 .toolsbar{display:flex;flex-direction:column;gap:6px}
 .toolsbar button{padding:8px 9px;font-size:15px;line-height:1}
-#tvchart{flex:1;min-width:0;height:540px;border-radius:12px;overflow:hidden;background:#040a16}
-@media(max-width:640px){#tvchart{height:440px}.toolsbar{display:none}}
+#tvchart{flex:1;min-width:0;height:72vh;min-height:560px;max-height:920px;border-radius:12px;overflow:hidden;background:#040a16}
+@media(max-width:640px){#tvchart{height:68vh;min-height:520px}.toolsbar{display:none}main{padding:8px 8px 8px}#chart-sec{padding:10px}}
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gauge{text-align:center;background:var(--panel2);border-radius:14px;padding:14px 8px}
 .ring{width:112px;height:112px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900}
@@ -110,14 +113,10 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
 </header>
 
 <main>
-  <div class="hero">
-    <h1>Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
-    <p>Live chart, liquidity heatmap, volume footprint, delta aur buying/selling pressure — SMC/ICT setup engine ke saath. Market orders dekh kar samjhein ke bare players kis taraf hain.</p>
-  </div>
 
   <div class="grid">
     <section class="card wide" id="chart-sec">
-      <h2>📈 Live Pro Chart</h2>
+      <h2>📈 Live Pro Chart — OANDA XAUUSD<span class="livebadge">LIVE</span></h2>
       <div class="chips" id="watchlist" aria-label="Watchlist"></div>
       <div class="chips" id="timeframes" aria-label="Timeframes" style="margin-top:0"></div>
       <div class="chartrow">
@@ -126,29 +125,10 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       </div>
       <p class="hint">Drawing tools, indicators aur timeframes chart ke andar available hain. Upar se symbol aur timeframe badlein.</p>
     </section>
-
-    <section class="card">
-      <h2>📶 Volume Profile</h2>
-      <canvas id="vprofile" width="1000" height="400"></canvas>
-      <p class="hint">Har price level par traded volume — lambi bar matlab zyada volume. POC (sab se zyada volume wala level) gold rang mein highlight hai. Green = buying, red = selling.</p>
-    </section>
-
-    <section class="card">
-      <h2>📊 Indicators Panel</h2>
-      <div id="indicators" class="muted">Loading…</div>
-      <div class="chips" style="margin-bottom:0">
-        <span class="chip" id="bias">Bias —</span>
-        <span class="chip" id="zone">Zone —</span>
-        <span class="chip" id="kill">Killzone —</span>
-      </div>
-    </section>
-
-    <section class="card wide">
-      <h2>🕯️ Star Chart + Liquidity Levels</h2>
-      <canvas id="chart" width="1200" height="440"></canvas>
-      <p class="hint">Gold lines = Buy-Side Liquidity (BSL, purane highs ke upar stops), blue lines = Sell-Side Liquidity (SSL, purane lows ke neeche stops).</p>
-      <p class="hint">Note: Upar wala TradingView chart OANDA ka XAUUSD spot price dikhata hai, jabke ye Star chart aur order flow gold-backed PAXG ke live market data par chalta hai — is liye TradingView se chhota sa price farq normal hai. Data har 5 second mein refresh hota hai.</p>
-    </section>
+    <div class="hero wide" style="grid-column:1/-1">
+      <h1 style="font-size:clamp(22px,3.5vw,32px)">Gold ka <span class="gold">order flow</span>, ek hi screen par</h1>
+      <p>Upar OANDA ka live chart hai. Neeche liquidity heatmap, volume footprint, delta aur buying/selling pressure — SMC/ICT setup engine ke saath. Market orders dekh kar samjhein ke bare players kis taraf hain.</p>
+    </div>
 
     <section class="card wide" id="setup">
       <h2>🎯 SMC/ICT Setup Engine</h2>
@@ -158,13 +138,11 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <div id="plan"></div>
       <p class="hint">Score bias, premium/discount zone, killzone timing, delta aur pressure ko mila kar banta hai. Ye educational analysis hai — trade ka faisla aur risk hamesha aap ka apna hai.</p>
     </section>
-
     <section class="card wide" id="flow">
       <h2>🔥 Order Book Heatmap + Volume Dots</h2>
       <canvas id="heat" width="1200" height="480"></canvas>
       <p class="hint">Bright levels = zyada resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot ka size volume ke hisaab se. Time left se right jata hai.</p>
     </section>
-
     <section class="card">
       <h2>⚖️ Buying vs Selling Pressure</h2>
       <div class="gauges">
@@ -179,24 +157,40 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
         <tr><td>Bid/Ask imbalance</td><td id="imb">—</td></tr>
       </table>
     </section>
-
     <section class="card">
       <h2>🧊 Absorption / Iceberg Alerts</h2>
       <div id="alerts" class="muted">Analyzing…</div>
       <p class="hint">Jahan heavy volume ke bawajood price level hold kare, wahan bare player ke chhupe hue (iceberg) orders ho sakte hain.</p>
     </section>
-
     <section class="card">
       <h2>👣 Volume Footprint Ladder</h2>
       <div id="ladder" class="muted">Loading…</div>
     </section>
-
     <section class="card">
       <h2>📚 DOM — Market Orders Book</h2>
       <div id="dom" class="muted">Loading…</div>
       <p class="hint">Bid = kharidne walon ke resting orders, Ask = bechne walon ke. Qty zyada matlab us level par zyada liquidity.</p>
     </section>
-
+    <section class="card">
+      <h2>📶 Volume Profile</h2>
+      <canvas id="vprofile" width="1000" height="400"></canvas>
+      <p class="hint">Har price level par traded volume — lambi bar matlab zyada volume. POC (sab se zyada volume wala level) gold rang mein highlight hai. Green = buying, red = selling.</p>
+    </section>
+    <section class="card">
+      <h2>📊 Indicators Panel</h2>
+      <div id="indicators" class="muted">Loading…</div>
+      <div class="chips" style="margin-bottom:0">
+        <span class="chip" id="bias">Bias —</span>
+        <span class="chip" id="zone">Zone —</span>
+        <span class="chip" id="kill">Killzone —</span>
+      </div>
+    </section>
+    <section class="card wide">
+      <h2>🕯️ Star Chart + Liquidity Levels</h2>
+      <canvas id="chart" width="1200" height="440"></canvas>
+      <p class="hint">Gold lines = Buy-Side Liquidity (BSL, purane highs ke upar stops), blue lines = Sell-Side Liquidity (SSL, purane lows ke neeche stops).</p>
+      <p class="hint">Note: Upar wala TradingView chart OANDA ka XAUUSD spot price dikhata hai, jabke ye Star chart aur order flow gold-backed PAXG ke live market data par chalta hai — is liye TradingView se chhota sa price farq normal hai. Data har 5 second mein refresh hota hai.</p>
+    </section>
     <section class="card" id="tools">
       <h2>🧮 Risk Calculator</h2>
       <label>Balance ($)<input id="bal" type="number" value="1000" min="0"></label>
@@ -205,7 +199,6 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <div id="lot" style="margin-top:14px;font-size:16px"></div>
       <p class="hint">Gold par 1.00 lot = 100 oz, is liye $1 move = $100 per lot. SL distance setup engine se khud bhar jata hai, aap badal bhi sakte hain.</p>
     </section>
-
     <section class="card">
       <h2>📓 Trade Journal</h2>
       <div class="btnrow" style="margin-top:4px">
@@ -215,6 +208,7 @@ nav.bottomnav b{display:block;font-size:19px;line-height:1.25}
       <div id="journal" style="margin-top:10px"></div>
       <p class="hint">Journal is page ke session mein rehta hai — page band karne se pehle download kar lein taake record mehfooz rahe.</p>
     </section>
+
   </div>
 
   <div class="features" aria-label="Features">
