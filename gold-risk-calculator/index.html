@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Risk Calculator — XAUUSD Lot Size Calculator | Star Trading Charts</title>
+<meta name="description" content="Free XAUUSD lot size calculator: enter balance, risk percentage and stop-loss distance to get your gold position size. One lot equals 100 ounces.">
+<link rel="canonical" href="https://startradingzone.github.io/gold-risk-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="Gold Risk Calculator — XAUUSD Lot Size Calculator | Star Trading Charts">
+<meta property="og:description" content="Free XAUUSD lot size calculator: enter balance, risk percentage and stop-loss distance to get your gold position size. One lot equals 100 ounces.">
+<meta property="og:url" content="https://startradingzone.github.io/gold-risk-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gold Risk Calculator — XAUUSD Lot Size Calculator | Star Trading Charts">
+<meta name="twitter:description" content="Free XAUUSD lot size calculator: enter balance, risk percentage and stop-loss distance to get your gold position size. One lot equals 100 ounces.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Gold Risk Calculator — XAUUSD Lot Size Calculator | Star Trading Charts", "description": "Free XAUUSD lot size calculator: enter balance, risk percentage and stop-loss distance to get your gold position size. One lot equals 100 ounces.", "url": "https://startradingzone.github.io/gold-risk-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Star Trading Charts", "url": "https://startradingzone.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is gold lot size calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Risk amount in dollars divided by stop-loss distance multiplied by 100, because one standard gold lot is 100 ounces and a $1 move equals $100 per lot."}}, {"@type": "Question", "name": "What risk percentage should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Many traders risk 0.5% to 2% per trade. Smaller risk survives losing streaks and suits volatile gold markets, especially while learning."}}, {"@type": "Question", "name": "Why does a wider stop mean a smaller lot?", "acceptedAnswer": {"@type": "Answer", "text": "Your money risk stays fixed, so a wider stop distance must be balanced by a smaller position to lose the same amount if stopped out."}}, {"@type": "Question", "name": "Does the calculator guarantee safe trading?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a planning tool. Spreads, slippage and broker contract sizes vary, and no calculator can guarantee profit or prevent losses."}}]}]}</script>
+<style>
+:root{--navy:#071426;--navy2:#0d2138;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--card:#0e243c;--line:#1e3a57}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.65}
+a{color:var(--gold2)}header{position:sticky;top:0;background:rgba(7,20,38,.95);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:980px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+main{max-width:860px;margin:auto;padding:28px 16px 48px}h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.2;margin:.2em 0 .4em}
+h2{color:var(--gold2);margin-top:1.6em;font-size:1.3rem}h3{margin-top:1.2em}p,li{color:#d7e3ef}.lead{font-size:1.08rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:#fff}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 6px}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#081a2e;color:#fff;font-size:1rem}
+button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background:var(--gold);color:#231a05;font-weight:800;cursor:pointer;font-size:1rem}
+.result{font-size:1.15rem;font-weight:700;color:var(--gold2);margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{color:var(--gold2)}
+@media(max-width:560px){.bar{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="https://startradingzone.github.io/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="https://startradingzone.github.io/">Live Charts</a>
+<a class="pill" href="https://youtube.com/@guardeerfree" rel="noopener">▶ YouTube</a>
+<a class="pill" href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">💬 WhatsApp Community</a>
+<a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
+</nav></div></header>
+<main>
+<h1>Gold Risk Calculator — XAUUSD Lot Size</h1>
+<p class="lead">Enter your balance, risk percentage and stop-loss distance. The calculator returns the lot size that keeps your money risk exactly where you planned it.</p>
+
+<p>Position sizing is where good analysis becomes a survivable trade. On gold, one standard lot equals 100 ounces, so a one-dollar move in XAUUSD is worth 100 dollars per lot. That single fact explains why gold accounts blow up: a trader who risks a full lot with a ten-dollar stop is risking one thousand dollars, whether they realised it or not. This calculator turns your account balance, chosen risk percentage and stop-loss distance into a sensible lot size before you enter.</p>
+<div class="card">
+<label for="bal">Account balance ($)</label>
+<input id="bal" type="number" value="1000" min="1" step="any">
+<label for="risk">Risk per trade (%)</label>
+<input id="risk" type="number" value="1" min="0.1" max="100" step="any">
+<label for="sl">Stop-loss distance ($ move in gold price)</label>
+<input id="sl" type="number" value="5" min="0.1" step="any">
+<button type="button" onclick="calcLot()">Calculate Lot Size</button>
+<p class="result" id="out" aria-live="polite"></p>
+</div>
+<script>
+function calcLot(){
+  var bal=parseFloat(document.getElementById('bal').value);
+  var risk=parseFloat(document.getElementById('risk').value);
+  var sl=parseFloat(document.getElementById('sl').value);
+  var out=document.getElementById('out');
+  if(!(bal>0&&risk>0&&sl>0)){out.textContent='Please enter valid positive numbers.';return;}
+  var riskUsd=bal*risk/100;
+  var lot=riskUsd/(sl*100);
+  out.textContent='Risk amount: $'+riskUsd.toFixed(2)+'  |  Lot size: '+lot.toFixed(3)+' lots (approx. '+(lot*100).toFixed(1)+' oz)';
+}
+calcLot();
+</script>
+<h2>How the calculation works</h2>
+<p>First, the calculator converts your risk percentage into money: a 1,000 dollar account risking one percent can lose 10 dollars on the trade. Next it divides that amount by the value of the stop: with a five-dollar stop distance, one full lot would lose 500 dollars, so the correct size is 10 divided by 500, which is 0.02 lots. The same formula works for any balance. Notice that a wider stop automatically means a smaller lot — your money risk stays constant while the market gets the room it needs.</p>
+<h2>Choosing a risk percentage</h2>
+<p>Many professional traders risk between half a percent and two percent per trade. At one percent risk, even ten losses in a row leave roughly ninety percent of the account intact, giving your edge time to work. At ten percent risk, the same losing streak nearly destroys the account. Gold is volatile around news, so smaller risk is usually wiser while you are learning, and increasing size should follow a proven journal record, not a recent win.</p>
+<h2>Stop distance, spreads and slippage</h2>
+<p>Measure the stop from your entry to the level that invalidates the idea — beyond the order block, swing point or liquidity sweep — rather than choosing a round number that feels comfortable. Remember that the spread and possible slippage around news add to the real cost, so leave a small buffer. The <a href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT setup engine</a> suggests entry, stop and target levels from structure, and its stop distance can be typed straight into this calculator.</p>
+<table><tr><th>Balance</th><th>Risk</th><th>Stop distance</th><th>Lot size</th></tr>
+<tr><td>$500</td><td>1% ($5)</td><td>$5</td><td>0.010</td></tr>
+<tr><td>$1,000</td><td>1% ($10)</td><td>$5</td><td>0.020</td></tr>
+<tr><td>$1,000</td><td>2% ($20)</td><td>$10</td><td>0.020</td></tr>
+<tr><td>$5,000</td><td>1% ($50)</td><td>$8</td><td>0.063</td></tr></table>
+<p>Check your broker's minimum lot and contract size, because some brokers use different gold contract specifications. This calculator is an educational planning tool based on the standard 100-ounce lot; it is not financial advice and cannot guarantee any trading outcome.</p>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How is gold lot size calculated?</summary><p>Risk amount in dollars divided by stop-loss distance multiplied by 100, because one standard gold lot is 100 ounces and a $1 move equals $100 per lot.</p></details>
+<details><summary>What risk percentage should I use?</summary><p>Many traders risk 0.5% to 2% per trade. Smaller risk survives losing streaks and suits volatile gold markets, especially while learning.</p></details>
+<details><summary>Why does a wider stop mean a smaller lot?</summary><p>Your money risk stays fixed, so a wider stop distance must be balanced by a smaller position to lose the same amount if stopped out.</p></details>
+<details><summary>Does the calculator guarantee safe trading?</summary><p>No. It is a planning tool. Spreads, slippage and broker contract sizes vary, and no calculator can guarantee profit or prevent losses.</p></details>
+<h2>Explore Related Tools</h2>
+<div class="related"><a class="pill" href="https://startradingzone.github.io/xauusd-live-chart/">XAUUSD Live Chart</a>
+<a class="pill" href="https://startradingzone.github.io/gold-order-flow/">Gold Order Flow</a>
+<a class="pill" href="https://startradingzone.github.io/volume-footprint/">Volume Footprint</a>
+<a class="pill" href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT Setup Engine</a>
+<a class="pill" href="https://startradingzone.github.io/gold-risk-calculator/">Gold Risk Calculator</a>
+<a class="pill" href="https://startradingzone.github.io/star-trading-zone-apk/">Download APK</a></div>
+<div class="card"><strong>Learn with the community:</strong> Watch free Urdu/Hindi trading lessons on
+<a href="https://youtube.com/@guardeerfree" rel="noopener">YouTube @guardeerfree</a> and join the
+<a href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">WhatsApp Community</a> for chart updates and discussion.</div>
+</main>
+<footer>
+<a href="https://startradingzone.github.io/about/">About</a>·<a href="https://startradingzone.github.io/contact/">Contact</a>·<a href="https://startradingzone.github.io/privacy/">Privacy</a>·
+<a href="https://startradingzone.github.io/terms/">Terms</a>·<a href="https://startradingzone.github.io/risk-disclaimer/">Risk Disclaimer</a>
+<p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
+</footer>
+
+</body>
+</html>
