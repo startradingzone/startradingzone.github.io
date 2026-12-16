@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMC/ICT Setup Engine for Gold — Bias, Zones, Killzones | Star Trading Charts</title>
+<meta name="description" content="Free SMC/ICT setup engine for XAUUSD: daily and 4H bias, premium/discount zones, killzone timing, liquidity, order blocks, FVGs, delta and pressure in one score.">
+<link rel="canonical" href="https://startradingzone.github.io/smc-ict-setup-engine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="SMC/ICT Setup Engine for Gold — Bias, Zones, Killzones | Star Trading Charts">
+<meta property="og:description" content="Free SMC/ICT setup engine for XAUUSD: daily and 4H bias, premium/discount zones, killzone timing, liquidity, order blocks, FVGs, delta and pressure in one score.">
+<meta property="og:url" content="https://startradingzone.github.io/smc-ict-setup-engine/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SMC/ICT Setup Engine for Gold — Bias, Zones, Killzones | Star Trading Charts">
+<meta name="twitter:description" content="Free SMC/ICT setup engine for XAUUSD: daily and 4H bias, premium/discount zones, killzone timing, liquidity, order blocks, FVGs, delta and pressure in one score.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "SMC/ICT Setup Engine for Gold — Bias, Zones, Killzones | Star Trading Charts", "description": "Free SMC/ICT setup engine for XAUUSD: daily and 4H bias, premium/discount zones, killzone timing, liquidity, order blocks, FVGs, delta and pressure in one score.", "url": "https://startradingzone.github.io/smc-ict-setup-engine/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Star Trading Charts", "url": "https://startradingzone.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the SMC/ICT setup engine score?", "acceptedAnswer": {"@type": "Answer", "text": "It scores bias, premium/discount zone, killzone timing, delta and buying/selling pressure from 0 to 100, with a grade and entry, stop and target suggestions."}}, {"@type": "Question", "name": "What is a killzone in ICT trading?", "acceptedAnswer": {"@type": "Answer", "text": "A killzone is a high-volume session window, mainly London and New York, when institutional activity makes setups more reliable. The site shows killzone timing in Pakistan time."}}, {"@type": "Question", "name": "Is this a signal service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational checklist that organises analysis. It does not guarantee profit and every decision remains the trader's own."}}, {"@type": "Question", "name": "Why does the engine sometimes say no trade?", "acceptedAnswer": {"@type": "Answer", "text": "When bias, zone, timing and order flow do not align, the highest-quality decision is often to wait. Protecting capital is part of the system."}}]}]}</script>
+<style>
+:root{--navy:#071426;--navy2:#0d2138;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--card:#0e243c;--line:#1e3a57}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.65}
+a{color:var(--gold2)}header{position:sticky;top:0;background:rgba(7,20,38,.95);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:980px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+main{max-width:860px;margin:auto;padding:28px 16px 48px}h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.2;margin:.2em 0 .4em}
+h2{color:var(--gold2);margin-top:1.6em;font-size:1.3rem}h3{margin-top:1.2em}p,li{color:#d7e3ef}.lead{font-size:1.08rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:#fff}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 6px}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#081a2e;color:#fff;font-size:1rem}
+button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background:var(--gold);color:#231a05;font-weight:800;cursor:pointer;font-size:1rem}
+.result{font-size:1.15rem;font-weight:700;color:var(--gold2);margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{color:var(--gold2)}
+@media(max-width:560px){.bar{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="https://startradingzone.github.io/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="https://startradingzone.github.io/">Live Charts</a>
+<a class="pill" href="https://youtube.com/@guardeerfree" rel="noopener">▶ YouTube</a>
+<a class="pill" href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">💬 WhatsApp Community</a>
+<a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
+</nav></div></header>
+<main>
+<h1>SMC/ICT Setup Engine for Gold (XAUUSD)</h1>
+<p class="lead">Smart Money Concepts and ICT ideas, organised into one checklist: bias first, zone second, timing third — and only then an entry idea, scored from 0 to 100.</p>
+
+<p>Most losing trades are not bad entries; they are trades taken against the higher-timeframe bias, in the wrong part of the range, at a dead time of day. The SMC/ICT setup engine on the <a href="https://startradingzone.github.io/">Star Trading Charts homepage</a> exists to prevent exactly that. It combines market bias, premium and discount zones, killzone timing, delta and buying/selling pressure into a single score with a grade, so you can see at a glance whether conditions genuinely line up or whether patience is the better position.</p>
+<h2>Bias: trade with the higher timeframe</h2>
+<p>The engine reads daily and four-hour structure to label the market bullish, bearish or neutral. In a bullish bias, the plan is to look for long setups on pullbacks rather than shorting every green candle; in a bearish bias, rallies are treated as opportunities to sell. When structure is messy and the bias is neutral, the honest answer is often no trade. Aligning with bias does not make a trade safe, but fighting it makes every other part of the plan harder.</p>
+<h2>Premium, discount and liquidity</h2>
+<p>Within the current range, the upper half is premium and the lower half is discount, divided by the equilibrium midpoint. Smart-money style trading prefers buying in discount and selling in premium, because entries there offer better reward relative to the stop. The Star chart also marks buy-side liquidity above old highs and sell-side liquidity below old lows — pools of stop orders that price frequently hunts before the real move. A sweep of liquidity into an order block or fair value gap, followed by a market-structure shift, is the classic ICT sequence the engine is designed around.</p>
+<h2>Killzones: when gold actually moves</h2>
+<p>ICT killzones focus on the hours when institutional volume enters: the London session and the New York session, shown on the site in Pakistan time for local traders. Setups that form inside a killzone, at a meaningful level, with order-flow confirmation are simply higher quality than identical shapes at random hours. The engine includes timing in its score so a beautiful pattern in a dead market does not outrank a solid pattern when volume is present.</p>
+<h2>Score, grade and the no-trade answer</h2>
+<p>The 0–100 score blends bias, zone, killzone timing, delta and pressure, and is translated into a grade and a plain-language bias such as buy-side, sell-side or no trade. Entry zone, stop loss and take-profit levels are suggested from structure so the idea can be judged as a complete plan, and the stop distance feeds the <a href="https://startradingzone.github.io/gold-risk-calculator/">gold risk calculator</a> automatically. A low score is information too: it tells you the market is not offering your setup, and protecting capital is a valid decision.</p>
+<div class="note"><strong>Honesty note:</strong> the setup engine is an educational checklist, not a signal service. It uses the OANDA chart for price and free public gold-backed PAXG data for order-flow inputs, and it cannot guarantee that any setup will work.</div>
+<p>Use the engine to slow down. Check bias before the session, mark your zones, wait for price to come to you inside a killzone, confirm with the <a href="https://startradingzone.github.io/volume-footprint/">volume footprint</a>, size the trade properly, and journal the result. That routine, repeated, is worth more than any single indicator.</p>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What does the SMC/ICT setup engine score?</summary><p>It scores bias, premium/discount zone, killzone timing, delta and buying/selling pressure from 0 to 100, with a grade and entry, stop and target suggestions.</p></details>
+<details><summary>What is a killzone in ICT trading?</summary><p>A killzone is a high-volume session window, mainly London and New York, when institutional activity makes setups more reliable. The site shows killzone timing in Pakistan time.</p></details>
+<details><summary>Is this a signal service?</summary><p>No. It is an educational checklist that organises analysis. It does not guarantee profit and every decision remains the trader's own.</p></details>
+<details><summary>Why does the engine sometimes say no trade?</summary><p>When bias, zone, timing and order flow do not align, the highest-quality decision is often to wait. Protecting capital is part of the system.</p></details>
+<h2>Explore Related Tools</h2>
+<div class="related"><a class="pill" href="https://startradingzone.github.io/xauusd-live-chart/">XAUUSD Live Chart</a>
+<a class="pill" href="https://startradingzone.github.io/gold-order-flow/">Gold Order Flow</a>
+<a class="pill" href="https://startradingzone.github.io/volume-footprint/">Volume Footprint</a>
+<a class="pill" href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT Setup Engine</a>
+<a class="pill" href="https://startradingzone.github.io/gold-risk-calculator/">Gold Risk Calculator</a>
+<a class="pill" href="https://startradingzone.github.io/star-trading-zone-apk/">Download APK</a></div>
+<div class="card"><strong>Learn with the community:</strong> Watch free Urdu/Hindi trading lessons on
+<a href="https://youtube.com/@guardeerfree" rel="noopener">YouTube @guardeerfree</a> and join the
+<a href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">WhatsApp Community</a> for chart updates and discussion.</div>
+</main>
+<footer>
+<a href="https://startradingzone.github.io/about/">About</a>·<a href="https://startradingzone.github.io/contact/">Contact</a>·<a href="https://startradingzone.github.io/privacy/">Privacy</a>·
+<a href="https://startradingzone.github.io/terms/">Terms</a>·<a href="https://startradingzone.github.io/risk-disclaimer/">Risk Disclaimer</a>
+<p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
+</footer>
+
+</body>
+</html>
