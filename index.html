@@ -174,6 +174,19 @@ footer .socialbar{padding:0 0 12px}
   border-radius:999px;padding:7px 10px;font-size:13px;font-weight:600;min-height:34px;cursor:pointer;max-width:170px}
 .goog-te-banner-frame{display:none!important}
 body{top:0!important}
+
+/* Black Gold V26 (website JS version) */
+.indbtn.bgbtn{border-color:#e5cf0f;background:#141414;color:#e5cf0f;font-weight:800}
+.indbtn.bgbtn .pill{background:#2e2e2e;color:#e5cf0f}
+.indbtn.bgbtn.on{background:#e5cf0f;color:#141414;border-color:#e5cf0f}
+.indbtn.bgbtn.on .pill{background:#141414;color:#e5cf0f}
+#blackgold{display:none;margin-top:10px;background:#0d0d0d;border:1px solid #e5cf0f;border-radius:12px;padding:12px}
+#blackgold.show{display:block}
+#blackgold h3{margin:0 0 4px;font-size:16px;color:#e5cf0f}
+#blackgold .bgnote{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 8px}
+#bgstats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#bgstats .chip{background:#1c1c1c;border-color:#3a3a3a}
+#blackgold .btnrow{margin-top:8px}
 </style>
 </head>
 <body>
@@ -238,6 +251,17 @@ body{top:0!important}
           <button id="indclear" type="button">🧹 All off — Clean chart</button>
           <div id="indstatus" role="status">Clean chart — no indicators applied.</div>
         </aside>
+      </div>
+      
+      <div id="blackgold" aria-label="Black Gold V26 indicator">
+        <h3>⭐ BLACK-GOLD V26-ULTRA</h3>
+        <p class="bgnote">Website version of the TFX Gold Sniper V26 indicator (D-RSI signals + RR 2.0 boxes), calculated live on this site's gold data (PAXG, 15m — same feed as the order flow below). Green dot = Buy, red dot = Sell, black dot = Exit. It runs under the TradingView chart because Pine code cannot be injected into the TradingView widget; for the exact original on TradingView, copy the Pine code below into TradingView's Pine Editor.</p>
+        <canvas id="bgchart" width="1200" height="520"></canvas>
+        <div id="bgstats"></div>
+        <div class="btnrow">
+          <button id="bgcopy" type="button">📋 Copy Pine code (TradingView)</button>
+          <button id="bgdl" type="button">⬇️ Download Pine code (.txt)</button>
+        </div>
       </div>
       <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Changing the chart symbol does not affect the gold order flow below.</p>
     </section>
@@ -355,7 +379,7 @@ body{top:0!important}
 
 <script>
 var $=function(id){return document.getElementById(id)};
-var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null;
+var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null, bgCandles=[];
 var fmt=function(n,d){if(d===undefined)d=2;return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})};
 
 /* Free public market data: Binance public mirror first, main API as fallback */
@@ -502,7 +526,8 @@ function load(){
     api('/api/v3/depth?symbol=PAXGUSDT&limit=100')
   ]).then(function(res){
     var k=res[0],t=res[1],dep=res[2];
-    var c=k.map(function(v){return{o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
+    var c=k.map(function(v){return{t:+v[0],o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
+    bgCandles=c; if(typeof bgOn!=='undefined'&&bgOn)drawBlackGold();
     var last=c[c.length-1],sw=swings(c);
     var recent=c.slice(-96);
     var hi=Math.max.apply(null,recent.map(function(v){return v.h;}));
@@ -664,6 +689,7 @@ function selectedStudies(){
 function updateIndStatus(){
   var names=INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
     .map(function(ind){return ind[0];});
+  if(typeof bgOn!=='undefined'&&bgOn)names.unshift('Black Gold V26');
   document.getElementById('indstatus').textContent=names.length
     ? 'Applied: '+names.join(', ')
     : 'Clean chart — no indicators applied.';
@@ -683,8 +709,192 @@ function loadTV(){
     document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart failed to load — check your internet and refresh the page.</div>';
   }
 }
+
+/* ===== Black Gold V26 — website JS version of TFX Gold Sniper V26 BLACK-GOLD =====
+   Faithful port of the Pine logic with its default inputs:
+   RSI(14) -> polynomial derivative (order 2, length 28) = D-RSI,
+   signal line = EMA(D-RSI, 2), Buy/Sell/Exit on signal-line crossing,
+   RR box 2.0 with entry = signal bar open, SL = previous bar low/high.
+   Runs on the site's own PAXG 15m candles (bgCandles); the Pine original
+   cannot be injected into the TradingView widget iframe. */
+var bgOn=false;
+function bgRsiSeries(closes,len){
+  var out=new Array(closes.length).fill(null),gain=0,loss=0,i,d;
+  for(i=1;i<=len&&i<closes.length;i++){d=closes[i]-closes[i-1];if(d>0)gain+=d;else loss-=d;}
+  gain/=len;loss/=len;
+  if(closes.length>len)out[len]=loss===0?100:100-100/(1+gain/loss);
+  for(i=len+1;i<closes.length;i++){
+    d=closes[i]-closes[i-1];
+    gain=(gain*(len-1)+(d>0?d:0))/len;
+    loss=(loss*(len-1)+(d<0?-d:0))/len;
+    out[i]=loss===0?100:100-100/(1+gain/loss);
+  }
+  return out;
+}
+function bgPolyDerivWeights(window,degree){
+  /* Least-squares polynomial fit over x=0..window-1; returns weights w so
+     derivative at x=window-1 equals sum(w[j]*y[j]). Solves normal equations. */
+  var n=degree+1,A=[],b=[],i,j,k;
+  for(i=0;i<n;i++){A.push(new Array(n).fill(0));b.push(0);}
+  for(var x=0;x<window;x++){
+    var p=[1];for(i=1;i<2*degree+1;i++)p.push(p[i-1]*x);
+    for(i=0;i<n;i++)for(j=0;j<n;j++)A[i][j]+=p[i+j];
+  }
+  /* derivative vector at x=window-1: d/dx sum(a_i x^i) */
+  var dv=new Array(n).fill(0);
+  for(i=1;i<n;i++)dv[i]=i*Math.pow(window-1,i-1);
+  /* solve A^T z = dv (A symmetric) by Gaussian elimination */
+  var M=A.map(function(row,i){return row.concat([dv[i]]);});
+  for(i=0;i<n;i++){
+    var piv=i;for(k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[piv][i]))piv=k;
+    var tmp=M[i];M[i]=M[piv];M[piv]=tmp;
+    for(k=i+1;k<n;k++){var f=M[k][i]/M[i][i];for(j=i;j<=n;j++)M[k][j]-=f*M[i][j];}
+  }
+  var z=new Array(n).fill(0);
+  for(i=n-1;i>=0;i--){var s=M[i][n];for(j=i+1;j<n;j++)s-=M[i][j]*z[j];z[i]=s/M[i][i];}
+  var w=new Array(window).fill(0);
+  for(var xx=0;xx<window;xx++){var s2=0,pw=1;for(i=0;i<n;i++){s2+=z[i]*pw;pw*=xx;}w[xx]=s2;}
+  return w;
+}
+function blackGoldCalc(candles){
+  var closes=candles.map(function(v){return v.c;});
+  var rsi=bgRsiSeries(closes,14);
+  var W=28,w=bgPolyDerivWeights(W,2);
+  var drsi=new Array(candles.length).fill(null);
+  for(var i=0;i<candles.length;i++){
+    if(i-W+1<0||rsi[i-W+1]===null)continue;
+    var s=0,ok=true;
+    for(var j=0;j<W;j++){var v=rsi[i-W+1+j];if(v===null){ok=false;break;}s+=w[j]*v;}
+    if(ok)drsi[i]=s;
+  }
+  var sig=new Array(candles.length).fill(null),k=2/(2+1),e=null;
+  for(i=0;i<candles.length;i++){
+    if(drsi[i]===null)continue;
+    e=(e===null)?drsi[i]:drsi[i]*k+e*(1-k);
+    sig[i]=e;
+  }
+  var signals=[];
+  for(i=1;i<candles.length;i++){
+    if(drsi[i]===null||drsi[i-1]===null||sig[i]===null||sig[i-1]===null)continue;
+    var up=drsi[i]>sig[i]&&drsi[i-1]<=sig[i-1];
+    var dn=drsi[i]<sig[i]&&drsi[i-1]>=sig[i-1];
+    if(up){var slB=candles[i-1].l,enB=candles[i].o;
+      signals.push({i:i,type:'BUY',entry:enB,sl:slB,tp:enB+(enB-slB)*2});}
+    if(dn){var slS=candles[i-1].h,enS=candles[i].o;
+      signals.push({i:i,type:'SELL',entry:enS,sl:slS,tp:enS-(slS-enS)*2});}
+  }
+  return{rsi:rsi,drsi:drsi,signalLine:sig,signals:signals};
+}
+function drawBlackGold(){
+  var cv=document.getElementById('bgchart');if(!cv)return;
+  var g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+  var stats=document.getElementById('bgstats');
+  if(!bgCandles||bgCandles.length<60){
+    g.fillStyle='#9fb3c8';g.font='22px Arial';
+    g.fillText('Loading gold data…',24,48);
+    if(stats)stats.innerHTML='';
+    return;
+  }
+  var calc=blackGoldCalc(bgCandles);
+  var view=120,start=Math.max(0,bgCandles.length-view);
+  var d=bgCandles.slice(start);
+  var min=Math.min.apply(null,d.map(function(v){return v.l;}));
+  var max=Math.max.apply(null,d.map(function(v){return v.h;}));
+  var inView=calc.signals.filter(function(s){return s.i>=start;});
+  inView.slice(-8).forEach(function(s){
+    if(s.tp>min&&s.tp<max+ (max-min)) {max=Math.max(max,Math.min(s.tp,max+(max-min)*0.25));min=Math.min(min,Math.max(s.tp,min-(max-min)*0.25));}
+  });
+  var pad=(max-min)*0.07;min-=pad;max+=pad;
+  var future=12,slots=d.length+future;
+  var Wpx=cv.width/slots;
+  var Y=function(p){return 18+(max-p)/(max-min)*(cv.height-56);};
+  var X=function(idx){return (idx-start)*Wpx+Wpx/2;};
+  g.strokeStyle='#1d1d1d';g.lineWidth=1;
+  for(var i=0;i<6;i++){var gy=18+i*(cv.height-56)/5;
+    g.beginPath();g.moveTo(0,gy);g.lineTo(cv.width,gy);g.stroke();
+    g.fillStyle='#8a8a8a';g.font='16px Arial';
+    g.fillText('$'+fmt(max-(max-min)*i/5,0),8,gy-4);}
+  /* RR boxes for the most recent signals (10 bars wide, like Pine) */
+  inView.slice(-8).forEach(function(s){
+    if(!(Math.abs(s.entry-s.sl)>0))return;
+    var x0=X(s.i)-Wpx/2,x1=X(s.i)+Wpx*9.5;
+    g.fillStyle='rgba(156,156,156,0.20)';
+    g.fillRect(x0,Math.min(Y(s.entry),Y(s.sl)),x1-x0,Math.abs(Y(s.sl)-Y(s.entry)));
+    g.fillStyle=s.type==='BUY'?'rgba(77,208,225,0.20)':'rgba(247,82,95,0.20)';
+    g.fillRect(x0,Math.min(Y(s.entry),Y(s.tp)),x1-x0,Math.abs(Y(s.tp)-Y(s.entry)));
+    g.strokeStyle='rgba(80,140,255,0.8)';g.lineWidth=1;
+    g.beginPath();g.moveTo(x0,Y(s.entry));g.lineTo(x1,Y(s.entry));g.stroke();
+  });
+  d.forEach(function(v,di){
+    var cx=di*Wpx+Wpx/2;
+    g.strokeStyle=v.c>=v.o?'#00c896':'#ff5c5c';g.fillStyle=g.strokeStyle;
+    g.beginPath();g.moveTo(cx,Y(v.h));g.lineTo(cx,Y(v.l));g.stroke();
+    g.fillRect(cx-Wpx*0.32,Math.min(Y(v.o),Y(v.c)),Wpx*0.64,Math.max(2,Math.abs(Y(v.o)-Y(v.c))));
+  });
+  inView.forEach(function(s){
+    var v=bgCandles[s.i],cx=X(s.i);
+    /* exit dot on previous bar (black, white ring so it shows on dark bg) */
+    if(s.i>start){var pv=bgCandles[s.i-1];
+      g.beginPath();g.arc(X(s.i-1),s.type==='BUY'?Y(pv.l)+14:Y(pv.h)-14,5,0,7);
+      g.fillStyle='#000';g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();}
+    g.beginPath();g.arc(cx,s.type==='BUY'?Y(v.l)+16:Y(v.h)-16,7,0,7);
+    g.fillStyle=s.type==='BUY'?'#56cb2f':'#cc0000';g.fill();
+    g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+    g.fillStyle=s.type==='BUY'?'#56cb2f':'#ff6b6b';g.font='bold 15px Arial';g.textAlign='center';
+    g.fillText(s.type,cx,s.type==='BUY'?Y(v.l)+40:Y(v.h)-30);
+    g.textAlign='left';
+  });
+  /* context box, like the Pine table */
+  var lastI=bgCandles.length-1;
+  var lastSig=calc.signals.length?calc.signals[calc.signals.length-1]:null;
+  g.fillStyle='rgba(46,46,46,0.92)';g.fillRect(cv.width-252,14,238,86);
+  g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(cv.width-252,14,238,86);
+  g.fillStyle='#e5cf0f';g.font='bold 20px Arial';g.fillText('BLACK-GOLD',cv.width-240,42);
+  g.fillStyle='#fff';g.font='14px Arial';g.fillText('V26-ULTRA',cv.width-108,42);
+  g.fillText('MARKET MODE',cv.width-240,66);
+  g.fillStyle='#e5cf0f';g.fillText(lastSig?lastSig.type:'—',cv.width-108,66);
+  g.fillStyle='#fff';g.fillText('D-RSI',cv.width-240,90);
+  g.fillStyle=calc.drsi[lastI]>=0?'#50dc4e':'#ff6b6b';
+  g.fillText(calc.drsi[lastI]===null?'—':fmt(calc.drsi[lastI],3),cv.width-108,90);
+  if(stats){
+    var chip=function(t){return '<span class="chip">'+t+'</span>';};
+    var html=chip('RSI 14: '+(calc.rsi[lastI]===null?'—':fmt(calc.rsi[lastI],1)))
+      +chip('D-RSI: '+(calc.drsi[lastI]===null?'—':fmt(calc.drsi[lastI],3)))
+      +chip('Signal line: '+(calc.signalLine[lastI]===null?'—':fmt(calc.signalLine[lastI],3)));
+    if(lastSig){
+      var barsAgo=lastI-lastSig.i;
+      html+=chip('Last signal: <b class="'+(lastSig.type==='BUY'?'green':'red')+'">'+lastSig.type+'</b> '
+        +(barsAgo===0?'(this 15m candle)':'('+barsAgo+' candles ago)'))
+        +chip('Entry $'+fmt(lastSig.entry))
+        +chip('SL $'+fmt(lastSig.sl))
+        +chip('TP (RR 2.0) $'+fmt(lastSig.tp));
+    }else html+=chip('No signal yet in loaded data');
+    stats.innerHTML=html;
+  }
+}
+function setBlackGold(on){
+  bgOn=!!on;
+  var panel=document.getElementById('blackgold');
+  if(panel)panel.classList.toggle('show',bgOn);
+  if(bgOn)drawBlackGold();
+  updateIndStatus();
+}
+
 (function buildIndToggles(){
   var box=document.getElementById('indtoggles');
+  var bgBtn=document.createElement('button');
+  bgBtn.type='button';bgBtn.className='indbtn bgbtn';bgBtn.id='bgtoggle';
+  bgBtn.setAttribute('aria-pressed','false');
+  bgBtn.innerHTML='<span>⭐ Black Gold V26</span><span class="pill">OFF</span>';
+  bgBtn.addEventListener('click',function(){
+    var on=!bgOn;
+    bgBtn.classList.toggle('on',on);
+    bgBtn.setAttribute('aria-pressed',on?'true':'false');
+    bgBtn.querySelector('.pill').textContent=on?'ON':'OFF';
+    setBlackGold(on);
+    if(on)document.getElementById('blackgold').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  box.appendChild(bgBtn);
   INDICATORS.forEach(function(ind){
     var name=ind[0],id=ind[1];
     var b=document.createElement('button');
@@ -703,8 +913,8 @@ function loadTV(){
     box.appendChild(b);
   });
   document.getElementById('indclear').addEventListener('click',function(){
-    if(!selectedStudies().length)return;
-    tvStudiesOn={};
+    if(!selectedStudies().length&&!bgOn)return;
+    tvStudiesOn={};setBlackGold(false);
     Array.prototype.forEach.call(box.children,function(b){
       b.classList.remove('on');
       b.setAttribute('aria-pressed','false');
@@ -814,6 +1024,31 @@ updateSymbolUI();
   document.getElementById('toolsbar').appendChild(b);
 });
 loadTV();
+(function wireBlackGoldButtons(){
+  var codeEl=document.getElementById('bgpinecode');
+  var copyBtn=document.getElementById('bgcopy'),dlBtn=document.getElementById('bgdl');
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var code=codeEl?codeEl.textContent:'';
+    var done=function(){copyBtn.textContent='✅ Copied — paste in TradingView Pine Editor';
+      setTimeout(function(){copyBtn.textContent='📋 Copy Pine code (TradingView)';},3500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=code;
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){}
+      ta.remove();
+    }
+  });
+  if(dlBtn)dlBtn.addEventListener('click',function(){
+    var blob=new Blob([codeEl?codeEl.textContent:''],{type:'text/plain'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='black_GOLD_V26.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
+})();
 </script>
 <script>
 function googleTranslateElementInit(){
@@ -826,5 +1061,341 @@ function googleTranslateElementInit(){
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<section class="stc-tools" aria-label="Explore Trading Tools"><style>.stc-tools{max-width:980px;margin:28px auto;padding:20px 16px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.stc-tools h2{color:#f6d58a;font-size:1.25rem;margin:0 0 6px}.stc-tools p{color:#a9bccd;margin:0 0 14px;font-size:.95rem}.stc-tools .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.stc-tools a{display:inline-block;padding:6px 14px;border:1px solid #e8b64c;border-radius:999px;color:#f6d58a;text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}.stc-tools a:hover{background:rgba(232,182,76,.2)}</style><h2>Explore Trading Tools</h2><p>Free guides and tools for gold &amp; forex traders — no sign-up needed.</p><nav class="row"><a href="/xauusd-live-chart/">📈 XAUUSD Live Chart</a><a href="/gold-order-flow/">🔥 Gold Order Flow</a><a href="/volume-footprint/">👣 Volume Footprint</a><a href="/smc-ict-setup-engine/">🎯 SMC/ICT Setup Engine</a><a href="/gold-risk-calculator/">🧮 Gold Risk Calculator</a><a href="/star-trading-zone-apk/">📱 Download APK</a><a href="/urdu/xauusd-gold-chart-guide/">🇵🇰 Urdu/Hindi Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></section></body>
+<section class="stc-tools" aria-label="Explore Trading Tools"><style>.stc-tools{max-width:980px;margin:28px auto;padding:20px 16px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.stc-tools h2{color:#f6d58a;font-size:1.25rem;margin:0 0 6px}.stc-tools p{color:#a9bccd;margin:0 0 14px;font-size:.95rem}.stc-tools .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.stc-tools a{display:inline-block;padding:6px 14px;border:1px solid #e8b64c;border-radius:999px;color:#f6d58a;text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}.stc-tools a:hover{background:rgba(232,182,76,.2)}</style><h2>Explore Trading Tools</h2><p>Free guides and tools for gold &amp; forex traders — no sign-up needed.</p><nav class="row"><a href="/xauusd-live-chart/">📈 XAUUSD Live Chart</a><a href="/gold-order-flow/">🔥 Gold Order Flow</a><a href="/volume-footprint/">👣 Volume Footprint</a><a href="/smc-ict-setup-engine/">🎯 SMC/ICT Setup Engine</a><a href="/gold-risk-calculator/">🧮 Gold Risk Calculator</a><a href="/star-trading-zone-apk/">📱 Download APK</a><a href="/urdu/xauusd-gold-chart-guide/">🇵🇰 Urdu/Hindi Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></section><script type="text/plain" id="bgpinecode">
+//@version=4
+study(title="TFX Gold Sniper - V26 BLACK-GOLD", shorttitle = "TFX Gold Sniper - V26 BLACK-GOLD ", overlay = true)
+
+// ---Subroutines---
+matrix_get(_A,_i,_j,_nrows) =>
+    // Get the value of the element of an implied 2d matrix
+    //input: 
+    // _A :: array: pseudo 2d matrix _A = [[column_0],[column_1],...,[column_(n-1)]]
+    // _i :: integer: row number
+    // _j :: integer: column number
+    // _nrows :: integer: number of rows in the implied 2d matrix
+    array.get(_A,_i+_nrows*_j)
+
+matrix_set(_A,_value,_i,_j,_nrows) =>
+    // Set a value to the element of an implied 2d matrix
+    //input: 
+    // _A :: array, changed on output: pseudo 2d matrix _A = [[column_0],[column_1],...,[column_(n-1)]]
+    // _value :: float: the new value to be set
+    // _i :: integer: row number
+    // _j :: integer: column number
+    // _nrows :: integer: number of rows in the implied 2d matrix
+    array.set(_A,_i+_nrows*_j,_value)
+
+transpose(_A,_nrows,_ncolumns) =>
+    // Transpose an implied 2d matrix
+    // input:
+    // _A :: array: pseudo 2d matrix _A = [[column_0],[column_1],...,[column_(n-1)]]
+    // _nrows :: integer: number of rows in _A
+    // _ncolumns :: integer: number of columns in _A
+    // output:
+    // _AT :: array: pseudo 2d matrix with implied dimensions: _ncolums x _nrows
+    var _AT = array.new_float(_nrows*_ncolumns,0)
+    for i = 0 to _nrows-1
+        for j = 0 to _ncolumns-1
+            matrix_set(_AT, matrix_get(_A,i,j,_nrows),j,i,_ncolumns)
+    _AT
+
+multiply(_A,_B,_nrowsA,_ncolumnsA,_ncolumnsB) => 
+    // Calculate scalar product of two matrices
+    // input: 
+    // _A :: array: pseudo 2d matrix
+    // _B :: array: pseudo 2d matrix
+    // _nrowsA :: integer: number of rows in _A
+    // _ncolumnsA :: integer: number of columns in _A
+    // _ncolumnsB :: integer: number of columns in _B
+    // output:
+    // _C:: array: pseudo 2d matrix with implied dimensions _nrowsA x _ncolumnsB
+    var _C = array.new_float(_nrowsA*_ncolumnsB,0)
+    int _nrowsB = _ncolumnsA
+    float elementC= 0.0
+    for i = 0 to _nrowsA-1
+        for j = 0 to _ncolumnsB-1
+            elementC := 0
+            for k = 0 to _ncolumnsA-1
+                elementC := elementC + matrix_get(_A,i,k,_nrowsA)*matrix_get(_B,k,j,_nrowsB)
+            matrix_set(_C,elementC,i,j,_nrowsA)
+    _C
+
+vnorm(_X,_n) =>
+    //Square norm of vector _X with size _n
+    float _norm = 0.0
+    for i = 0 to _n-1
+        _norm := _norm + pow(array.get(_X,i),2)
+    sqrt(_norm)
+
+qr_diag(_A,_nrows,_ncolumns) => 
+    //QR Decomposition with Modified Gram-Schmidt Algorithm (Column-Oriented)
+    // input:
+    // _A :: array: pseudo 2d matrix _A = [[column_0],[column_1],...,[column_(n-1)]]
+    // _nrows :: integer: number of rows in _A
+    // _ncolumns :: integer: number of columns in _A
+    // output:
+    // _Q: unitary matrix, implied dimenstions _nrows x _ncolumns
+    // _R: upper triangular matrix, implied dimansions _ncolumns x _ncolumns
+    var _Q = array.new_float(_nrows*_ncolumns,0)
+    var _R = array.new_float(_ncolumns*_ncolumns,0)
+    var _a = array.new_float(_nrows,0)
+    var _q = array.new_float(_nrows,0)
+    float _r = 0.0
+    float _aux = 0.0
+    //get first column of _A and its norm:
+    for i = 0 to _nrows-1
+        array.set(_a,i,matrix_get(_A,i,0,_nrows))
+    _r := vnorm(_a,_nrows)
+    //assign first diagonal element of R and first column of Q
+    matrix_set(_R,_r,0,0,_ncolumns)
+    for i = 0 to _nrows-1
+        matrix_set(_Q,array.get(_a,i)/_r,i,0,_nrows)
+    if _ncolumns != 1
+        //repeat for the rest of the columns
+        for k = 1 to _ncolumns-1
+            for i = 0 to _nrows-1
+                array.set(_a,i,matrix_get(_A,i,k,_nrows))
+            for j = 0 to k-1
+                //get R_jk as scalar product of Q_j column and A_k column:
+                _r := 0
+                for i = 0 to _nrows-1
+                    _r := _r + matrix_get(_Q,i,j,_nrows)*array.get(_a,i)
+                matrix_set(_R,_r,j,k,_ncolumns)
+                //update vector _a
+                for i = 0 to _nrows-1
+                    _aux := array.get(_a,i) - _r*matrix_get(_Q,i,j,_nrows)
+                    array.set(_a,i,_aux)
+            //get diagonal R_kk and Q_k column
+            _r := vnorm(_a,_nrows)
+            matrix_set(_R,_r,k,k,_ncolumns)
+            for i = 0 to _nrows-1
+                matrix_set(_Q,array.get(_a,i)/_r,i,k,_nrows)
+    [_Q,_R]
+    
+pinv(_A,_nrows,_ncolumns) =>
+    //Pseudoinverse of matrix _A calculated using QR decomposition
+    // Input: 
+    // _A:: array: implied as a (_nrows x _ncolumns) matrix _A = [[column_0],[column_1],...,[column_(_ncolumns-1)]]
+    // Output: 
+    // _Ainv:: array implied as a (_ncolumns x _nrows) matrix _A = [[row_0],[row_1],...,[row_(_nrows-1)]]
+    // ----
+    // First find the QR factorization of A: A = QR,
+    // where R is upper triangular matrix.
+    // Then _Ainv = R^-1*Q^T.
+    // ----
+    [_Q,_R] = qr_diag(_A,_nrows,_ncolumns)
+    _QT = transpose(_Q,_nrows,_ncolumns)
+    // Calculate Rinv:
+    var _Rinv = array.new_float(_ncolumns*_ncolumns,0)
+    float _r = 0.0
+    matrix_set(_Rinv,1/matrix_get(_R,0,0,_ncolumns),0,0,_ncolumns)
+    if _ncolumns != 1
+        for j = 1 to _ncolumns-1
+            for i = 0 to j-1
+                _r := 0.0
+                for k = i to j-1
+                    _r := _r + matrix_get(_Rinv,i,k,_ncolumns)*matrix_get(_R,k,j,_ncolumns)
+                matrix_set(_Rinv,_r,i,j,_ncolumns)
+            for k = 0 to j-1
+                matrix_set(_Rinv,-matrix_get(_Rinv,k,j,_ncolumns)/matrix_get(_R,j,j,_ncolumns),k,j,_ncolumns)
+            matrix_set(_Rinv,1/matrix_get(_R,j,j,_ncolumns),j,j,_ncolumns)
+    //
+    _Ainv = multiply(_Rinv,_QT,_ncolumns,_ncolumns,_nrows)
+    _Ainv
+
+norm_rmse(_x, _xhat) =>
+    // Root Mean Square Error normalized to the sample mean
+    // _x.   :: array float, original data
+    // _xhat :: array float, model estimate
+    // output
+    // _nrmse:: float
+    float _nrmse = 0.0
+    if array.size(_x) != array.size(_xhat)
+        _nrmse := na
+    else
+        int _N = array.size(_x)
+        float _mse = 0.0
+        for i = 0 to _N-1
+            _mse := _mse + pow(array.get(_x,i) - array.get(_xhat,i),2)/_N
+        _xmean = array.sum(_x)/_N
+        _nrmse := sqrt(_mse) /_xmean
+    _nrmse
+    
+
+diff(_src,_window,_degree) =>
+    // Polynomial differentiator
+    // input:
+    // _src:: input series
+    // _window:: integer: wigth of the moving lookback window
+    // _degree:: integer: degree of fitting polynomial
+    // output:
+    // _diff :: series: time derivative
+    // _nrmse:: float: normalized root mean square error
+    //
+    // Vandermonde matrix with implied dimensions (window x degree+1)
+    // Linear form: J = [ [z]^0, [z]^1, ... [z]^degree], with z = [ (1-window)/2 to (window-1)/2 ] 
+    var _J = array.new_float(_window*(_degree+1),0)
+    for i = 0 to _window-1 
+        for j = 0 to _degree
+            matrix_set(_J,pow(i,j),i,j,_window)
+    // Vector of raw datapoints:
+    var _Y_raw = array.new_float(_window,na)
+    for j = 0 to _window-1
+        array.set(_Y_raw,j,_src[_window-1-j]) 
+    // Calculate polynomial coefficients which minimize the loss function
+    _C = pinv(_J,_window,_degree+1)
+    _a_coef = multiply(_C,_Y_raw,_degree+1,_window,1)
+    // For first derivative, approximate the last point (i.e. z=window-1) by 
+    float _diff = 0.0
+    for i = 1 to _degree
+        _diff := _diff + i*array.get(_a_coef,i)*pow(_window-1,i-1)
+    // Calculates data estimate (needed for rmse)
+    _Y_hat = multiply(_J,_a_coef,_window,_degree+1,1)
+    float _nrmse = norm_rmse(_Y_raw,_Y_hat)
+    [_diff,_nrmse]
+
+/// --- main ---
+degree = input(title="Polynomial Order", group = "Model Parameters:",
+              inline = "linepar1", type = input.integer, defval=2, minval = 1)
+rsi_l = input(title = "RSI Length", group = "Model Parameters:", 
+              inline = "linepar1", type = input.integer, defval = 14, minval = 1,
+              tooltip="The period length of RSI that is used as input.")
+window = input(title="Length ( > Order)", group = "Model Parameters:",
+              inline = "linepar2", type = input.integer, defval=28, minval = 2)
+signalLength = input(title="Signal Length", group = "Model Parameters:",
+              inline = "linepar2", type=input.integer, defval=2,
+              tooltip="The signal line is a EMA of the D-RSI time series.")
+islong = input(title = "Buy", group = "Show Signals:",
+              inline = "lineent",type = input.bool, defval = true)
+isshort = input(title = "Sell", group = "Show Signals:",
+              inline = "lineent", type = input.bool, defval= true)
+showendlabels = input(title = "Exit", group = "Show Signals:",
+              inline = "lineent", type = input.bool, defval= true)
+buycond = input(title="Buy", group = "Entry and Exit Conditions:", 
+              inline = "linecond",type = input.string, defval="Signal Line Crossing", 
+              options=["Zero-Crossing", "Signal Line Crossing","Direction Change"])
+sellcond = input(title="Sell", group = "Entry and Exit Conditions:", 
+              inline = "linecond",type = input.string, defval="Signal Line Crossing", 
+              options=["Zero-Crossing", "Signal Line Crossing","Direction Change"])
+endcond = input(title="Exit", group = "Entry and Exit Conditions:", 
+              inline = "linecond",type = input.string, defval="Signal Line Crossing", 
+              options=["Zero-Crossing", "Signal Line Crossing","Direction Change"])
+usenrmse = input(title = "", group = "Filter by Means of Root-Mean-Square Error of RSI Fitting:", 
+              inline = "linermse",type = input.bool, defval = false)
+rmse_thrs = input(title = "RSI fitting Error Threshold, %", type = input.float, 
+              group = "Filter by Means of Root-Mean-Square Error of RSI Fitting:",
+              inline = "linermse", defval = 10, minval = 0.0) /100
+
+
+src = rsi(close,rsi_l)
+[drsi,nrmse] = diff(src,window,degree)
+signalline = ema(drsi, signalLength)
+
+// Conditions and filters
+filter_rmse = usenrmse?nrmse<rmse_thrs:true
+dirchangeup = (drsi>drsi[1]) and (drsi[1]<drsi[2]) and drsi[1]<0.0
+dirchangedw = (drsi<drsi[1]) and (drsi[1]>drsi[2]) and drsi[1]>0.0
+crossup = crossover(drsi,0.0)
+crossdw = crossunder(drsi,0.0)
+crosssignalup = crossover(drsi,signalline)
+crosssignaldw = crossunder(drsi,signalline)
+
+//Signals
+golong = (buycond=="Direction Change"?dirchangeup:(buycond=="Zero-Crossing"?crossup:crosssignalup)) and  filter_rmse
+goshort= (sellcond=="Direction Change"?dirchangedw:(sellcond=="Zero-Crossing"?crossdw:crosssignaldw)) and  filter_rmse
+endlong = (endcond=="Direction Change"?dirchangedw:(endcond=="Zero-Crossing"?crossdw:crosssignaldw)) and filter_rmse
+endshort= (endcond=="Direction Change"?dirchangeup:(endcond=="Zero-Crossing"?crossup:crosssignalup)) and filter_rmse
+plotshape((golong and islong)  ? low : na, location=location.belowbar, style=shape.circle,   color=#56cb2f,  size=size.tiny, title='Buy') 
+plotshape((goshort and isshort) ? high: na, location=location.abovebar, style=shape.circle, color=color.rgb(204, 0, 0), size=size.tiny, title='Sell')
+plotshape((showendlabels and endlong and islong)  ? high: na, location=location.abovebar, offset=-1, style=shape.circle,   color=#000000,  size=size.tiny, title='Exit Long') 
+plotshape((showendlabels and endshort and isshort) ? low : na, location=location.belowbar, offset=-1, style=shape.circle, color=#020202, size=size.tiny, title='Exit Short')
+
+alertcondition(golong, title='Long Signal', message='D-RSI: Long Signal')
+alertcondition(goshort, title='Short Signal', message='D-RSI: Short Signal')
+alertcondition(endlong, title='Exit Long Signal', message='D-RSI: Exit Long')
+alertcondition(endshort, title='Exit Short Signal', message='D-RSI: Exit Short')
+// ===================== R:R TOOL ADDITION =====================
+
+// ===== RR BOX FUNCTION =====
+
+// COLORS (customizable)
+slColor    = color.new(color.rgb(156,156,156), 80)   // SL
+tpBuy      = color.new(color.rgb(77,208,225), 80)    // TP Buy
+tpSell     = color.new(color.rgb(247,82,95), 80)     // TP Sell
+entryColor = color.new(color.blue, 85)               // Entry
+
+// ===== BUY RR BOX =====
+drawBuyRR(entry, sl, rr) =>
+    tp = entry + (entry - sl) * rr
+
+    // Entry line
+    box.new(bar_index, entry, bar_index+10, entry,
+         border_width=0, bgcolor=entryColor)
+
+    // SL zone
+    box.new(bar_index, entry, bar_index+10, sl,
+         border_width=0, bgcolor=slColor)
+
+    // TP zone
+    box.new(bar_index, tp, bar_index+10, entry,
+         border_width=0, bgcolor=tpBuy)
+
+
+// ===== SELL RR BOX =====
+drawSellRR(entry, sl, rr) =>
+    tp = entry - (sl - entry) * rr
+
+    // Entry line
+    box.new(bar_index, entry, bar_index+10, entry,
+         border_width=0, bgcolor=entryColor)
+
+    // SL zone
+    box.new(bar_index, sl, bar_index+10, entry,
+         border_width=0, bgcolor=slColor)
+
+    // TP zone
+    box.new(bar_index, entry, bar_index+10, tp,
+         border_width=0, bgcolor=tpSell)
+
+
+// ===== RR SETTINGS =====
+rrValue = input(2.0, "RR", minval=0.1)
+
+
+// ===== RR CALLS (ENTRY = OPEN) =====
+if (golong)
+    drawBuyRR(open, low[1], rrValue)
+
+if (goshort)
+    drawSellRR(open, high[1], rrValue)
+
+// ===================== PREMIUM CONTEXT BOX (WITH GRID) =====================
+
+// Table
+var table ctx = table.new(
+     position.top_right, 2, 3,
+     frame_color = color.white,
+     frame_width = 1,
+     border_color = color.white,
+     border_width = 1)
+
+// Colors
+bgBox    = color.rgb(46,46,46)        // #2e2e2e
+txtWhite = color.white
+gold     = color.rgb(229,207,15)      // #e5cf0f
+// Draw
+if barstate.islast
+    // Row 1
+    table.cell(ctx, 0, 0, "BLACK-GOLD", text_color=gold, bgcolor=bgBox, text_size=size.large)
+    table.cell(ctx, 1, 0, "V26-ULTRA", text_color=txtWhite, bgcolor=bgBox, text_size=size.small)
+
+    // Row 2
+    table.cell(ctx, 0, 1, "MARKET MODE", text_color=txtWhite, bgcolor=bgBox, text_size=size.small)
+    table.cell(ctx, 1, 1, "STABLE", text_color=gold, bgcolor=bgBox, text_size=size.small)
+
+    // Row 3
+    table.cell(ctx, 0, 2, "NET DELTA", text_color=txtWhite, bgcolor=bgBox, text_size=size.small)
+    table.cell(ctx, 1, 2, "9687", text_color=color.rgb(80, 220, 78), bgcolor=bgBox, text_size=size.small)
+</script>
+</body>
 </html>
