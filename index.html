@@ -98,7 +98,6 @@ button.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .toolsbar{display:flex;flex-direction:column;gap:6px}
 .toolsbar button{padding:8px 9px;font-size:15px;line-height:1}
 .chartwrap{position:relative;flex:1;min-width:0;height:72vh;min-height:560px;max-height:920px}
-#tvchart{width:100%;height:100%;border-radius:12px;overflow:hidden;background:#040a16}
 .indpanel{width:182px;flex:0 0 182px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .indhead{font-weight:800;font-size:15px}
 .indnote{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
@@ -176,19 +175,16 @@ footer .socialbar{padding:0 0 12px}
 .goog-te-banner-frame{display:none!important}
 body{top:0!important}
 
-/* Black Gold V26 (website JS version) */
+/* Main chart: site's own chart, every indicator overlays this same chart */
 .indbtn.bgbtn{border-color:#e5cf0f;background:#141414;color:#e5cf0f;font-weight:800}
 .indbtn.bgbtn .pill{background:#2e2e2e;color:#e5cf0f}
 .indbtn.bgbtn.on{background:#e5cf0f;color:#141414;border-color:#e5cf0f}
 .indbtn.bgbtn.on .pill{background:#141414;color:#e5cf0f}
-#blackgold{display:none;position:absolute;inset:0;z-index:5;background:#0d0d0d;border:1px solid #e5cf0f;border-radius:12px;padding:12px;box-sizing:border-box;overflow:hidden}
-#bgchart{display:block;width:100%;height:calc(100% - 118px);min-height:300px}
-#blackgold.show{display:block}
-#blackgold h3{margin:0 0 4px;font-size:16px;color:#e5cf0f}
-#blackgold .bgnote{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 8px}
+#mainchart{display:block;width:100%;height:100%;border-radius:12px;background:#040a16;touch-action:pan-y;cursor:crosshair}
+#bgbar{display:none;margin-top:8px}
+#bgbar.show{display:block}
 #bgstats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 #bgstats .chip{background:#1c1c1c;border-color:#3a3a3a}
-#blackgold .btnrow{margin-top:8px}
 </style>
 </head>
 <body>
@@ -222,12 +218,12 @@ body{top:0!important}
 
   <div class="grid">
     <section class="card wide" id="chart-sec">
-      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">OANDA:XAUUSD</span><span class="livebadge">LIVE</span></h2>
+      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">XAUUSD (Gold)</span><span class="livebadge">LIVE</span></h2>
       <div class="tvtoolbar" aria-label="Chart toolbar">
         <form class="symbolsearch" id="symbolSearch">
           <label class="sr-only" for="symbolInput">Symbol search</label>
           <span class="searchicon" aria-hidden="true">⌕</span>
-          <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
           <button type="submit">Open Chart</button>
         </form>
         <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
@@ -241,24 +237,14 @@ body{top:0!important}
             <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
           </div>
         </div>
-        <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>OANDA:XAUUSD</b> • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.</div>
+        <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>XAUUSD (Gold)</b> on the site chart (live PAXG gold feed) • Every indicator, including ⭐ Black Gold V26, applies on this same chart.</div>
       </div>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div class="chartwrap" id="chartwrap">
-          <div id="tvchart"></div>
-        <div id="blackgold" aria-label="Black Gold V26 indicator">
-          <h3>⭐ BLACK-GOLD V26-ULTRA</h3>
-          <p class="bgnote">D-RSI signals + RR 2.0 boxes, live on site gold data (PAXG 15m). Green = Buy, red = Sell, black = Exit. Click ⭐ Black Gold V26 again to remove.</p>
-          <canvas id="bgchart" width="1200" height="520"></canvas>
-          <div id="bgstats"></div>
-          <div class="btnrow">
-            <button id="bgcopy" type="button">📋 Copy Pine code (TradingView)</button>
-            <button id="bgdl" type="button">⬇️ Download Pine code (.txt)</button>
-          </div>
+          <canvas id="mainchart" aria-label="Main live chart. Indicators apply on this chart."></canvas>
         </div>
-        </div>
-        <aside class="indpanel" aria-label="Indicator options">
+        <aside class="indpanel"        <aside class="indpanel" aria-label="Indicator options">
           <div class="indhead">📊 Indicators</div>
           <p class="indnote">The chart loads clean. Click any indicator to apply it — click again to remove it.</p>
           <div id="indtoggles"></div>
@@ -267,11 +253,18 @@ body{top:0!important}
         </aside>
       </div>
       
-      <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Changing the chart symbol does not affect the gold order flow below.</p>
+      <div id="bgbar" aria-label="Black Gold V26 details">
+        <div id="bgstats"></div>
+        <div class="btnrow">
+          <button id="bgcopy" type="button">📋 Copy Pine code (TradingView)</button>
+          <button id="bgdl" type="button">⬇️ Download Pine code (.txt)</button>
+        </div>
+      </div>
+      <p class="hint">This is the site's own main chart: click any indicator in the side panel — EMA, RSI, MACD, VWAP, Bollinger Bands, Stochastic, ATR, Volume or ⭐ Black Gold V26 — and it applies on this same open chart; click again to remove it. Drag to move back in time, scroll/pinch buttons to zoom. Changing the chart symbol does not affect the gold order flow below.</p>
     </section>
     <div class="hero wide" style="grid-column:1/-1">
       <h1 style="font-size:clamp(22px,3.5vw,32px)">Free live <span class="gold">gold (XAUUSD) trading charts</span> &amp; order flow, on one screen</h1>
-      <p>Above is the live OANDA chart. Below: liquidity heatmap, volume footprint, delta and buying/selling pressure with an SMC/ICT setup engine — watch real market orders to see which side the big players are on. Free forex charts for EUR/USD, GBP/USD, USD/JPY and more, plus BTC, oil, US100 and US30.</p>
+      <p>Above is the live site chart (gold on the PAXG feed). Below: liquidity heatmap, volume footprint, delta and buying/selling pressure with an SMC/ICT setup engine — watch real market orders to see which side the big players are on. Free forex charts for EUR/USD, GBP/USD, USD/JPY and more, plus BTC, oil, US100 and US30.</p>
     </div>
 
     <section class="card wide" id="setup">
@@ -333,7 +326,7 @@ body{top:0!important}
       <h2>🕯️ Star Chart + Liquidity Levels</h2>
       <canvas id="chart" width="1200" height="440"></canvas>
       <p class="hint">Gold lines = Buy-Side Liquidity (BSL, stops above old highs), blue lines = Sell-Side Liquidity (SSL, stops below old lows).</p>
-      <p class="hint">Note: the chart above shows the OANDA XAUUSD spot price, while this Star chart and the order flow run on live gold-backed PAXG market data — so a small price difference is normal. Data refreshes every 5 seconds.</p>
+      <p class="hint">Note: the main chart and order flow run on live gold-backed PAXG market data, so a small difference from broker XAUUSD spot price is normal. Data refreshes every 5 seconds.</p>
     </section>
     <section class="card" id="tools">
       <h2>🧮 Risk Calculator</h2>
@@ -359,7 +352,7 @@ body{top:0!important}
     <div class="feat"><b>🔥 Liquidity Heatmap</b><p>Bright resting-order levels and executed market-order volume dots, together.</p></div>
     <div class="feat"><b>👣 Volume Footprint</b><p>Bid/ask volume and delta at every price level — see where buyers or sellers are aggressive.</p></div>
     <div class="feat"><b>🎯 SMC/ICT Setup Engine</b><p>Bias, premium/discount, killzone and order-flow confluence combined into a BUY / SELL / NO TRADE score.</p></div>
-    <div class="feat"><b>📈 Live Pro Chart</b><p>Metals, all forex majors, BTC, ETH, oil, US100 and US30 — with symbol search, chart types, drawing tools and indicators.</p></div>
+    <div class="feat"><b>📈 Live Pro Chart</b><p>Gold, forex majors with a free feed, BTC and ETH — with symbol search, chart types and indicators on one chart.</p></div>
   </div>
 </main>
 
@@ -371,7 +364,7 @@ body{top:0!important}
     <p class="apknote">For Android — you may need to allow 'Install unknown apps' while installing.</p>
   </div>
   <p class="warn">⚠️ Risk warning: trading carries a risk of loss. This website is for educational analysis only, not financial advice, and profit is never guaranteed.</p>
-  <p>Star Trading Charts (by Star Trading Zone) has an original design. The live chart is provided by the official free TradingView widget. Order-flow data comes from free public gold-backed PAXG market orders and order book — a broker’s true forex footprint is a paid feed, so treat the levels as a guide, not exact broker data. Data refreshes every 5 seconds.</p>
+  <p>Star Trading Charts (by Star Trading Zone) has an original design. The main chart is the site's own chart, so every indicator applies on the same chart; its data comes from free public Binance market data (gold = PAXG). Order-flow data comes from free public gold-backed PAXG market orders and order book — a broker’s true forex footprint is a paid feed, so treat the levels as a guide, not exact broker data. Data refreshes every 5 seconds.</p>
 </footer>
 
 <nav class="bottomnav" aria-label="Mobile">
@@ -531,7 +524,7 @@ function load(){
   ]).then(function(res){
     var k=res[0],t=res[1],dep=res[2];
     var c=k.map(function(v){return{t:+v[0],o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
-    bgCandles=c; if(typeof bgOn!=='undefined'&&bgOn)drawBlackGold();
+    bgCandles=c;
     var last=c[c.length-1],sw=swings(c);
     var recent=c.slice(-96);
     var hi=Math.max.apply(null,recent.map(function(v){return v.h;}));
@@ -670,60 +663,81 @@ load();
 setInterval(load,5000);
 setInterval(killzone,30000);
 </script>
-<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-var tvSymbol='OANDA:XAUUSD',tvInterval='15',tvStyle='1';
-/* Indicators default OFF — the chart loads clean.
-   They apply only when toggled in the side panel. */
+/* ===== Site's own main chart =====
+   One chart only: EMA, RSI, MACD, VWAP, Volume, Bollinger Bands,
+   Stochastic, ATR and Black Gold V26 all toggle ON THIS SAME chart.
+   Data: free public Binance klines (gold = PAXGUSDT). Symbols with no
+   free Binance feed show an honest "no free feed" message. */
+var chartSymbol='OANDA:XAUUSD',chartInterval='15',chartStyle='1';
+var mainCandles=[],mainFeed='',mainError='',mainLoading=false;
+var viewCount=120,viewOffset=0,hoverIdx=null;
 var INDICATORS=[
-  ['EMA','STD;EMA'],
-  ['RSI','STD;RSI'],
-  ['MACD','STD;MACD'],
-  ['VWAP','STD;VWAP'],
-  ['Volume','STD;Volume'],
-  ['Bollinger Bands','STD;Bollinger_Bands'],
-  ['Stochastic','STD;Stochastic'],
-  ['ATR','STD;ATR']
+  ['⭐ Black Gold V26','BLACKGOLD'],
+  ['EMA','EMA'],
+  ['RSI','RSI'],
+  ['MACD','MACD'],
+  ['VWAP','VWAP'],
+  ['Volume','VOLUME'],
+  ['Bollinger Bands','BB'],
+  ['Stochastic','STOCH'],
+  ['ATR','ATR']
 ];
-var tvStudiesOn={};
-function selectedStudies(){
-  return INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
-    .map(function(ind){return ind[1];});
-}
+var indOn={};
+function indNamesOn(){return INDICATORS.filter(function(i){return indOn[i[1]];}).map(function(i){return i[0].replace('⭐ ','');});}
 function updateIndStatus(){
-  var names=INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
-    .map(function(ind){return ind[0];});
-  if(typeof bgOn!=='undefined'&&bgOn)names.unshift('Black Gold V26');
+  var names=indNamesOn();
   document.getElementById('indstatus').textContent=names.length
-    ? 'Applied: '+names.join(', ')
+    ? 'Applied on chart: '+names.join(', ')
     : 'Clean chart — no indicators applied.';
+  var bar=document.getElementById('bgbar');
+  if(bar)bar.classList.toggle('show',!!indOn.BLACKGOLD);
 }
-function loadTV(){
-  if(typeof bgOn!=='undefined'&&bgOn)return; /* Black Gold occupies the main chart area */
-  try{
-    document.getElementById('tvchart').innerHTML='';
-    new TradingView.widget({
-      container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
-      timezone:'Asia/Karachi',theme:'dark',style:tvStyle,locale:'en',
-      allow_symbol_change:true,enable_publishing:false,
-      hide_side_toolbar:false,withdateranges:true,
-      studies:selectedStudies(),
-      width:'100%',height:document.getElementById('tvchart').clientHeight||540
-    });
-  }catch(e){
-    document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#ffd166">Chart failed to load — check your internet and refresh the page.</div>';
-  }
+/* symbol -> Binance pair (null = no free feed on this site) */
+function feedFor(sym){
+  var s=String(sym||'').toUpperCase(),plain=s.indexOf(':')>=0?s.split(':')[1]:s;
+  var map={XAUUSD:'PAXGUSDT',GOLD:'PAXGUSDT',PAXGUSDT:'PAXGUSDT',
+    EURUSD:'EURUSDT',GBPUSD:'GBPUSDT',AUDUSD:'AUDUSDT',
+    BTCUSD:'BTCUSDT',BTCUSDT:'BTCUSDT',ETHUSD:'ETHUSDT',ETHUSDT:'ETHUSDT'};
+  if(map[plain])return map[plain];
+  if(/^[A-Z0-9]{2,12}USDT$/.test(plain))return plain;
+  return null;
 }
-
-/* ===== Black Gold V26 — website JS version of TFX Gold Sniper V26 BLACK-GOLD =====
-   Faithful port of the Pine logic with its default inputs:
-   RSI(14) -> polynomial derivative (order 2, length 28) = D-RSI,
-   signal line = EMA(D-RSI, 2), Buy/Sell/Exit on signal-line crossing,
-   RR box 2.0 with entry = signal bar open, SL = previous bar low/high.
-   Runs on the site's own PAXG 15m candles (bgCandles); the Pine original
-   cannot be injected into the TradingView widget iframe. */
-var bgOn=false;
-function bgRsiSeries(closes,len){
+function feedNote(sym,feed){
+  if(!feed)return 'No free live feed for <b>'+sym+'</b> on this site yet — pick Gold, EUR/USD, GBP/USD, AUD/USD, BTC or ETH. The chart below keeps the last symbol.';
+  if(feed==='PAXGUSDT')return 'Now showing: <b>'+sym+'</b> on the site chart (live PAXG gold feed, small difference from broker spot is normal) • Every indicator applies on this same chart.';
+  return 'Now showing: <b>'+sym+'</b> on the site chart (live '+feed+' feed) • Every indicator applies on this same chart.';
+}
+var INTERVALS={'1':'1m','5':'5m','15':'15m','30':'30m','60':'1h','240':'4h','D':'1d','W':'1w'};
+function loadMainChart(){
+  var feed=feedFor(chartSymbol);
+  document.getElementById('symbolStatus').innerHTML=feedNote(chartSymbol,feed);
+  if(!feed){mainError='No free feed for '+chartSymbol;drawMainChart();return;}
+  if(mainLoading)return;
+  mainLoading=true;
+  api('/api/v3/klines?symbol='+feed+'&interval='+(INTERVALS[chartInterval]||'15m')+'&limit=500')
+  .then(function(k){
+    mainCandles=k.map(function(v){return{t:+v[0],o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
+    mainFeed=feed;mainError='';
+    drawMainChart();
+  }).catch(function(){
+    mainError='Data error for '+feed+' — retrying…';
+    drawMainChart();
+  }).then(function(){mainLoading=false;});
+}
+/* ---- indicator math ---- */
+function emaSeries(vals,n){
+  var out=new Array(vals.length).fill(null),k=2/(n+1),e=null;
+  for(var i=0;i<vals.length;i++){if(vals[i]===null)continue;
+    e=(e===null)?vals[i]:vals[i]*k+e*(1-k);out[i]=e;}
+  return out;
+}
+function smaSeries(vals,n){
+  var out=new Array(vals.length).fill(null);
+  for(var i=n-1;i<vals.length;i++){var s=0;for(var j=0;j<n;j++)s+=vals[i-j];out[i]=s/n;}
+  return out;
+}
+function rsiSeries(closes,len){
   var out=new Array(closes.length).fill(null),gain=0,loss=0,i,d;
   for(i=1;i<=len&&i<closes.length;i++){d=closes[i]-closes[i-1];if(d>0)gain+=d;else loss-=d;}
   gain/=len;loss/=len;
@@ -736,20 +750,54 @@ function bgRsiSeries(closes,len){
   }
   return out;
 }
+function atrSeries(c,n){
+  var out=new Array(c.length).fill(null),a=null;
+  for(var i=1;i<c.length;i++){
+    var tr=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));
+    a=(a===null)?tr:(a*(n-1)+tr)/n;
+    if(i>=n)out[i]=a;
+  }
+  return out;
+}
+function stochSeries(c,n,smooth){
+  var k=new Array(c.length).fill(null);
+  for(var i=n-1;i<c.length;i++){
+    var hi=-Infinity,lo=Infinity;
+    for(var j=0;j<n;j++){hi=Math.max(hi,c[i-j].h);lo=Math.min(lo,c[i-j].l);}
+    k[i]=hi===lo?50:(c[i].c-lo)/(hi-lo)*100;
+  }
+  return{k:k,d:smaSeries(k.map(function(v){return v===null?0:v;}),smooth)
+    .map(function(v,i){return k[i]===null?null:v;})};
+}
+function vwapSeries(c){
+  var out=[],num=0,den=0,day=null;
+  c.forEach(function(v){
+    var d=new Date(v.t).toISOString().slice(0,10);
+    if(d!==day){day=d;num=0;den=0;}
+    num+=(v.h+v.l+v.c)/3*v.v;den+=v.v;
+    out.push(den?num/den:v.c);
+  });
+  return out;
+}
+function bbSeries(closes,n,mult){
+  var mid=smaSeries(closes,n),up=new Array(closes.length).fill(null),lo=new Array(closes.length).fill(null);
+  for(var i=n-1;i<closes.length;i++){
+    var s=0;for(var j=0;j<n;j++){var d=closes[i-j]-mid[i];s+=d*d;}
+    var sd=Math.sqrt(s/n);up[i]=mid[i]+mult*sd;lo[i]=mid[i]-mult*sd;
+  }
+  return{mid:mid,up:up,lo:lo};
+}
+/* ---- Black Gold V26 (JS port of the Pine logic, default inputs) ---- */
 function bgPolyDerivWeights(window,degree){
-  /* Least-squares polynomial fit over x=0..window-1; returns weights w so
-     derivative at x=window-1 equals sum(w[j]*y[j]). Solves normal equations. */
-  var n=degree+1,A=[],b=[],i,j,k;
-  for(i=0;i<n;i++){A.push(new Array(n).fill(0));b.push(0);}
+  var n=degree+1,A=[],i,j,k;
+  for(i=0;i<n;i++)A.push(new Array(n).fill(0));
   for(var x=0;x<window;x++){
     var p=[1];for(i=1;i<2*degree+1;i++)p.push(p[i-1]*x);
     for(i=0;i<n;i++)for(j=0;j<n;j++)A[i][j]+=p[i+j];
   }
-  /* derivative vector at x=window-1: d/dx sum(a_i x^i) */
   var dv=new Array(n).fill(0);
   for(i=1;i<n;i++)dv[i]=i*Math.pow(window-1,i-1);
-  /* solve A^T z = dv (A symmetric) by Gaussian elimination */
-  var M=A.map(function(row,i){return row.concat([dv[i]]);});
+  var M=A.map(function(row,i2){return row.concat([dv[i2]]);});
   for(i=0;i<n;i++){
     var piv=i;for(k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[piv][i]))piv=k;
     var tmp=M[i];M[i]=M[piv];M[piv]=tmp;
@@ -763,7 +811,7 @@ function bgPolyDerivWeights(window,degree){
 }
 function blackGoldCalc(candles){
   var closes=candles.map(function(v){return v.c;});
-  var rsi=bgRsiSeries(closes,14);
+  var rsi=rsiSeries(closes,14);
   var W=28,w=bgPolyDerivWeights(W,2);
   var drsi=new Array(candles.length).fill(null);
   for(var i=0;i<candles.length;i++){
@@ -772,161 +820,285 @@ function blackGoldCalc(candles){
     for(var j=0;j<W;j++){var v=rsi[i-W+1+j];if(v===null){ok=false;break;}s+=w[j]*v;}
     if(ok)drsi[i]=s;
   }
-  var sig=new Array(candles.length).fill(null),k=2/(2+1),e=null;
-  for(i=0;i<candles.length;i++){
-    if(drsi[i]===null)continue;
-    e=(e===null)?drsi[i]:drsi[i]*k+e*(1-k);
-    sig[i]=e;
-  }
-  var signals=[];
+  var sig=emaSeries(drsi,2),signals=[];
   for(i=1;i<candles.length;i++){
     if(drsi[i]===null||drsi[i-1]===null||sig[i]===null||sig[i-1]===null)continue;
-    var up=drsi[i]>sig[i]&&drsi[i-1]<=sig[i-1];
-    var dn=drsi[i]<sig[i]&&drsi[i-1]>=sig[i-1];
-    if(up){var slB=candles[i-1].l,enB=candles[i].o;
-      signals.push({i:i,type:'BUY',entry:enB,sl:slB,tp:enB+(enB-slB)*2});}
-    if(dn){var slS=candles[i-1].h,enS=candles[i].o;
-      signals.push({i:i,type:'SELL',entry:enS,sl:slS,tp:enS-(slS-enS)*2});}
+    if(drsi[i]>sig[i]&&drsi[i-1]<=sig[i-1]){
+      signals.push({i:i,type:'BUY',entry:candles[i].o,sl:candles[i-1].l,tp:candles[i].o+(candles[i].o-candles[i-1].l)*2});
+    }
+    if(drsi[i]<sig[i]&&drsi[i-1]>=sig[i-1]){
+      signals.push({i:i,type:'SELL',entry:candles[i].o,sl:candles[i-1].h,tp:candles[i].o-(candles[i-1].h-candles[i].o)*2});
+    }
   }
   return{rsi:rsi,drsi:drsi,signalLine:sig,signals:signals};
 }
-function drawBlackGold(){
-  var cv=document.getElementById('bgchart');if(!cv)return;
-  if(cv.clientWidth>0&&cv.clientHeight>0){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}
-  var g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
-  var stats=document.getElementById('bgstats');
-  if(!bgCandles||bgCandles.length<60){
-    g.fillStyle='#9fb3c8';g.font='22px Arial';
-    g.fillText('Loading gold data…',24,48);
-    if(stats)stats.innerHTML='';
+/* ---- drawing ---- */
+function drawMainChart(){
+  var cv=document.getElementById('mainchart');if(!cv)return;
+  var dpr=window.devicePixelRatio||1;
+  var cw=cv.clientWidth,ch=cv.clientHeight;
+  if(cw>0&&ch>0&&(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr))){
+    cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
+  }
+  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  var W=cv.clientWidth||900,H=cv.clientHeight||540;
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#040a16';g.fillRect(0,0,W,H);
+  if(!mainCandles.length){
+    g.fillStyle='#9fb3c8';g.font='16px Arial';
+    g.fillText(mainError||'Loading chart data…',20,40);
     return;
   }
-  var calc=blackGoldCalc(bgCandles);
-  var view=120,start=Math.max(0,bgCandles.length-view);
-  var d=bgCandles.slice(start);
+  var c=mainCandles,closes=c.map(function(v){return v.c;});
+  var end=c.length-Math.max(0,viewOffset);
+  var start=Math.max(0,end-viewCount);
+  var d=c.slice(start,end);
+  if(!d.length)return;
+  var axisW=64,plotW=W-axisW-8;
+  var subPanes=[];
+  if(indOn.RSI)subPanes.push('RSI');
+  if(indOn.MACD)subPanes.push('MACD');
+  if(indOn.STOCH)subPanes.push('STOCH');
+  if(indOn.ATR)subPanes.push('ATR');
+  var subH=subPanes.length?Math.min(110,Math.max(64,(H*0.42)/subPanes.length)):0;
+  var priceH=H-subH*subPanes.length-26;
+  var future=indOn.BLACKGOLD?12:4,slots=d.length+future;
+  var slotW=plotW/slots;
+  var X=function(idx){return (idx-start)*slotW+slotW/2;};
+  /* series */
+  var ema20=indOn.EMA?emaSeries(closes,20):null;
+  var ema50=indOn.EMA?emaSeries(closes,50):null;
+  var vwap=indOn.VWAP?vwapSeries(c):null;
+  var bb=indOn.BB?bbSeries(closes,20,2):null;
+  var bg=indOn.BLACKGOLD?blackGoldCalc(c):null;
   var min=Math.min.apply(null,d.map(function(v){return v.l;}));
   var max=Math.max.apply(null,d.map(function(v){return v.h;}));
-  var inView=calc.signals.filter(function(s){return s.i>=start;});
-  inView.slice(-8).forEach(function(s){
-    if(s.tp>min&&s.tp<max+ (max-min)) {max=Math.max(max,Math.min(s.tp,max+(max-min)*0.25));min=Math.min(min,Math.max(s.tp,min-(max-min)*0.25));}
-  });
-  var pad=(max-min)*0.07;min-=pad;max+=pad;
-  var future=12,slots=d.length+future;
-  var Wpx=cv.width/slots;
-  var Y=function(p){return 18+(max-p)/(max-min)*(cv.height-56);};
-  var X=function(idx){return (idx-start)*Wpx+Wpx/2;};
-  g.strokeStyle='#1d1d1d';g.lineWidth=1;
-  for(var i=0;i<6;i++){var gy=18+i*(cv.height-56)/5;
-    g.beginPath();g.moveTo(0,gy);g.lineTo(cv.width,gy);g.stroke();
-    g.fillStyle='#8a8a8a';g.font='16px Arial';
-    g.fillText('$'+fmt(max-(max-min)*i/5,0),8,gy-4);}
-  /* RR boxes for the most recent signals (10 bars wide, like Pine) */
-  inView.slice(-8).forEach(function(s){
+  function grow(series){if(!series)return;
+    for(var i=start;i<end;i++){if(series[i]!==null&&series[i]!==undefined){
+      min=Math.min(min,series[i]);max=Math.max(max,series[i]);}}}
+  grow(ema20);grow(ema50);grow(vwap);
+  if(bb){grow(bb.up);grow(bb.lo);}
+  if(bg)bg.signals.filter(function(s){return s.i>=start&&s.i<end;}).slice(-6).forEach(function(s){
+    var range=max-min;max=Math.max(max,Math.min(s.tp,max+range*0.3));
+    min=Math.min(min,Math.max(s.tp,min-range*0.3));});
+  var pad=(max-min)*0.07||1;min-=pad;max+=pad;
+  var Y=function(p){return 12+(max-p)/(max-min)*(priceH-24);};
+  var dec=max<2?5:max<20?4:max<200?3:2;
+  /* grid + price axis */
+  g.font='11px Arial';
+  for(var gi=0;gi<=5;gi++){
+    var gp=max-(max-min)*gi/5,gy=Y(gp);
+    g.strokeStyle='#132c52';g.beginPath();g.moveTo(0,gy);g.lineTo(plotW,gy);g.stroke();
+    g.fillStyle='#9fb3c8';g.fillText(fmt(gp,dec),plotW+6,gy+4);
+  }
+  /* Black Gold RR boxes under candles */
+  if(bg)bg.signals.filter(function(s){return s.i>=start&&s.i<end;}).slice(-8).forEach(function(s){
     if(!(Math.abs(s.entry-s.sl)>0))return;
-    var x0=X(s.i)-Wpx/2,x1=X(s.i)+Wpx*9.5;
+    var x0=X(s.i)-slotW/2,x1=Math.min(plotW,X(s.i)+slotW*9.5);
     g.fillStyle='rgba(156,156,156,0.20)';
     g.fillRect(x0,Math.min(Y(s.entry),Y(s.sl)),x1-x0,Math.abs(Y(s.sl)-Y(s.entry)));
     g.fillStyle=s.type==='BUY'?'rgba(77,208,225,0.20)':'rgba(247,82,95,0.20)';
     g.fillRect(x0,Math.min(Y(s.entry),Y(s.tp)),x1-x0,Math.abs(Y(s.tp)-Y(s.entry)));
-    g.strokeStyle='rgba(80,140,255,0.8)';g.lineWidth=1;
-    g.beginPath();g.moveTo(x0,Y(s.entry));g.lineTo(x1,Y(s.entry));g.stroke();
+    g.strokeStyle='rgba(80,140,255,0.85)';g.beginPath();
+    g.moveTo(x0,Y(s.entry));g.lineTo(x1,Y(s.entry));g.stroke();
   });
-  d.forEach(function(v,di){
-    var cx=di*Wpx+Wpx/2;
-    g.strokeStyle=v.c>=v.o?'#00c896':'#ff5c5c';g.fillStyle=g.strokeStyle;
-    g.beginPath();g.moveTo(cx,Y(v.h));g.lineTo(cx,Y(v.l));g.stroke();
-    g.fillRect(cx-Wpx*0.32,Math.min(Y(v.o),Y(v.c)),Wpx*0.64,Math.max(2,Math.abs(Y(v.o)-Y(v.c))));
+  /* volume bars at bottom of price pane */
+  if(indOn.VOLUME){
+    var vmax=Math.max.apply(null,d.map(function(v){return v.v;}))||1;
+    d.forEach(function(v,di){
+      var vh=(v.v/vmax)*priceH*0.16;
+      g.fillStyle=v.c>=v.o?'rgba(0,200,150,0.45)':'rgba(255,92,92,0.45)';
+      g.fillRect(di*slotW+slotW*0.18,priceH-vh,slotW*0.64,vh);
+    });
+  }
+  /* candles / bars / line / area / heikin */
+  var plot=d.map(function(v){return{o:v.o,h:v.h,l:v.l,c:v.c};});
+  if(chartStyle==='8'){
+    var po=null,pc=null;
+    plot=d.map(function(v){
+      var hc=(v.o+v.h+v.l+v.c)/4,ho=po===null?v.o:(po+pc)/2;
+      var r={o:ho,h:Math.max(v.h,ho,hc),l:Math.min(v.l,ho,hc),c:hc};po=ho;pc=hc;return r;
+    });
+  }
+  if(chartStyle==='2'||chartStyle==='3'){
+    g.beginPath();
+    plot.forEach(function(v,di){var x=di*slotW+slotW/2,y=Y(v.c);
+      if(di===0)g.moveTo(x,y);else g.lineTo(x,y);});
+    g.strokeStyle='#4da3ff';g.lineWidth=2;g.stroke();g.lineWidth=1;
+    if(chartStyle==='3'){
+      g.lineTo((plot.length-1)*slotW+slotW/2,priceH);g.lineTo(slotW/2,priceH);g.closePath();
+      g.fillStyle='rgba(77,163,255,0.18)';g.fill();
+    }
+  }else{
+    plot.forEach(function(v,di){
+      var cx=di*slotW+slotW/2,up=v.c>=v.o;
+      g.strokeStyle=up?'#00c896':'#ff5c5c';g.fillStyle=g.strokeStyle;
+      g.beginPath();g.moveTo(cx,Y(v.h));g.lineTo(cx,Y(v.l));g.stroke();
+      if(chartStyle==='0'){
+        g.beginPath();g.moveTo(cx-slotW*0.32,Y(v.o));g.lineTo(cx,Y(v.o));
+        g.moveTo(cx,Y(v.c));g.lineTo(cx+slotW*0.32,Y(v.c));g.stroke();
+      }else{
+        g.fillRect(cx-slotW*0.32,Math.min(Y(v.o),Y(v.c)),Math.max(1,slotW*0.64),
+          Math.max(1,Math.abs(Y(v.o)-Y(v.c))));
+      }
+    });
+  }
+  function line(series,color,width){
+    if(!series)return;g.beginPath();var started=false;
+    for(var i=start;i<end;i++){
+      if(series[i]===null||series[i]===undefined){started=false;continue;}
+      var x=X(i),y=Y(series[i]);
+      if(!started){g.moveTo(x,y);started=true;}else g.lineTo(x,y);
+    }
+    g.strokeStyle=color;g.lineWidth=width||1.6;g.stroke();g.lineWidth=1;
+  }
+  line(ema20,'#ffc107');line(ema50,'#4da3ff');line(vwap,'#c792ea',1.8);
+  if(bb){line(bb.up,'rgba(0,200,150,0.8)',1.2);line(bb.mid,'rgba(159,179,200,0.7)',1);line(bb.lo,'rgba(255,92,92,0.8)',1.2);}
+  /* last price line */
+  var lastC=d[d.length-1].c;
+  g.setLineDash([5,5]);g.strokeStyle='#eaf1fb';
+  g.beginPath();g.moveTo(0,Y(lastC));g.lineTo(plotW,Y(lastC));g.stroke();g.setLineDash([]);
+  g.fillStyle='#132c52';g.fillRect(plotW+2,Y(lastC)-10,axisW-4,20);
+  g.fillStyle='#fff';g.fillText(fmt(lastC,dec),plotW+6,Y(lastC)+4);
+  /* Black Gold signal dots + context box */
+  if(bg){
+    bg.signals.filter(function(s){return s.i>=start&&s.i<end;}).forEach(function(s){
+      var v=c[s.i],cx=X(s.i);
+      if(s.i>start){var pv=c[s.i-1];
+        g.beginPath();g.arc(X(s.i-1),s.type==='BUY'?Y(pv.l)+13:Y(pv.h)-13,4.5,0,7);
+        g.fillStyle='#000';g.fill();g.strokeStyle='#fff';g.stroke();}
+      g.beginPath();g.arc(cx,s.type==='BUY'?Y(v.l)+15:Y(v.h)-15,6.5,0,7);
+      g.fillStyle=s.type==='BUY'?'#56cb2f':'#cc0000';g.fill();
+      g.strokeStyle='#fff';g.stroke();
+      g.fillStyle=s.type==='BUY'?'#56cb2f':'#ff6b6b';g.font='bold 12px Arial';g.textAlign='center';
+      g.fillText(s.type,cx,s.type==='BUY'?Y(v.l)+36:Y(v.h)-28);g.textAlign='left';
+    });
+    var lastI=c.length-1,lastSig=bg.signals.length?bg.signals[bg.signals.length-1]:null;
+    var bx=Math.max(8,plotW-238);
+    g.fillStyle='rgba(46,46,46,0.92)';g.fillRect(bx,10,230,78);
+    g.strokeStyle='#e5cf0f';g.strokeRect(bx,10,230,78);
+    g.fillStyle='#e5cf0f';g.font='bold 17px Arial';g.fillText('BLACK-GOLD',bx+12,34);
+    g.fillStyle='#fff';g.font='12px Arial';g.fillText('V26-ULTRA',bx+140,34);
+    g.fillText('MARKET MODE',bx+12,56);
+    g.fillStyle='#e5cf0f';g.fillText(lastSig?lastSig.type:'—',bx+140,56);
+    g.fillStyle='#fff';g.fillText('D-RSI',bx+12,76);
+    g.fillStyle=bg.drsi[lastI]>=0?'#50dc4e':'#ff6b6b';
+    g.fillText(bg.drsi[lastI]===null?'—':fmt(bg.drsi[lastI],3),bx+140,76);
+    var stats=document.getElementById('bgstats');
+    if(stats){
+      var chip=function(t){return '<span class="chip">'+t+'</span>';};
+      var html=chip('RSI 14: '+(bg.rsi[lastI]===null?'—':fmt(bg.rsi[lastI],1)))
+        +chip('D-RSI: '+(bg.drsi[lastI]===null?'—':fmt(bg.drsi[lastI],3)))
+        +chip('Signal line: '+(bg.signalLine[lastI]===null?'—':fmt(bg.signalLine[lastI],3)));
+      if(lastSig){
+        var barsAgo=lastI-lastSig.i;
+        html+=chip('Last signal: <b class="'+(lastSig.type==='BUY'?'green':'red')+'">'+lastSig.type+'</b> '
+          +(barsAgo===0?'(this candle)':'('+barsAgo+' candles ago)'))
+          +chip('Entry '+fmt(lastSig.entry,dec))
+          +chip('SL '+fmt(lastSig.sl,dec))
+          +chip('TP (RR 2.0) '+fmt(lastSig.tp,dec));
+      }else html+=chip('No signal yet in loaded data');
+      stats.innerHTML=html;
+    }
+  }
+  /* legend / OHLC */
+  var hov=(hoverIdx!==null&&hoverIdx>=start&&hoverIdx<end)?c[hoverIdx]:d[d.length-1];
+  g.font='12px Arial';g.fillStyle='#eaf1fb';
+  g.fillText(chartSymbol+'  '+(INTERVALS[chartInterval]||'')+'  O '+fmt(hov.o,dec)+'  H '+fmt(hov.h,dec)
+    +'  L '+fmt(hov.l,dec)+'  C '+fmt(hov.c,dec),10,20);
+  var names=indNamesOn();
+  if(names.length){g.fillStyle='#ffc107';g.fillText(names.join('  •  '),10,38);}
+  if(mainError){g.fillStyle='#ffd166';g.fillText(mainError,10,priceH-8);}
+  /* time axis */
+  g.fillStyle='#9fb3c8';g.font='11px Arial';
+  for(var ti=0;ti<d.length;ti+=Math.ceil(d.length/6)){
+    var dt=new Date(d[ti].t);
+    g.fillText(dt.toLocaleDateString([],{day:'2-digit',month:'short'})+' '
+      +dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),ti*slotW+2,H-8);
+  }
+  /* sub-panes: RSI / MACD / Stochastic / ATR, same time axis */
+  function subPane(paneIdx,label,seriesList,lo,hi,levels){
+    var top=priceH+paneIdx*subH+4,bottom=top+subH-10;
+    g.strokeStyle='#1d3d6b';g.beginPath();g.moveTo(0,top-2);g.lineTo(plotW,top-2);g.stroke();
+    var SY=function(v){return top+(hi-v)/(hi-lo)*(bottom-top);};
+    (levels||[]).forEach(function(lv){
+      g.setLineDash([4,4]);g.strokeStyle='#2a4d80';
+      g.beginPath();g.moveTo(0,SY(lv));g.lineTo(plotW,SY(lv));g.stroke();g.setLineDash([]);
+      g.fillStyle='#9fb3c8';g.fillText(String(lv),plotW+6,SY(lv)+4);
+    });
+    seriesList.forEach(function(sl){
+      if(sl.hist){
+        for(var i=start;i<end;i++){if(sl.data[i]===null)continue;
+          g.fillStyle=sl.data[i]>=0?'rgba(0,200,150,0.6)':'rgba(255,92,92,0.6)';
+          g.fillRect(X(i)-slotW*0.3,Math.min(SY(sl.data[i]),SY(0)),slotW*0.6,
+            Math.max(1,Math.abs(SY(0)-SY(sl.data[i]))));}
+        return;
+      }
+      g.beginPath();var started=false;
+      for(var j=start;j<end;j++){
+        if(sl.data[j]===null||sl.data[j]===undefined){started=false;continue;}
+        var x=X(j),y=SY(sl.data[j]);
+        if(!started){g.moveTo(x,y);started=true;}else g.lineTo(x,y);
+      }
+      g.strokeStyle=sl.color;g.lineWidth=1.5;g.stroke();g.lineWidth=1;
+    });
+    g.fillStyle='#eaf1fb';g.font='bold 11px Arial';g.fillText(label,8,top+12);g.font='11px Arial';
+  }
+  subPanes.forEach(function(pane,pi){
+    if(pane==='RSI')subPane(pi,'RSI 14',[{data:rsiSeries(closes,14),color:'#c792ea'}],0,100,[30,70]);
+    if(pane==='STOCH'){var st=stochSeries(c,14,3);
+      subPane(pi,'Stochastic',[{data:st.k,color:'#4da3ff'},{data:st.d,color:'#ffc107'}],0,100,[20,80]);}
+    if(pane==='MACD'){
+      var e12=emaSeries(closes,12),e26=emaSeries(closes,26);
+      var macd=closes.map(function(_,i){return e12[i]-e26[i];});
+      var sigL=emaSeries(macd,9);
+      var hist=macd.map(function(v,i){return sigL[i]===null?null:v-sigL[i];});
+      var vals=macd.slice(start,end).concat(sigL.slice(start,end));
+      var mx=Math.max.apply(null,vals.map(Math.abs))||1;
+      subPane(pi,'MACD',[{data:hist,hist:true},{data:macd,color:'#4da3ff'},{data:sigL,color:'#ff5c5c'}],-mx,mx,[0]);
+    }
+    if(pane==='ATR'){
+      var atr=atrSeries(c,14);
+      var av=atr.slice(start,end).filter(function(v){return v!==null;});
+      var amx=av.length?Math.max.apply(null,av)*1.15:1;
+      subPane(pi,'ATR 14',[{data:atr,color:'#00c896'}],0,amx,[]);
+    }
   });
-  inView.forEach(function(s){
-    var v=bgCandles[s.i],cx=X(s.i);
-    /* exit dot on previous bar (black, white ring so it shows on dark bg) */
-    if(s.i>start){var pv=bgCandles[s.i-1];
-      g.beginPath();g.arc(X(s.i-1),s.type==='BUY'?Y(pv.l)+14:Y(pv.h)-14,5,0,7);
-      g.fillStyle='#000';g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();}
-    g.beginPath();g.arc(cx,s.type==='BUY'?Y(v.l)+16:Y(v.h)-16,7,0,7);
-    g.fillStyle=s.type==='BUY'?'#56cb2f':'#cc0000';g.fill();
-    g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
-    g.fillStyle=s.type==='BUY'?'#56cb2f':'#ff6b6b';g.font='bold 15px Arial';g.textAlign='center';
-    g.fillText(s.type,cx,s.type==='BUY'?Y(v.l)+40:Y(v.h)-30);
-    g.textAlign='left';
-  });
-  /* context box, like the Pine table */
-  var lastI=bgCandles.length-1;
-  var lastSig=calc.signals.length?calc.signals[calc.signals.length-1]:null;
-  g.fillStyle='rgba(46,46,46,0.92)';g.fillRect(cv.width-252,14,238,86);
-  g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(cv.width-252,14,238,86);
-  g.fillStyle='#e5cf0f';g.font='bold 20px Arial';g.fillText('BLACK-GOLD',cv.width-240,42);
-  g.fillStyle='#fff';g.font='14px Arial';g.fillText('V26-ULTRA',cv.width-108,42);
-  g.fillText('MARKET MODE',cv.width-240,66);
-  g.fillStyle='#e5cf0f';g.fillText(lastSig?lastSig.type:'—',cv.width-108,66);
-  g.fillStyle='#fff';g.fillText('D-RSI',cv.width-240,90);
-  g.fillStyle=calc.drsi[lastI]>=0?'#50dc4e':'#ff6b6b';
-  g.fillText(calc.drsi[lastI]===null?'—':fmt(calc.drsi[lastI],3),cv.width-108,90);
-  if(stats){
-    var chip=function(t){return '<span class="chip">'+t+'</span>';};
-    var html=chip('RSI 14: '+(calc.rsi[lastI]===null?'—':fmt(calc.rsi[lastI],1)))
-      +chip('D-RSI: '+(calc.drsi[lastI]===null?'—':fmt(calc.drsi[lastI],3)))
-      +chip('Signal line: '+(calc.signalLine[lastI]===null?'—':fmt(calc.signalLine[lastI],3)));
-    if(lastSig){
-      var barsAgo=lastI-lastSig.i;
-      html+=chip('Last signal: <b class="'+(lastSig.type==='BUY'?'green':'red')+'">'+lastSig.type+'</b> '
-        +(barsAgo===0?'(this 15m candle)':'('+barsAgo+' candles ago)'))
-        +chip('Entry $'+fmt(lastSig.entry))
-        +chip('SL $'+fmt(lastSig.sl))
-        +chip('TP (RR 2.0) $'+fmt(lastSig.tp));
-    }else html+=chip('No signal yet in loaded data');
-    stats.innerHTML=html;
+  /* crosshair */
+  if(hoverIdx!==null&&hoverIdx>=start&&hoverIdx<end){
+    g.setLineDash([4,4]);g.strokeStyle='rgba(234,241,251,0.5)';
+    g.beginPath();g.moveTo(X(hoverIdx),0);g.lineTo(X(hoverIdx),H-26);g.stroke();g.setLineDash([]);
   }
 }
-function setBlackGold(on){
-  bgOn=!!on;
-  var panel=document.getElementById('blackgold');
-  if(panel)panel.classList.toggle('show',bgOn);
-  if(bgOn)drawBlackGold();else loadTV(); /* OFF: main TradingView chart wapas */
-  updateIndStatus();
-}
-
+/* ---- controls ---- */
 (function buildIndToggles(){
   var box=document.getElementById('indtoggles');
-  var bgBtn=document.createElement('button');
-  bgBtn.type='button';bgBtn.className='indbtn bgbtn';bgBtn.id='bgtoggle';
-  bgBtn.setAttribute('aria-pressed','false');
-  bgBtn.innerHTML='<span>⭐ Black Gold V26</span><span class="pill">OFF</span>';
-  bgBtn.addEventListener('click',function(){
-    var on=!bgOn;
-    bgBtn.classList.toggle('on',on);
-    bgBtn.setAttribute('aria-pressed',on?'true':'false');
-    bgBtn.querySelector('.pill').textContent=on?'ON':'OFF';
-    setBlackGold(on);
-  });
-  box.appendChild(bgBtn);
   INDICATORS.forEach(function(ind){
     var name=ind[0],id=ind[1];
     var b=document.createElement('button');
     b.type='button';
-    b.className='indbtn';
+    b.className='indbtn'+(id==='BLACKGOLD'?' bgbtn':'');
     b.setAttribute('aria-pressed','false');
     b.innerHTML='<span>'+name+'</span><span class="pill">OFF</span>';
     b.addEventListener('click',function(){
-      tvStudiesOn[id]=!tvStudiesOn[id];
-      b.classList.toggle('on',!!tvStudiesOn[id]);
-      b.setAttribute('aria-pressed',tvStudiesOn[id]?'true':'false');
-      b.querySelector('.pill').textContent=tvStudiesOn[id]?'ON':'OFF';
+      indOn[id]=!indOn[id];
+      b.classList.toggle('on',!!indOn[id]);
+      b.setAttribute('aria-pressed',indOn[id]?'true':'false');
+      b.querySelector('.pill').textContent=indOn[id]?'ON':'OFF';
       updateIndStatus();
-      loadTV();
+      drawMainChart(); /* same chart, indicator overlays it */
     });
     box.appendChild(b);
   });
   document.getElementById('indclear').addEventListener('click',function(){
-    if(!selectedStudies().length&&!bgOn)return;
-    tvStudiesOn={};setBlackGold(false);
+    indOn={};
     Array.prototype.forEach.call(box.children,function(b){
       b.classList.remove('on');
       b.setAttribute('aria-pressed','false');
       b.querySelector('.pill').textContent='OFF';
     });
     updateIndStatus();
-    loadTV();
+    drawMainChart();
   });
   updateIndStatus();
 })();
@@ -958,20 +1130,18 @@ var WATCHLIST=[
   ['Energy / Indices',[['Oil','TVC:USOIL'],['US100','OANDA:NAS100USD'],['US30','OANDA:US30USD']]]
 ];
 function updateSymbolUI(){
-  document.getElementById('chartSymbolTitle').textContent=tvSymbol;
-  document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'
-    +' • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.';
+  document.getElementById('chartSymbolTitle').textContent=chartSymbol;
   Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
-    var on=b.getAttribute('data-symbol')===tvSymbol;
+    var on=b.getAttribute('data-symbol')===chartSymbol;
     b.classList.toggle('active',on);
     b.setAttribute('aria-pressed',on?'true':'false');
   });
 }
 function setSymbol(sym){
-  tvSymbol=sym;
+  chartSymbol=sym;viewOffset=0;hoverIdx=null;
   document.getElementById('symbolInput').value=sym;
   updateSymbolUI();
-  loadTV();
+  loadMainChart();
 }
 (function buildWatchlist(){
   var box=document.getElementById('watchlist');
@@ -991,8 +1161,8 @@ function setSymbol(sym){
       b.textContent=item[0];
       b.title=item[1];
       b.setAttribute('data-symbol',item[1]);
-      b.setAttribute('aria-pressed',item[1]===tvSymbol?'true':'false');
-      if(item[1]===tvSymbol)b.className='active';
+      b.setAttribute('aria-pressed',item[1]===chartSymbol?'true':'false');
+      if(item[1]===chartSymbol)b.className='active';
       b.addEventListener('click',function(){setSymbol(item[1]);});
       row.appendChild(b);
     });
@@ -1009,27 +1179,75 @@ document.getElementById('symbolSearch').addEventListener('submit',function(e){
   e.preventDefault();
   var sym=normalizeSymbol(document.getElementById('symbolInput').value);
   if(!sym){
-    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol not recognised — try XAUUSD, EURUSD or BINANCE:BTCUSDT.</span>';
+    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol not recognised — try XAUUSD, EURUSD or BTCUSDT.</span>';
     return;
   }
   setSymbol(sym);
 });
 chipGroup('timeframes',
   [['1m','1'],['5m','5'],['15m','15'],['30m','30'],['1H','60'],['4H','240'],['1D','D'],['1W','W']],
-  function(i){tvInterval=i;loadTV();},2);
+  function(i){chartInterval=i;viewOffset=0;loadMainChart();},2);
 chipGroup('charttypes',
   [['Candles','1'],['Bars','0'],['Line','2'],['Area','3'],['Heikin Ashi','8']],
-  function(s){tvStyle=s;loadTV();},0);
+  function(s){chartStyle=s;drawMainChart();},0);
 updateSymbolUI();
-['✏️','📏','↗️','⬜','🔤','🧲','🔍'].forEach(function(t){
+/* zoom / reset / fullscreen tools */
+[['＋','Zoom in',function(){viewCount=Math.max(40,Math.round(viewCount*0.75));drawMainChart();}],
+ ['－','Zoom out',function(){viewCount=Math.min(300,Math.round(viewCount*1.33));drawMainChart();}],
+ ['⟲','Reset view',function(){viewCount=120;viewOffset=0;hoverIdx=null;drawMainChart();}],
+ ['⛶','Fullscreen chart',function(){
+    var w=document.getElementById('chartwrap');
+    if(w.requestFullscreen)w.requestFullscreen();
+    setTimeout(drawMainChart,350);}]]
+.forEach(function(t){
   var b=document.createElement('button');
-  b.type='button';b.textContent=t;b.tabIndex=-1;
-  b.title='Drawing tools are in the chart’s left toolbar';
-  b.addEventListener('click',function(){document.getElementById('tvchart').scrollIntoView({behavior:'smooth',block:'center'});});
+  b.type='button';b.textContent=t[0];b.title=t[1];b.setAttribute('aria-label',t[1]);
+  b.addEventListener('click',t[2]);
   document.getElementById('toolsbar').appendChild(b);
 });
-loadTV();
-window.addEventListener('resize',function(){if(bgOn)drawBlackGold();});
+/* drag to pan, wheel to zoom, hover crosshair */
+(function chartGestures(){
+  var cv=document.getElementById('mainchart'),dragX=null,dragOff=0;
+  function idxAt(clientX){
+    var r=cv.getBoundingClientRect();
+    var plotW=r.width-72,slots=Math.min(viewCount,mainCandles.length)+(indOn.BLACKGOLD?12:4);
+    var end=mainCandles.length-Math.max(0,viewOffset);
+    var start=Math.max(0,end-viewCount);
+    return start+Math.floor((clientX-r.left)/(plotW/slots));
+  }
+  cv.addEventListener('mousemove',function(e){
+    if(dragX!==null){
+      var slotW=(cv.clientWidth-72)/viewCount;
+      viewOffset=Math.max(0,Math.min(Math.max(0,mainCandles.length-40),
+        dragOff+Math.round((e.clientX-dragX)/slotW)));
+    }
+    hoverIdx=idxAt(e.clientX);
+    drawMainChart();
+  });
+  cv.addEventListener('mousedown',function(e){dragX=e.clientX;dragOff=viewOffset;});
+  window.addEventListener('mouseup',function(){dragX=null;});
+  cv.addEventListener('mouseleave',function(){hoverIdx=null;drawMainChart();});
+  cv.addEventListener('wheel',function(e){
+    e.preventDefault();
+    viewCount=e.deltaY<0?Math.max(40,Math.round(viewCount*0.85))
+                         :Math.min(300,Math.round(viewCount*1.18));
+    drawMainChart();
+  },{passive:false});
+  var touchX=null,touchOff=0;
+  cv.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;touchOff=viewOffset;},{passive:true});
+  cv.addEventListener('touchmove',function(e){
+    if(touchX===null)return;
+    var slotW=(cv.clientWidth-72)/viewCount;
+    viewOffset=Math.max(0,Math.min(Math.max(0,mainCandles.length-40),
+      touchOff+Math.round((e.touches[0].clientX-touchX)/slotW)));
+    drawMainChart();
+  },{passive:true});
+  cv.addEventListener('touchend',function(){touchX=null;});
+})();
+loadMainChart();
+setInterval(loadMainChart,5000);
+window.addEventListener('resize',drawMainChart);
+document.addEventListener('fullscreenchange',function(){setTimeout(drawMainChart,100);});
 (function wireBlackGoldButtons(){
   var codeEl=document.getElementById('bgpinecode');
   var copyBtn=document.getElementById('bgcopy'),dlBtn=document.getElementById('bgdl');
@@ -1055,6 +1273,7 @@ window.addEventListener('resize',function(){if(bgOn)drawBlackGold();});
     setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
   });
 })();
+
 </script>
 <script>
 function googleTranslateElementInit(){
