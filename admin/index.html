@@ -64,6 +64,24 @@ tr:last-child td{border-bottom:0}
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mut);font-size:.9rem}
 @media(max-width:640px){h1{font-size:1.6rem}.login-card{padding:32px 20px}.stat .num{font-size:1.7rem}.pagebar{grid-template-columns:minmax(90px,1fr) 1.4fr 48px}}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.tab{padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:#132c52;color:var(--ink);font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem}
+.tab.on{background:var(--gold);color:#231a05;border-color:var(--gold)}
+select,textarea{width:100%;padding:15px 17px;border-radius:14px;border:1px solid var(--line);background:#081a2e;color:var(--ink);font-size:1.05rem;outline:none;color-scheme:dark;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+select:focus,textarea:focus{border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;margin:18px 0 0;font-weight:700;color:var(--gold2)}
+.check input{width:22px;height:22px;accent-color:var(--gold)}
+.lec{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(8,26,46,.55);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 10px}
+.lec.off{opacity:.55}
+.lec .grow{flex:1;min-width:180px}.lec b{display:block}.lec small{color:var(--mut);word-break:break-all}
+.mini{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#132c52;color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.mini:hover{border-color:var(--gold)}.mini.danger{border-color:rgba(234,57,67,.6);color:#ffb3b9}.mini.gold{background:var(--gold);color:#231a05;border-color:var(--gold)}
+.plhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 10px}
+.plhead h3{margin:0;color:var(--gold2);font-size:1.1rem;flex:1;min-width:160px}
+.help{background:rgba(232,182,76,.08);border-left:4px solid var(--gold);padding:13px 15px;border-radius:0 14px 14px 0;margin:14px 0;color:#d7e3ef;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -119,6 +137,11 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
 <h1>👑 Master <span class="g">Dashboard</span></h1>
 <p class="sub" id="dashSub">Welcome, Usama bhai.</p>
 <div class="msg" id="dashMsg" role="alert"></div>
+<div class="tabs">
+<button class="tab on" id="tabOverview" type="button">📊 Overview</button>
+<button class="tab" id="tabLessons" type="button">🎓 Lessons</button>
+</div>
+<div id="overviewPane">
 
 <div class="stats">
 <div class="stat"><div class="num" id="stAccounts">—</div><div class="lbl">👥 Total Accounts</div><div class="small" id="stAccountsToday">Aaj: —</div></div>
@@ -148,6 +171,50 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
 <tbody id="visitsBody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
 </table></div>
 <p class="note">Visit counting is page ke lagne ke baad se shuru hoti hai. Har page load = 1 visit. Passwords yahan kabhi nazar nahi aate — wo Firebase mein encrypted hote hain.</p>
+</div><!-- /overviewPane -->
+
+<div id="lessonsPane" hidden>
+<h2>🎓 Lessons Manager</h2>
+<p class="sub">Yahan se khud lectures add, edit, delete, hide/show aur order change karein. Playlist bhi yahin se banti aur delete hoti hai. Changes website ke <a href="/lessons/">Lessons page</a> par foran nazar aayengi.</p>
+<div class="help">📹 <b>Video kaisay lagayein:</b> Firebase par direct video upload free plan mein nahi hai (us ke liye card wala Blaze plan chahiye), is liye video pehle <b>YouTube par Unlisted</b> upload karein, phir us ka link yahan paste kar dein — members ko video website ke andar hi chalegi, YouTube par search mein nahi aayegi. Direct MP4 link bhi chalega.</div>
+<div class="msg" id="lecMsg" role="alert"></div>
+
+<div class="card">
+<h2 style="margin-top:0" id="lecFormTitle">➕ Naya Lecture Add Karein</h2>
+<form id="lecForm" novalidate>
+<label for="lecTitle">Lecture Title *</label>
+<input id="lecTitle" type="text" placeholder="Lesson 9: Fair Value Gap Pro" required>
+<label for="lecDesc">Description (chhoti si detail)</label>
+<textarea id="lecDesc" placeholder="Is lesson mein kya seekhenge…"></textarea>
+<label for="lecUrl">Video Link * (YouTube Unlisted ya MP4 link)</label>
+<input id="lecUrl" type="url" placeholder="https://youtu.be/…" required>
+<div class="grid2">
+<div><label for="lecPlaylist">Playlist</label>
+<select id="lecPlaylist"></select></div>
+<div><label for="lecNewPlaylist">…ya Nayi Playlist ka Naam</label>
+<input id="lecNewPlaylist" type="text" placeholder="Week 3 — Time &amp; Sessions"></div>
+</div>
+<div class="grid2">
+<div><label for="lecOrder">Order Number (chhota = pehle)</label>
+<input id="lecOrder" type="number" step="1" placeholder="Auto"></div>
+<div><label class="check"><input id="lecVisible" type="checkbox" checked> Members ko dikhayein (Show)</label></div>
+</div>
+<button class="btn" id="lecSaveBtn" type="submit">💾 Lecture Save Karein</button>
+<button class="btn ghost" id="lecCancelBtn" type="button" hidden>✖ Edit Cancel</button>
+</form>
+</div>
+
+<h2>📂 Playlists</h2>
+<div class="tools">
+<input id="plNewName" type="text" placeholder="Nayi playlist ka naam…">
+<button class="pill" id="plAddBtn" type="button">➕ Playlist Banayein</button>
+</div>
+<div id="playlistList"><div class="empty">Loading…</div></div>
+
+<h2>🎬 Sab Lectures</h2>
+<p class="note">Website par pehle se lagi Week 1 ki 10 videos apni jagah rahengi. Yahan add kiye gaye lectures un ke baad apni playlist mein aayenge. ⬆⬇ se order badlein.</p>
+<div id="lectureList"><div class="empty">Loading…</div></div>
+</div><!-- /lessonsPane -->
 </div>
 </main>
 
@@ -341,6 +408,296 @@ function renderVisits(visits) {
         "<td>" + (v.uid && v.uid !== "guest" ? "👤 Login user" : "Guest") + "</td>" +
         "<td>" + esc(v.referrer || "Direct") + "</td></tr>").join("")
     : '<tr><td colspan="4" class="empty">Abhi koi visit record nahi hui.</td></tr>';
+}
+
+
+// ---------- Lessons Manager ----------
+let lecPlaylists = [];   // {id,name,order}
+let lecItems = [];       // {id,title,description,playlist,videoUrl,type,youtubeId,order,visible}
+let lecEditId = null;
+let lessonsLoaded = false;
+
+function lecNote(text, kind) { msg($("lecMsg"), text, kind); }
+function ytId(url) {
+  const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : "";
+}
+async function lecDb() {
+  const got = await getDb();
+  if (!got) throw new Error("setup");
+  return got;
+}
+function lecErr(e) {
+  const denied = e && (e.code === "permission-denied" || /permission/i.test(e.message || ""));
+  lecNote(denied
+    ? "⚠️ Firestore rules mein lessons ki ijazat abhi publish nahi hui. Rules publish hone ke baad ye khana kaam karega."
+    : "⚠️ Kuch problem ho gayi. Internet check karke dobara try karein. (" + esc((e && e.code) || "error") + ")", "err");
+}
+
+$("tabOverview").onclick = () => switchTab(false);
+$("tabLessons").onclick = () => switchTab(true);
+function switchTab(lessons) {
+  $("overviewPane").hidden = lessons;
+  $("lessonsPane").hidden = !lessons;
+  $("tabOverview").classList.toggle("on", !lessons);
+  $("tabLessons").classList.toggle("on", lessons);
+  if (lessons && !lessonsLoaded) loadLessons();
+}
+
+async function loadLessons() {
+  lecNote("⏳ Lectures load ho rahe hain…", "info");
+  try {
+    const { db, fs } = await lecDb();
+    const [plSnap, lecSnap] = await Promise.all([
+      fs.getDocs(fs.collection(db, "playlists")),
+      fs.getDocs(fs.collection(db, "lessons"))
+    ]);
+    lecPlaylists = plSnap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.name).localeCompare(String(b.name)));
+    lecItems = lecSnap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    lessonsLoaded = true;
+    renderLessonsManager();
+    lecNote("✅ " + lecItems.length + " lecture(s), " + lecPlaylists.length + " playlist(s) load ho gayi.", "ok");
+  } catch (e) { lecErr(e); }
+}
+
+function playlistNames() {
+  const names = lecPlaylists.map((p) => p.name).filter(Boolean);
+  lecItems.forEach((l) => { if (l.playlist && !names.includes(l.playlist)) names.push(l.playlist); });
+  if (!names.length) names.push("Week 2 — Entry Models");
+  return names;
+}
+
+function renderLessonsManager() {
+  // Playlist dropdown (selection barqarar rakhein)
+  const sel = $("lecPlaylist");
+  const keep = sel.value;
+  sel.innerHTML = playlistNames().map((n) => '<option value="' + esc(n) + '">' + esc(n) + "</option>").join("");
+  if (keep && playlistNames().includes(keep)) sel.value = keep;
+
+  // Playlists list with controls
+  const pl = $("playlistList");
+  pl.innerHTML = lecPlaylists.length ? lecPlaylists.map((p, i) => {
+    const count = lecItems.filter((l) => l.playlist === p.name).length;
+    return '<div class="lec"><div class="grow"><b>📂 ' + esc(p.name) + "</b><small>" + count + " lecture(s)</small></div>" +
+      '<button class="mini" data-pl-up="' + p.id + '"' + (i === 0 ? " disabled" : "") + ">⬆</button>" +
+      '<button class="mini" data-pl-down="' + p.id + '"' + (i === lecPlaylists.length - 1 ? " disabled" : "") + ">⬇</button>" +
+      '<button class="mini" data-pl-rename="' + p.id + '">✏️ Naam Badlein</button>' +
+      '<button class="mini danger" data-pl-del="' + p.id + '">🗑 Delete</button></div>';
+  }).join("") : '<div class="empty">Abhi koi playlist nahi bani. Upar se pehli playlist banayein, ya lecture add karte waqt nayi playlist ka naam likh dein.</div>';
+
+  // Lectures grouped by playlist
+  const wrap = $("lectureList");
+  if (!lecItems.length) {
+    wrap.innerHTML = '<div class="empty">Abhi yahan se koi lecture add nahi hua. Upar walay khanay se pehla lecture add karein.</div>';
+  } else {
+    wrap.innerHTML = playlistNames().map((name) => {
+      const items = lecItems.filter((l) => (l.playlist || "") === name);
+      if (!items.length) return "";
+      return '<div class="plhead"><h3>📂 ' + esc(name) + "</h3></div>" + items.map((l, i) =>
+        '<div class="lec' + (l.visible === false ? " off" : "") + '"><div class="grow"><b>' +
+        esc(l.title || "—") + (l.visible === false ? ' <span class="badge no">Hidden</span>' : ' <span class="badge yes">Show</span>') +
+        "</b><small>" + esc(l.description || "") + (l.description ? "<br>" : "") + esc(l.videoUrl || "") + "</small></div>" +
+        '<button class="mini" data-lec-up="' + l.id + '"' + (i === 0 ? " disabled" : "") + ">⬆</button>" +
+        '<button class="mini" data-lec-down="' + l.id + '"' + (i === items.length - 1 ? " disabled" : "") + ">⬇</button>" +
+        '<button class="mini" data-lec-toggle="' + l.id + '">' + (l.visible === false ? "👁 Show" : "🙈 Hide") + "</button>" +
+        '<button class="mini" data-lec-edit="' + l.id + '">✏️ Edit</button>' +
+        '<button class="mini danger" data-lec-del="' + l.id + '">🗑 Delete</button></div>'
+      ).join("");
+    }).join("");
+  }
+  bindLessonButtons();
+}
+
+async function ensurePlaylist(name) {
+  name = String(name || "").trim();
+  if (!name || lecPlaylists.some((p) => p.name === name)) return;
+  const { db, fs } = await lecDb();
+  const order = lecPlaylists.length ? Math.max(...lecPlaylists.map((p) => p.order || 0)) + 1 : 1;
+  const ref = await fs.addDoc(fs.collection(db, "playlists"),
+    { name, order, createdAt: fs.serverTimestamp() });
+  lecPlaylists.push({ id: ref.id, name, order });
+}
+
+$("plAddBtn").onclick = async () => {
+  const name = $("plNewName").value.trim();
+  if (!name) { lecNote("Playlist ka naam likhein.", "err"); return; }
+  if (lecPlaylists.some((p) => p.name === name)) { lecNote("Ye playlist pehle se hai.", "err"); return; }
+  try {
+    await ensurePlaylist(name);
+    $("plNewName").value = "";
+    renderLessonsManager();
+    lecNote("✅ Playlist ban gayi: " + name, "ok");
+  } catch (e) { lecErr(e); }
+};
+
+$("lecForm").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const title = $("lecTitle").value.trim();
+  const url = $("lecUrl").value.trim();
+  if (!title || !url) { lecNote("Title aur video link dono lazmi hain.", "err"); return; }
+  if (!/^https?:\/\//i.test(url)) { lecNote("Video link https:// se shuru hona chahiye.", "err"); return; }
+  const id = ytId(url);
+  const isMp4 = /\.mp4($|\?)/i.test(url);
+  if (!id && !isMp4) { lecNote("Link YouTube ka ya direct .mp4 ka hona chahiye.", "err"); return; }
+  const playlist = $("lecNewPlaylist").value.trim() || $("lecPlaylist").value || "Lessons";
+  let order = parseInt($("lecOrder").value, 10);
+  if (isNaN(order)) {
+    const same = lecItems.filter((l) => l.playlist === playlist && l.id !== lecEditId);
+    order = same.length ? Math.max(...same.map((l) => l.order || 0)) + 1 : 1;
+  }
+  const data = {
+    title, description: $("lecDesc").value.trim(), playlist,
+    videoUrl: url, type: id ? "youtube" : "mp4", youtubeId: id,
+    order, visible: $("lecVisible").checked, updatedAt: null
+  };
+  const btn = $("lecSaveBtn");
+  btn.disabled = true;
+  try {
+    const { db, fs } = await lecDb();
+    await ensurePlaylist(playlist);
+    data.updatedAt = fs.serverTimestamp();
+    if (lecEditId) {
+      await fs.updateDoc(fs.doc(db, "lessons", lecEditId), data);
+      Object.assign(lecItems.find((l) => l.id === lecEditId) || {}, data);
+      lecNote("✅ Lecture update ho gaya: " + title, "ok");
+    } else {
+      data.createdAt = fs.serverTimestamp();
+      const ref = await fs.addDoc(fs.collection(db, "lessons"), data);
+      lecItems.push({ id: ref.id, ...data });
+      lecNote("✅ Lecture add ho gaya: " + title + " — Lessons page par nazar aayega.", "ok");
+    }
+    lecItems.sort((a, b) => (a.order || 0) - (b.order || 0));
+    resetLecForm();
+    renderLessonsManager();
+  } catch (e) { lecErr(e); }
+  btn.disabled = false;
+};
+
+function resetLecForm() {
+  lecEditId = null;
+  $("lecForm").reset();
+  $("lecVisible").checked = true;
+  $("lecFormTitle").textContent = "➕ Naya Lecture Add Karein";
+  $("lecSaveBtn").textContent = "💾 Lecture Save Karein";
+  $("lecCancelBtn").hidden = true;
+}
+$("lecCancelBtn").onclick = resetLecForm;
+
+async function swapOrder(list, idx, dir, coll) {
+  const other = list[idx + dir];
+  if (!other) return;
+  const a = list[idx], b = other;
+  const oa = a.order || 0, ob = b.order || 0;
+  const { db, fs } = await lecDb();
+  await Promise.all([
+    fs.updateDoc(fs.doc(db, coll, a.id), { order: ob }),
+    fs.updateDoc(fs.doc(db, coll, b.id), { order: oa })
+  ]);
+  a.order = ob; b.order = oa;
+}
+
+function bindLessonButtons() {
+  document.querySelectorAll("[data-lec-edit]").forEach((b) => b.onclick = () => {
+    const l = lecItems.find((x) => x.id === b.dataset.lecEdit);
+    if (!l) return;
+    lecEditId = l.id;
+    $("lecTitle").value = l.title || "";
+    $("lecDesc").value = l.description || "";
+    $("lecUrl").value = l.videoUrl || "";
+    $("lecNewPlaylist").value = "";
+    if (playlistNames().includes(l.playlist)) $("lecPlaylist").value = l.playlist;
+    $("lecOrder").value = l.order || "";
+    $("lecVisible").checked = l.visible !== false;
+    $("lecFormTitle").textContent = "✏️ Lecture Edit Karein";
+    $("lecSaveBtn").textContent = "💾 Changes Save Karein";
+    $("lecCancelBtn").hidden = false;
+    $("lecForm").scrollIntoView({ behavior: "smooth" });
+  });
+  document.querySelectorAll("[data-lec-del]").forEach((b) => b.onclick = async () => {
+    const l = lecItems.find((x) => x.id === b.dataset.lecDel);
+    if (!l || !confirm("Ye lecture delete kar dein?\n\n" + (l.title || "") + "\n\nYe wapas nahi aayega.")) return;
+    try {
+      const { db, fs } = await lecDb();
+      await fs.deleteDoc(fs.doc(db, "lessons", l.id));
+      lecItems = lecItems.filter((x) => x.id !== l.id);
+      if (lecEditId === l.id) resetLecForm();
+      renderLessonsManager();
+      lecNote("🗑 Lecture delete ho gaya: " + (l.title || ""), "ok");
+    } catch (e) { lecErr(e); }
+  });
+  document.querySelectorAll("[data-lec-toggle]").forEach((b) => b.onclick = async () => {
+    const l = lecItems.find((x) => x.id === b.dataset.lecToggle);
+    if (!l) return;
+    try {
+      const { db, fs } = await lecDb();
+      await fs.updateDoc(fs.doc(db, "lessons", l.id), { visible: l.visible === false });
+      l.visible = l.visible === false;
+      renderLessonsManager();
+      lecNote(l.visible ? "👁 Lecture members ko nazar aayega." : "🙈 Lecture hide ho gaya, members ko nazar nahi aayega.", "ok");
+    } catch (e) { lecErr(e); }
+  });
+  const move = (attr, dir) => document.querySelectorAll("[" + attr + "]").forEach((b) => b.onclick = async () => {
+    const l = lecItems.find((x) => x.id === b.dataset[attr.replace("data-", "").replace(/-([a-z])/g, (_, c) => c.toUpperCase())]);
+    if (!l) return;
+    const same = lecItems.filter((x) => (x.playlist || "") === (l.playlist || ""));
+    try {
+      await swapOrder(same, same.indexOf(l), dir, "lessons");
+      lecItems.sort((a, b2) => (a.order || 0) - (b2.order || 0));
+      renderLessonsManager();
+    } catch (e) { lecErr(e); }
+  });
+  move("data-lec-up", -1); move("data-lec-down", 1);
+
+  document.querySelectorAll("[data-pl-del]").forEach((b) => b.onclick = async () => {
+    const p = lecPlaylists.find((x) => x.id === b.dataset.plDel);
+    if (!p) return;
+    const inside = lecItems.filter((l) => l.playlist === p.name);
+    const warn = inside.length
+      ? "Playlist \"" + p.name + "\" delete kar dein?\n\nIs ke " + inside.length + " lecture(s) delete NAHI honge, \"Baghair Playlist\" mein chale jayenge."
+      : "Playlist \"" + p.name + "\" delete kar dein?";
+    if (!confirm(warn)) return;
+    try {
+      const { db, fs } = await lecDb();
+      for (const l of inside) {
+        await fs.updateDoc(fs.doc(db, "lessons", l.id), { playlist: "Baghair Playlist" });
+        l.playlist = "Baghair Playlist";
+      }
+      await fs.deleteDoc(fs.doc(db, "playlists", p.id));
+      lecPlaylists = lecPlaylists.filter((x) => x.id !== p.id);
+      renderLessonsManager();
+      lecNote("🗑 Playlist delete ho gayi: " + p.name, "ok");
+    } catch (e) { lecErr(e); }
+  });
+  document.querySelectorAll("[data-pl-rename]").forEach((b) => b.onclick = async () => {
+    const p = lecPlaylists.find((x) => x.id === b.dataset.plRename);
+    if (!p) return;
+    const name = (prompt("Playlist ka naya naam:", p.name) || "").trim();
+    if (!name || name === p.name) return;
+    if (lecPlaylists.some((x) => x.name === name)) { lecNote("Is naam ki playlist pehle se hai.", "err"); return; }
+    try {
+      const { db, fs } = await lecDb();
+      for (const l of lecItems.filter((x) => x.playlist === p.name)) {
+        await fs.updateDoc(fs.doc(db, "lessons", l.id), { playlist: name });
+        l.playlist = name;
+      }
+      await fs.updateDoc(fs.doc(db, "playlists", p.id), { name });
+      p.name = name;
+      renderLessonsManager();
+      lecNote("✅ Playlist ka naam badal gaya: " + name, "ok");
+    } catch (e) { lecErr(e); }
+  });
+  const movePl = (attr, dir) => document.querySelectorAll("[" + attr + "]").forEach((b) => b.onclick = async () => {
+    const p = lecPlaylists.find((x) => x.id === b.dataset[attr === "data-pl-up" ? "plUp" : "plDown"]);
+    if (!p) return;
+    try {
+      await swapOrder(lecPlaylists, lecPlaylists.indexOf(p), dir, "playlists");
+      lecPlaylists.sort((a, b2) => (a.order || 0) - (b2.order || 0));
+      renderLessonsManager();
+    } catch (e) { lecErr(e); }
+  });
+  movePl("data-pl-up", -1); movePl("data-pl-down", 1);
 }
 
 // ---------- Access control ----------
