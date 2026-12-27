@@ -143,6 +143,13 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
 <button type="button" id="togglePw" aria-label="Show or hide password">Show</button>
 </div>
+<div id="confirmRow" hidden>
+<label for="confirmPassword">Confirm Password (password dobara likhein)</label>
+<div class="pw">
+<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="••••••••" required>
+<button type="button" id="toggleConfirmPw" aria-label="Show or hide confirm password">Show</button>
+</div>
+</div>
 <button class="forgot" id="forgotBtn" type="button">Password bhool gaye? Reset karein</button>
 <button class="btn" id="submitBtn" type="submit">Sign In</button>
 <div class="msg" id="msg" role="alert"></div>
@@ -181,6 +188,7 @@ function setMode(m) {
   $("dobRow").hidden = m === "in";
   $("countryRow").hidden = m === "in";
   $("cityRow").hidden = m === "in";
+  $("confirmRow").hidden = m === "in";
   $("forgotBtn").hidden = m === "up";
   $("submitBtn").textContent = m === "in" ? "Sign In" : "Create Free Account";
   $("password").autocomplete = m === "in" ? "current-password" : "new-password";
@@ -195,6 +203,13 @@ $("togglePw").onclick = () => {
   const show = p.type === "password";
   p.type = show ? "text" : "password";
   $("togglePw").textContent = show ? "Hide" : "Show";
+};
+
+$("toggleConfirmPw").onclick = () => {
+  const p = $("confirmPassword");
+  const show = p.type === "password";
+  p.type = show ? "text" : "password";
+  $("toggleConfirmPw").textContent = show ? "Hide" : "Show";
 };
 
 function showMsg(text, kind) {
@@ -335,6 +350,11 @@ $("authForm").onsubmit = async (ev) => {
   }
   if (mode === "up" && password.length < 6) {
     showMsg("Password kam se kam 6 characters ka rakhein.", "err"); return;
+  }
+  if (mode === "up" && password !== $("confirmPassword").value) {
+    showMsg("Password aur Confirm Password same nahi hain, dobara check karein.", "err");
+    $("confirmPassword").focus();
+    return;
   }
   const btn = $("submitBtn");
   btn.disabled = true;
