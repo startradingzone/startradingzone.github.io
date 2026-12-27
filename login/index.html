@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login / Sign Up | Star Trading Charts</title>
+<meta name="description" content="Sign in or create a free account on Star Trading Charts to use the ICT/SMC Signal System and member tools.">
+<link rel="canonical" href="https://startradingzone.github.io/login/">
+<meta name="robots" content="noindex, follow">
+<style>
+:root{--navy:#071426;--navy2:#0a1d33;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.16),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(22,199,132,.10),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px 48px}
+.card{width:100%;max-width:440px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:28px 26px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.card h1{margin:0 0 4px;font-size:1.55rem;text-align:center}
+.card h1 .g{color:var(--gold)}
+.sub{color:var(--mut);text-align:center;font-size:.93rem;margin:0 0 20px}
+.tabs{display:flex;background:#081a2e;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:700;padding:10px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.tabs button.on{background:var(--gold);color:#231a05}
+label{display:block;font-size:.85rem;font-weight:700;color:var(--gold2);margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#081a2e;color:var(--ink);font-size:1rem;outline:none}
+input:focus{border-color:var(--gold)}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:.82rem;font-weight:700;padding:6px 8px}
+.btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-size:1.02rem;font-weight:900;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.msg{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.92rem}
+.msg.err{display:block;background:rgba(234,57,67,.13);border:1px solid rgba(234,57,67,.5);color:#ffb3b9}
+.msg.ok{display:block;background:rgba(22,199,132,.13);border:1px solid rgba(22,199,132,.5);color:#9be8cd}
+.msg.info{display:block;background:rgba(232,182,76,.10);border:1px solid rgba(232,182,76,.5);color:var(--gold2)}
+.forgot{display:block;text-align:right;margin-top:10px;font-size:.87rem;background:none;border:0;cursor:pointer;padding:0}
+.note{color:var(--mut);font-size:.84rem;text-align:center;margin:18px 0 0}
+footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="/">Live Charts</a>
+<a class="pill" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a>
+<a class="pill solid" href="/star-trading-zone-apk/">📱 Download APK</a>
+</nav></div></header>
+
+<main>
+<div class="card">
+<h1>🔐 Member <span class="g">Login</span></h1>
+<p class="sub">Signal System use karne ke liye login karein.<br>New user? Pehle free Sign Up karein.</p>
+
+<div class="tabs" role="tablist">
+<button id="tabIn" class="on" type="button">Sign In</button>
+<button id="tabUp" type="button">Sign Up</button>
+</div>
+
+<div id="setupNotice" class="msg info" hidden>
+⏳ <b>Login system setup pending.</b><br>
+Abhi login active nahi hai. Setup complete hote hi yahan se sign up / sign in ho sakega.
+Tab tak <a href="/ict-smc-signals/">Signal System</a> open hai.
+</div>
+
+<div id="loggedIn" hidden>
+<div class="msg ok" id="loggedInMsg"></div>
+<button class="btn" id="continueBtn" type="button">Continue →</button>
+<button class="btn" id="logoutBtn" type="button" style="background:#132c52;color:#eaf1f8;border:1px solid var(--line)">Logout</button>
+</div>
+
+<form id="authForm" novalidate>
+<div id="nameRow" hidden>
+<label for="name">Your Name (aapka naam)</label>
+<input id="name" type="text" autocomplete="name" placeholder="e.g. Usama">
+</div>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label>
+<div class="pw">
+<input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+<button type="button" id="togglePw" aria-label="Show or hide password">Show</button>
+</div>
+<button class="forgot" id="forgotBtn" type="button">Password bhool gaye? Reset karein</button>
+<button class="btn" id="submitBtn" type="submit">Sign In</button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+
+<p class="note">Account bilkul free hai. Password safe (encrypted) store hota hai —<br>admin bhi aapka password nahi dekh sakta.</p>
+</div>
+</main>
+
+<footer>
+<a href="/">Home</a>·<a href="/ict-smc-signals/">ICT/SMC Signals</a>·<a href="/privacy/">Privacy</a>·<a href="/risk-disclaimer/">Risk Disclaimer</a>
+<div style="margin-top:8px">Educational only. Trading mein risk hota hai, profit guaranteed nahi.</div>
+</footer>
+
+<script type="module">
+import { isConfigured, onUser, signIn, signUp, signOutUser, resetPassword, friendlyError, safeNext } from "/assets/auth.js";
+
+const $ = (id) => document.getElementById(id);
+const next = safeNext(new URLSearchParams(location.search).get("next"));
+let mode = "in"; // "in" | "up"
+
+function setMode(m) {
+  mode = m;
+  $("tabIn").classList.toggle("on", m === "in");
+  $("tabUp").classList.toggle("on", m === "up");
+  $("nameRow").hidden = m === "in";
+  $("forgotBtn").hidden = m === "up";
+  $("submitBtn").textContent = m === "in" ? "Sign In" : "Create Free Account";
+  $("password").autocomplete = m === "in" ? "current-password" : "new-password";
+  showMsg("", "");
+}
+$("tabIn").onclick = () => setMode("in");
+$("tabUp").onclick = () => setMode("up");
+
+$("togglePw").onclick = () => {
+  const p = $("password");
+  const show = p.type === "password";
+  p.type = show ? "text" : "password";
+  $("togglePw").textContent = show ? "Hide" : "Show";
+};
+
+function showMsg(text, kind) {
+  const el = $("msg");
+  el.textContent = text;
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+
+if (!isConfigured) {
+  $("setupNotice").hidden = false;
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "Setup Pending…";
+} else {
+  onUser((user) => {
+    if (user) {
+      $("authForm").hidden = true;
+      document.querySelector(".tabs").hidden = true;
+      $("loggedIn").hidden = false;
+      $("loggedInMsg").textContent = "✅ Aap login hain: " + (user.displayName ? user.displayName + " · " : "") + user.email;
+    }
+  });
+}
+
+$("continueBtn").onclick = () => { location.href = next; };
+$("logoutBtn").onclick = async () => { await signOutUser(); location.reload(); };
+
+$("forgotBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) { showMsg("Pehle apna email likhein, phir reset dabayein.", "err"); return; }
+  try {
+    await resetPassword(email);
+    showMsg("✅ Password reset email bhej di hai. Inbox (aur spam folder) check karein.", "ok");
+  } catch (e) { showMsg(friendlyError(e), "err"); }
+};
+
+$("authForm").onsubmit = async (ev) => {
+  ev.preventDefault();
+  if (!isConfigured) return;
+  const name = $("name").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) { showMsg("Email aur password dono likhein.", "err"); return; }
+  if (mode === "up" && password.length < 6) {
+    showMsg("Password kam se kam 6 characters ka rakhein.", "err"); return;
+  }
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  btn.textContent = mode === "in" ? "Sign in ho raha hai…" : "Account ban raha hai…";
+  try {
+    if (mode === "in") await signIn(email, password);
+    else await signUp(name, email, password);
+    showMsg("✅ Ho gaya! Redirect ho rahe hain…", "ok");
+    location.href = next;
+  } catch (e) {
+    showMsg(friendlyError(e), "err");
+    btn.disabled = false;
+    btn.textContent = mode === "in" ? "Sign In" : "Create Free Account";
+  }
+};
+</script>
+</body>
+</html>
