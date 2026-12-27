@@ -77,7 +77,10 @@ footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;colo
 footer a{margin:0 6px}
 </style>
 <!-- Site-wide login guard: sirf verified login walay users -->
-<script>document.documentElement.style.visibility="hidden";</script>
+<script>document.documentElement.style.visibility="hidden";
+/* Failsafe: agar auth module kisi wajah se load na ho (purani cached
+   file, network), page hamesha black na rahe — 12s baad login par bhejo. */
+setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
 <link rel="stylesheet" href="/assets/tool.css?v=20261227d">
 </head>
 <body>
@@ -323,13 +326,21 @@ load();setInterval(load,30000);
 </script>
 
 <script type="module">
-import { guardPage, queueSignalAlert } from "/assets/auth.js";
-window.__queueSignalAlert = queueSignalAlert;
-guardPage({
-  bannerEl: document.getElementById("authBanner"),
-  userEl: document.getElementById("authUser"),
-  logoutBtn: document.getElementById("logoutBtn")
-});
+/* Version query lazmi hai: purani cached auth.js mein queueSignalAlert
+   nahi tha, static import fail hota tha aur guard kabhi nahi chalta tha
+   — page black reh jata tha. Dynamic import + fallback se guard hamesha
+   chalega, queue function ho ya na ho. */
+try {
+  const m = await import("/assets/auth.js?v=20261227g");
+  window.__queueSignalAlert = m.queueSignalAlert || null;
+  m.guardPage({
+    bannerEl: document.getElementById("authBanner"),
+    userEl: document.getElementById("authUser"),
+    logoutBtn: document.getElementById("logoutBtn")
+  });
+} catch (e) {
+  location.replace("/login/?next=" + encodeURIComponent(location.pathname + location.search));
+}
 </script>
 <script type="module" src="/assets/track.js"></script>
 <script src="/assets/starmenu.js?v=20261227f"></script>
