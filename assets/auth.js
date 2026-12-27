@@ -213,10 +213,16 @@ export function safeNext(raw, fallback = "/ict-smc-signals/") {
   return fallback;
 }
 
-// Protect a page: redirect to /login/?next=<this page> if not signed in.
-// Placeholder mode: no lock — shows the banner element (if given) instead.
+// Protect a page: redirect to /login/?next=<this page> if not signed in
+// or email not verified. Site-wide guard — har public page par ye call
+// hoti hai (login/admin pages ke ilawa). Page pehle se hidden hota hai
+// (head mein chhoti inline script), verified user par hi reveal hota hai
+// taake signed-out visitor ko content ki jhalak bhi na mile.
+// Placeholder mode: no lock — page reveal + banner (if given).
 export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = null } = {}) {
+  const reveal = () => { document.documentElement.style.visibility = ""; };
   if (!isConfigured) {
+    reveal();
     if (bannerEl) {
       bannerEl.hidden = false;
       bannerEl.innerHTML = "🔐 <b>Login system setup pending.</b> Abhi ye page sab ke liye open hai. " +
@@ -224,37 +230,64 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
     }
     return;
   }
+  document.documentElement.style.visibility = "hidden";
   const next = encodeURIComponent(location.pathname + location.search);
   let reloadTried = false;
-  await onUser(async (user) => {
-    if (!user) {
-      location.replace("/login/?next=" + next);
-      return;
-    }
-    if (!user.emailVerified) {
-      // Ho sakta hai user ne doosri tab mein abhi verify kiya ho —
-      // ek dafa fresh reload karke dobara check karein.
-      let verifiedNow = false;
-      if (!reloadTried) {
-        reloadTried = true;
-        try { verifiedNow = await checkEmailVerified(); } catch (e) { /* redirect hoga */ }
-      }
-      if (!verifiedNow) {
-        location.replace("/login/?next=" + next + "&verify=1");
+  try {
+    await onUser(async (user) => {
+      if (!user) {
+        location.replace("/login/?next=" + next);
         return;
       }
-      // Verify ho gaya — neeche user/logout dikha kar page khula rakhein.
-    }
-    if (userEl) {
-      userEl.hidden = false;
-      userEl.textContent = "👤 " + (user.displayName ? user.displayName + " · " : "") + user.email;
-    }
-    if (logoutBtn) {
-      logoutBtn.hidden = false;
-      logoutBtn.onclick = async () => {
-        await signOutUser();
-        location.replace("/login/?next=" + next);
-      };
-    }
-  });
+      if (!user.emailVerified) {
+        // Ho sakta hai user ne doosri tab mein abhi verify kiya ho —
+        // ek dafa fresh reload karke dobara check karein.
+        let verifiedNow = false;
+        if (!reloadTried) {
+          reloadTried = true;
+          try { verifiedNow = await checkEmailVerified(); } catch (e) { /* redirect hoga */ }
+        }
+        if (!verifiedNow) {
+          location.replace("/login/?next=" + next + "&verify=1");
+          return;
+        }
+        // Verify ho gaya — neeche user/logout dikha kar page khula rakhein.
+      }
+      reveal();
+      if (userEl) {
+        userEl.hidden = false;
+        userEl.textContent = "👤 " + (user.displayName ? user.displayName + " · " : "") + user.email;
+      }
+      if (logoutBtn) {
+        logoutBtn.hidden = false;
+        logoutBtn.onclick = async () => {
+          await signOutUser();
+          location.replace("/login/?next=" + next);
+        };
+      }
+      if (!userEl && !document.getElementById("stc-user-bar")) {
+        // Har page par chhota sa user bar: naam/email + Logout.
+        const bar = document.createElement("div");
+        bar.id = "stc-user-bar";
+        bar.style.cssText = "position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:8px;align-items:center;background:rgba(10,26,58,.92);border:1px solid #e8b64c;border-radius:999px;padding:6px 8px 6px 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:.82rem;color:#f6d58a;max-width:min(92vw,420px);box-shadow:0 4px 18px rgba(0,0,0,.35)";
+        const label = document.createElement("span");
+        label.textContent = "👤 " + (user.displayName || user.email || "");
+        label.title = user.email || "";
+        label.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Logout";
+        btn.style.cssText = "background:#e8b64c;color:#0a1a3a;border:0;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:.82rem;flex:none";
+        btn.onclick = async () => {
+          await signOutUser();
+          location.replace("/login/?next=" + next);
+        };
+        bar.append(label, btn);
+        document.body.appendChild(bar);
+      }
+    });
+  } catch (e) {
+    // Auth check fail ho to bhi page open na karein — login par bhejein.
+    location.replace("/login/?next=" + next);
+  }
 }
