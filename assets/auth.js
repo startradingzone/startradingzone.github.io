@@ -31,7 +31,7 @@ async function getAuth() {
       const { initializeApp } = await import(`${SDK}/firebase-app.js`);
       const authMod = await import(`${SDK}/firebase-auth.js`);
       const app = initializeApp(FIREBASE_CONFIG);
-      return { auth: authMod.getAuth(app), mod: authMod };
+      return { app, auth: authMod.getAuth(app), mod: authMod };
     })();
   }
   return authPromise;
@@ -45,11 +45,28 @@ export async function onUser(cb) {
   return mod.onAuthStateChanged(auth, (user) => cb(user, true));
 }
 
-export async function signUp(name, email, password) {
-  const { auth, mod } = await getAuth();
+export async function signUp(name, email, password, profile = {}) {
+  const { app, auth, mod } = await getAuth();
   const cred = await mod.createUserWithEmailAndPassword(auth, email, password);
   if (name) {
     try { await mod.updateProfile(cred.user, { displayName: name }); } catch (e) { /* name optional */ }
+  }
+  // Save the member profile in Firestore: users/{uid}.
+  // If Firestore is not enabled yet or the write fails, signup must
+  // still succeed — profile saving is best-effort, never a blocker.
+  try {
+    const fs = await import(`${SDK}/firebase-firestore.js`);
+    const db = fs.getFirestore(app);
+    await fs.setDoc(fs.doc(db, "users", cred.user.uid), {
+      name: name || "",
+      email: cred.user.email || email,
+      dateOfBirth: profile.dateOfBirth || "",
+      country: profile.country || "",
+      city: profile.city || "",
+      createdAt: fs.serverTimestamp()
+    }, { merge: true });
+  } catch (e) {
+    console.warn("Profile save failed (signup still complete):", e);
   }
   return cred.user;
 }
