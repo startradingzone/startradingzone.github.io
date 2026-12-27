@@ -258,6 +258,28 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .sigwrap .socialbtn.sig{min-height:38px!important;padding:8px 14px!important;font-size:14.5px!important}
   .brand .logo{font-size:18px!important;white-space:nowrap!important}
 }
+
+/* Collapsible chart controls (2026-12-27) */
+.collapse{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;margin-top:8px;overflow:hidden}
+.collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;font-size:15px;font-weight:800;min-height:48px;-webkit-tap-highlight-color:transparent}
+.collapse>summary::-webkit-details-marker{display:none}
+.collapse>summary::after{content:"▾";margin-left:auto;color:var(--gold);font-size:18px;transition:transform .2s}
+.collapse[open]>summary::after{transform:rotate(180deg)}
+.collapse>summary:active{background:var(--btn)}
+.collapse .sumstatus{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collapsebody{padding:0 12px 12px}
+.collapse .tvtoolbar{border:0;background:transparent;padding:0;margin:0}
+#indtoggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+.indbtn{width:auto}
+#indclear{width:100%;margin-top:8px}
+@media(max-width:640px){
+  #chart-sec .collapse{order:2}
+  #chart-sec .hint{order:3;font-size:12px}
+  .collapse>summary{padding:12px;font-size:14.5px}
+  #indtoggles{grid-template-columns:repeat(3,1fr);gap:6px}
+  .indbtn{min-width:0;padding:8px 7px;font-size:12px;justify-content:center;gap:5px}
+  .indbtn .pill{padding:1px 5px}
+}
 </style>
 <!-- Site-wide login guard: sirf verified login walay users -->
 <script>document.documentElement.style.visibility="hidden";</script>
@@ -335,44 +357,48 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="grid">
     <section class="card wide" id="chart-sec">
       <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">OANDA:XAUUSD</span><span class="livebadge">LIVE</span></h2>
-      <div class="tvtoolbar" aria-label="Chart toolbar">
-        <form class="symbolsearch" id="symbolSearch">
-          <label class="sr-only" for="symbolInput">Symbol search</label>
-          <span class="searchicon" aria-hidden="true">⌕</span>
-          <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button type="submit">Open Chart</button>
-        </form>
-        <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
-        <div class="toolgrid">
-          <div class="toolblock">
-            <span class="tool-label">Timeframe</span>
-            <div class="chipscroll" id="timeframes" aria-label="Timeframes"></div>
-          </div>
-          <div class="toolblock">
-            <span class="tool-label">Chart type</span>
-            <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
-          </div>
-        </div>
-        <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>OANDA:XAUUSD</b> • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.</div>
-      </div>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
-        <aside class="indpanel" aria-label="Indicator options">
-          <div class="indhead">📊 Indicators</div>
-          <p class="indnote">The chart loads clean. Click any indicator to apply it — click again to remove it.</p>
+      </div>
+      <details class="collapse">
+        <summary>📊 Indicators <span class="sumstatus" id="indstatus" role="status">Clean chart — no indicators applied.</span></summary>
+        <div class="collapsebody">
           <div id="indtoggles"></div>
           <button id="indclear" type="button">🧹 All off — Clean chart</button>
-          <div id="indstatus" role="status">Clean chart — no indicators applied.</div>
-        </aside>
-      </div>
-      <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Selecting Gold, BTC, EUR/USD, GBP/USD or ETH above refreshes price and chart for that symbol. Order flow, footprint, delta and setup har ek alag page par hain — neeche ⭐ Star Menu se kholein.</p>
+        </div>
+      </details>
+      <details class="collapse">
+        <summary>⚙️ Chart Settings</summary>
+        <div class="collapsebody">
+          <div class="tvtoolbar" aria-label="Chart toolbar">
+            <form class="symbolsearch" id="symbolSearch">
+              <label class="sr-only" for="symbolInput">Symbol search</label>
+              <span class="searchicon" aria-hidden="true">⌕</span>
+              <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button type="submit">Open Chart</button>
+            </form>
+            <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
+            <div class="toolgrid">
+              <div class="toolblock">
+                <span class="tool-label">Timeframe</span>
+                <div class="chipscroll" id="timeframes" aria-label="Timeframes"></div>
+              </div>
+              <div class="toolblock">
+                <span class="tool-label">Chart type</span>
+                <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
+              </div>
+            </div>
+            <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>OANDA:XAUUSD</b></div>
+          </div>
+        </div>
+      </details>
+      <p class="hint">Drawing tools chart ke left toolbar mein hain • Baqi tools ⭐ Star Menu mein.</p>
     </section>
 </main>
 
 <footer>
-  <p class="warn">⚠️ Risk warning: trading carries a risk of loss. This website is for educational analysis only, not financial advice, and profit is never guaranteed.</p>
-  <p>Star Trading Charts (by Star Trading Zone) has an original design. The live chart is provided by the official free TradingView widget. Order-flow data comes from free public gold-backed PAXG market orders and order book — a broker’s true forex footprint is a paid feed, so treat the levels as a guide, not exact broker data. Data refreshes every 5 seconds.</p>
+  <p class="warn">⚠️ Risk warning: trading mein loss ka risk hai — ye sirf educational analysis hai, financial advice nahi.</p>
 </footer>
 
 <nav class="bottomnav" aria-label="Bottom">
@@ -492,7 +518,7 @@ var WATCHLIST=[
 function updateSymbolUI(){
   document.getElementById('chartSymbolTitle').textContent=tvSymbol;
   document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'
-    +' • A plain symbol opens the OANDA feed; for crypto use a full symbol like BINANCE:BTCUSDT.';
+    +'.';
   Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
     var on=b.getAttribute('data-symbol')===tvSymbol;
     b.classList.toggle('active',on);
