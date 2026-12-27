@@ -266,24 +266,26 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
         };
       }
       if (!userEl && !document.getElementById("stc-user-bar")) {
-        // Har page par chhota sa user bar: naam/email + Logout.
+        // Slim top strip (page flow mein, header ke oopar) — content
+        // par overlap NAHI karta, title hamesha saaf nazar aata hai.
+        // Naam left, Logout right, mobile-first professional look.
         const bar = document.createElement("div");
         bar.id = "stc-user-bar";
-        bar.style.cssText = "position:fixed;top:10px;right:10px;z-index:99999;display:flex;gap:8px;align-items:center;background:rgba(10,26,58,.92);border:1px solid #e8b64c;border-radius:999px;padding:6px 8px 6px 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:.82rem;color:#f6d58a;max-width:min(92vw,420px);box-shadow:0 4px 18px rgba(0,0,0,.35)";
+        bar.style.cssText = "position:sticky;top:0;z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;background:rgba(6,17,38,.97);border-bottom:1px solid rgba(232,182,76,.45);padding:7px 14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:.85rem;color:#f6d58a";
         const label = document.createElement("span");
         label.textContent = "👤 " + (user.displayName || user.email || "");
         label.title = user.email || "";
-        label.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        label.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:600";
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = "Logout";
-        btn.style.cssText = "background:#e8b64c;color:#0a1a3a;border:0;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:.82rem;flex:none";
+        btn.style.cssText = "background:#e8b64c;color:#0a1a3a;border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;font-size:.82rem;flex:none;font-family:inherit";
         btn.onclick = async () => {
           await signOutUser();
           location.replace("/login/?next=" + next);
         };
         bar.append(label, btn);
-        document.body.appendChild(bar);
+        document.body.prepend(bar);
       }
     });
   } catch (e) {
