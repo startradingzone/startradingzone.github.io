@@ -293,3 +293,71 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
     location.replace("/login/?next=" + next);
   }
 }
+
+// ------------------------------------------------------------
+// Signal email alert queue (Firestore `signalAlerts` collection)
+// ------------------------------------------------------------
+// Jab ICT/SMC signal page par naya BUY/SELL setup bane, page yahan
+// se ek "pending" alert doc likhta hai. Email API key public website
+// mein NAHI rakhi ja sakti, is liye email page khud nahi bhejta —
+// peeche chalne wala sender (GitHub Actions cron, har 5 minute)
+// pending alerts uthata hai, setup dobara verify karta hai, phir sab
+// verified members ko email bhej kar doc ko "sent" mark karta hai.
+// Yani page khula ho to detection foran queue mein chali jati hai,
+// lekin email sender ke agle run par jati hai (aam tor par kuch
+// minute). Secondon mein email ke liye paid server / Firebase Blaze
+// chahiye hoga.
+//
+// Dedupe: doc ID setup ki pehchan (dedupeKey) se banti hai aur
+// Firestore rules sirf "create" allow karti hain (update sirf
+// master), is liye wohi setup dusri dafa likhne ki koshish fail ho
+// jati hai — chahe kitne hi members ke page khule hon, ek setup ka
+// ek hi alert banta hai.
+// Returns {queued:true} ya {queued:false, reason} — kabhi throw nahi
+// karta, taake signal page kabhi na ruke.
+export async function queueSignalAlert(payload) {
+  try {
+    if (!payload || (payload.status !== "BUY" && payload.status !== "SELL")) {
+      return { queued: false, reason: "not-a-signal" };
+    }
+    const { auth } = await getAuth();
+    const user = auth && auth.currentUser;
+    if (!user || !user.emailVerified) return { queued: false, reason: "not-verified" };
+    const got = await getDb();
+    if (!got) return { queued: false, reason: "not-configured" };
+    const { db, fs } = got;
+    const docId = String(payload.dedupeKey || "").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 300);
+    if (!docId) return { queued: false, reason: "no-key" };
+    await fs.setDoc(fs.doc(db, "signalAlerts", docId), {
+      status: "pending",
+      source: "signal-page",
+      dedupeKey: String(payload.dedupeKey),
+      symbolKey: String(payload.symbolKey || ""),
+      symbolLabel: String(payload.symbolLabel || ""),
+      feed: String(payload.feed || ""),
+      timeframe: String(payload.timeframe || ""),
+      direction: payload.status,
+      price: Number(payload.price),
+      entry: Number(payload.entry),
+      entryLo: Number(payload.entryLo),
+      entryHi: Number(payload.entryHi),
+      sl: Number(payload.sl),
+      tp: Number(payload.tp),
+      risk: Number(payload.risk),
+      rr: 2,
+      zone: String(payload.zone || ""),
+      zonePct: Number(payload.zonePct),
+      sweepTime: Number(payload.sweepTime || 0),
+      checks: (payload.checks || []).slice(0, 4).map((c) => ({
+        ok: !!c.ok, label: String(c.label || ""), detail: String(c.detail || "")
+      })),
+      createdBy: user.uid,
+      detectedAt: fs.serverTimestamp()
+    });
+    return { queued: true, docId };
+  } catch (e) {
+    // Aam wajah: wohi setup pehle se queue mein hai (rules update
+    // allow nahi kartin), ya rules abhi publish nahi huin.
+    return { queued: false, reason: (e && e.code) || "write-failed" };
+  }
+}
