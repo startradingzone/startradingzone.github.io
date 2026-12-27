@@ -244,10 +244,21 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .indpanel{padding:9px;gap:6px}
   .indnote{display:none}
 }
+
+/* Compact header force (cache-proof, 2026-12-27c) */
+@media(max-width:640px){
+  .stzsym,[data-symbol-selector]{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;justify-content:flex-start!important;scrollbar-width:none!important}
+  .stzsym::-webkit-scrollbar,[data-symbol-selector]::-webkit-scrollbar{display:none!important}
+  .stzsym button,[data-symbol-selector] button{flex:0 0 auto!important;white-space:nowrap!important;padding:6px 10px!important;font-size:13px!important;min-height:32px!important}
+  .pricebar .price{font-size:30px!important;line-height:1.05!important}
+  .pricebar .pricelabel{font-size:12px!important}
+  .sigwrap .socialbtn.sig{min-height:38px!important;padding:8px 14px!important;font-size:14.5px!important}
+  .brand .logo{font-size:18px!important;white-space:nowrap!important}
+}
 </style>
 <!-- Site-wide login guard: sirf verified login walay users -->
 <script>document.documentElement.style.visibility="hidden";</script>
-<script type="module">import { guardPage } from "/assets/auth.js"; guardPage();</script>
+<script type="module">import { guardPage } from "/assets/auth.js?v=20261227c"; guardPage();</script>
 </head>
 <body>
 <header>
@@ -464,7 +475,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </nav>
 
-<script src="/assets/symbol.js"></script>
+<script src="/assets/symbol.js?v=20261227c"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null, loadSeq=0;
@@ -958,6 +969,6 @@ function googleTranslateElementInit(){
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<script type="module" src="/assets/track.js"></script>
+<script type="module" src="/assets/track.js?v=20261227c"></script>
 </body>
 </html>
