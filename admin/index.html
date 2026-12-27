@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 Master Dashboard | Star Trading Charts</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#071426;--navy2:#0a1d33;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.16),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(22,199,132,.10),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55;min-height:100vh}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1200px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:1.15rem}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08);cursor:pointer;font-family:inherit}
+.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+main{max-width:1200px;margin:auto;padding:28px 16px 56px}
+h1{margin:0 0 4px;font-size:2rem;line-height:1.2}h1 .g{color:var(--gold)}
+h2{margin:34px 0 12px;font-size:1.3rem;color:var(--gold2)}
+.sub{color:var(--mut);margin:0 0 6px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.login-card{max-width:520px;margin:36px auto;padding:40px 34px;text-align:center}
+.login-card h1{font-size:1.9rem}
+label{display:block;text-align:left;font-size:.95rem;font-weight:700;color:var(--gold2);margin:18px 0 8px}
+input{width:100%;padding:15px 17px;border-radius:14px;border:1px solid var(--line);background:#081a2e;color:var(--ink);font-size:1.05rem;outline:none;color-scheme:dark}
+input:focus{border-color:var(--gold)}
+.btn{width:100%;margin-top:22px;padding:17px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-size:1.15rem;font-weight:900;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:#132c52;color:var(--ink);border:1px solid var(--line)}
+.divider{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:.95rem;font-weight:700;margin:24px 0 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{width:100%;margin-top:16px;padding:16px;border:1px solid #dadce0;border-radius:14px;background:#fff;color:#1f1f1f;font-size:1.1rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+.gbtn:hover{background:#f1f3f4}.gbtn:disabled{opacity:.55;cursor:not-allowed}
+.msg{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;font-size:1rem;text-align:left}
+.msg.err{display:block;background:rgba(234,57,67,.13);border:1px solid rgba(234,57,67,.5);color:#ffb3b9}
+.msg.ok{display:block;background:rgba(22,199,132,.13);border:1px solid rgba(22,199,132,.5);color:#9be8cd}
+.msg.info{display:block;background:rgba(232,182,76,.10);border:1px solid rgba(232,182,76,.5);color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:18px}
+.stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.stat .num{font-size:2.1rem;font-weight:900;color:var(--gold);line-height:1.1}
+.stat .lbl{color:var(--mut);font-size:.92rem;font-weight:700;margin-top:4px}
+.stat .small{color:var(--mut);font-size:.82rem;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.tools input{flex:1;min-width:200px;width:auto}
+.tools .pill{padding:13px 20px;font-size:.95rem}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(8,26,46,.55)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.94rem}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+th{color:var(--gold2);background:rgba(232,182,76,.07);font-size:.85rem;letter-spacing:.03em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.badge.yes{background:rgba(22,199,132,.16);color:#9be8cd;border:1px solid rgba(22,199,132,.5)}
+.badge.no{background:rgba(234,57,67,.13);color:#ffb3b9;border:1px solid rgba(234,57,67,.5)}
+.badge.prov{background:rgba(232,182,76,.12);color:var(--gold2);border:1px solid rgba(232,182,76,.45)}
+.pagebar{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 60px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pagebar:last-child{border-bottom:0}
+.pagebar .track{height:12px;background:#081a2e;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pagebar .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+.pagebar .cnt{text-align:right;font-weight:800;color:var(--gold2)}
+.note{color:var(--mut);font-size:.9rem;margin-top:12px}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}
+footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+@media(max-width:640px){h1{font-size:1.6rem}.login-card{padding:32px 20px}.stat .num{font-size:1.7rem}.pagebar{grid-template-columns:minmax(90px,1fr) 1.4fr 48px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="/">Live Charts</a>
+<a class="pill" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a>
+<button class="pill" id="refreshBtn" type="button" hidden>🔄 Refresh</button>
+<button class="pill solid" id="logoutBtn" type="button" hidden>Logout</button>
+</nav></div></header>
+
+<main>
+<!-- Loading -->
+<div id="loading" class="card login-card">
+<div style="font-size:2.6rem">👑</div>
+<h1>Master <span class="g">Dashboard</span></h1>
+<p class="sub">Check ho raha hai…</p>
+</div>
+
+<!-- Master login -->
+<div id="loginCard" class="card login-card" hidden>
+<div style="font-size:2.6rem;line-height:1.2">👑</div>
+<h1>Master <span class="g">Login</span></h1>
+<p class="sub">Ye dashboard sirf master account ke liye hai.<br>Apne master email se login karein.</p>
+<button class="gbtn" id="googleBtn" type="button">
+<svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+<span id="googleBtnText">Continue with Google</span>
+</button>
+<div class="divider">ya / or</div>
+<form id="loginForm" novalidate>
+<label for="email">Master Email</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+<button class="btn" id="submitBtn" type="submit">Master Login</button>
+</form>
+<div class="msg" id="loginMsg" role="alert"></div>
+</div>
+
+<!-- Access denied / verify -->
+<div id="deniedCard" class="card login-card" hidden>
+<div style="font-size:2.6rem;line-height:1.2">⛔</div>
+<h1>Access <span class="g">Denied</span></h1>
+<p class="sub" id="deniedText">Access denied — ye sirf master account ke liye hai.</p>
+<button class="btn" id="resendBtn" type="button" hidden>📩 Dobara Verification Email Bhejein</button>
+<button class="btn ghost" id="deniedLogoutBtn" type="button">Logout / Doosra Account</button>
+<div class="msg" id="deniedMsg" role="alert"></div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" hidden>
+<h1>👑 Master <span class="g">Dashboard</span></h1>
+<p class="sub" id="dashSub">Welcome, Usama bhai.</p>
+<div class="msg" id="dashMsg" role="alert"></div>
+
+<div class="stats">
+<div class="stat"><div class="num" id="stAccounts">—</div><div class="lbl">👥 Total Accounts</div><div class="small" id="stAccountsToday">Aaj: —</div></div>
+<div class="stat"><div class="num" id="stVisits">—</div><div class="lbl">🌐 Total Site Visits</div><div class="small">Admin page shamil nahi</div></div>
+<div class="stat"><div class="num" id="stVisitsToday">—</div><div class="lbl">📅 Visits Today</div><div class="small" id="stAdminVisits">Admin visits: —</div></div>
+<div class="stat"><div class="num" id="stVerified">—</div><div class="lbl">✅ Verified Accounts</div><div class="small" id="stUnverified">Unverified: —</div></div>
+<div class="stat"><div class="num" id="stCountries">—</div><div class="lbl">🌍 Countries</div><div class="small" id="stGoogle">Google se: —</div></div>
+</div>
+
+<h2>👥 Sab Users (Accounts)</h2>
+<div class="tools">
+<input id="searchBox" type="search" placeholder="🔍 Search: name, email, country, city…">
+<button class="pill" id="csvBtn" type="button">⬇️ Export CSV</button>
+</div>
+<div class="tblwrap"><table>
+<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Date of Birth</th><th>Country</th><th>City</th><th>Provider</th><th>Verified</th><th>Account Created</th></tr></thead>
+<tbody id="usersBody"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+</table></div>
+<p class="note" id="usersNote"></p>
+
+<h2>📄 Visits Per Page</h2>
+<div class="card" id="perPage"><div class="empty">Loading…</div></div>
+
+<h2>🕐 Recent Visits</h2>
+<div class="tblwrap"><table style="min-width:640px">
+<thead><tr><th>Page</th><th>Date / Time (PKT)</th><th>User</th><th>Kahan se aaya (Referrer)</th></tr></thead>
+<tbody id="visitsBody"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+</table></div>
+<p class="note">Visit counting is page ke lagne ke baad se shuru hoti hai. Har page load = 1 visit. Passwords yahan kabhi nazar nahi aate — wo Firebase mein encrypted hote hain.</p>
+</div>
+</main>
+
+<footer>👑 Master Dashboard — sirf master account ke liye · Star Trading Charts</footer>
+
+<script type="module" src="/assets/track.js"></script>
+<script type="module">
+import { isConfigured, MASTER_EMAIL, onUser, signIn, signInWithGoogle, signOutUser, resendVerification, checkEmailVerified, friendlyError, getDb } from "/assets/auth.js";
+
+const $ = (id) => document.getElementById(id);
+let allUsers = [];
+let filteredUsers = [];
+let dashboardLoadedFor = null;
+
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function toDate(v) {
+  if (!v) return null;
+  if (typeof v.toDate === "function") return v.toDate();
+  if (typeof v.seconds === "number") return new Date(v.seconds * 1000);
+  const d = new Date(v);
+  return isNaN(d) ? null : d;
+}
+function fmtDate(v) {
+  const d = toDate(v);
+  if (!d) return "—";
+  return d.toLocaleString("en-GB", { timeZone: "Asia/Karachi", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
+}
+function isToday(v) {
+  const d = toDate(v);
+  if (!d) return false;
+  const opts = { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" };
+  return d.toLocaleDateString("en-CA", opts) === new Date().toLocaleDateString("en-CA", opts);
+}
+function show(id) {
+  ["loading", "loginCard", "deniedCard", "dashboard"].forEach((x) => { $(x).hidden = x !== id; });
+  const inDash = id === "dashboard";
+  $("refreshBtn").hidden = !inDash;
+  $("logoutBtn").hidden = !(inDash || id === "deniedCard");
+}
+function msg(el, text, kind) {
+  el.textContent = text;
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+
+// ---------- Login actions ----------
+$("googleBtn").onclick = async () => {
+  const btn = $("googleBtn");
+  btn.disabled = true;
+  $("googleBtnText").textContent = "Google se login ho raha hai…";
+  try {
+    await signInWithGoogle(); // onUser dashboard/denied khud dikha dega
+  } catch (e) {
+    msg($("loginMsg"), friendlyError(e), "err");
+    btn.disabled = false;
+    $("googleBtnText").textContent = "Continue with Google";
+  }
+};
+$("loginForm").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) { msg($("loginMsg"), "Email aur password dono likhein.", "err"); return; }
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Login ho raha hai…";
+  try {
+    await signIn(email, password);
+  } catch (e) {
+    msg($("loginMsg"), friendlyError(e), "err");
+    btn.disabled = false;
+    btn.textContent = "Master Login";
+  }
+};
+$("logoutBtn").onclick = async () => { await signOutUser(); location.reload(); };
+$("deniedLogoutBtn").onclick = async () => { await signOutUser(); location.reload(); };
+$("resendBtn").onclick = async () => {
+  try {
+    await resendVerification();
+    msg($("deniedMsg"), "✅ Verification email bhej di hai. Inbox/spam check karke link par click karein, phir page refresh karein.", "ok");
+  } catch (e) { msg($("deniedMsg"), friendlyError(e), "err"); }
+};
+$("refreshBtn").onclick = () => loadDashboard(true);
+
+// ---------- Dashboard data ----------
+async function loadDashboard(force) {
+  if (!force && dashboardLoadedFor) return;
+  dashboardLoadedFor = true;
+  msg($("dashMsg"), "⏳ Data load ho raha hai…", "info");
+  try {
+    const got = await getDb();
+    if (!got) throw new Error("setup");
+    const { db, fs } = got;
+    const [usersSnap, visitsSnap] = await Promise.all([
+      fs.getDocs(fs.collection(db, "users")),
+      fs.getDocs(fs.query(fs.collection(db, "visits"), fs.orderBy("timestamp", "desc"), fs.limit(5000)))
+    ]);
+    const users = usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    users.sort((a, b) => (toDate(b.createdAt) || 0) - (toDate(a.createdAt) || 0));
+    const visits = visitsSnap.docs.map((d) => d.data());
+    renderStats(users, visits);
+    allUsers = users;
+    renderUsers();
+    renderVisits(visits);
+    msg($("dashMsg"), "✅ Data updated: " + fmtDate(new Date()) + " PKT", "ok");
+  } catch (e) {
+    dashboardLoadedFor = null;
+    const denied = e && (e.code === "permission-denied" || /permission/i.test(e.message || ""));
+    msg($("dashMsg"), denied
+      ? "⚠️ Firestore rules abhi master ko data parhne ki ijazat nahi de rahe. Rules publish karne ke baad Refresh dabayein."
+      : "⚠️ Data load nahi hua. Internet check karke Refresh dabayein. (" + esc((e && e.code) || "error") + ")", "err");
+  }
+}
+
+function renderStats(users, visits) {
+  const siteVisits = visits.filter((v) => v.page !== "/admin/" && v.page !== "/admin");
+  const adminVisits = visits.length - siteVisits.length;
+  const verified = users.filter((u) => u.emailVerified === true).length;
+  $("stAccounts").textContent = users.length;
+  $("stAccountsToday").textContent = "Aaj naye: " + users.filter((u) => isToday(u.createdAt)).length;
+  $("stVisits").textContent = siteVisits.length;
+  $("stVisitsToday").textContent = siteVisits.filter((v) => isToday(v.timestamp)).length;
+  $("stAdminVisits").textContent = "Admin visits: " + adminVisits;
+  $("stVerified").textContent = verified;
+  $("stUnverified").textContent = "Unverified: " + (users.length - verified);
+  $("stCountries").textContent = new Set(users.map((u) => (u.country || "").trim()).filter(Boolean)).size;
+  $("stGoogle").textContent = "Google se: " + users.filter((u) => u.provider === "google").length;
+}
+
+function renderUsers() {
+  const q = $("searchBox").value.trim().toLowerCase();
+  filteredUsers = allUsers.filter((u) => !q ||
+    [u.name, u.email, u.country, u.city, u.provider].some((v) => String(v || "").toLowerCase().includes(q)));
+  const body = $("usersBody");
+  if (!filteredUsers.length) {
+    body.innerHTML = '<tr><td colspan="9" class="empty">' +
+      (allUsers.length ? "Search se koi user nahi mila." : "Abhi koi account nahi bana.") + "</td></tr>";
+  } else {
+    body.innerHTML = filteredUsers.map((u, i) => "<tr>" +
+      "<td>" + (i + 1) + "</td>" +
+      "<td><b>" + esc(u.name || "—") + "</b></td>" +
+      "<td>" + esc(u.email || "—") + "</td>" +
+      "<td>" + esc(u.dateOfBirth || "—") + "</td>" +
+      "<td>" + esc(u.country || "—") + "</td>" +
+      "<td>" + esc(u.city || "—") + "</td>" +
+      '<td><span class="badge prov">' + esc(u.provider === "google" ? "Google" : "Email") + "</span></td>" +
+      "<td>" + (u.emailVerified === true
+        ? '<span class="badge yes">✅ Verified</span>'
+        : '<span class="badge no">Unverified</span>') + "</td>" +
+      "<td>" + esc(fmtDate(u.createdAt)) + "</td></tr>").join("");
+  }
+  $("usersNote").textContent = "Showing " + filteredUsers.length + " of " + allUsers.length + " accounts.";
+}
+$("searchBox").addEventListener("input", renderUsers);
+
+$("csvBtn").onclick = () => {
+  const head = ["Name", "Email", "Date of Birth", "Country", "City", "Provider", "Verified", "Account Created (PKT)"];
+  const cell = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const rows = filteredUsers.map((u) => [
+    u.name || "", u.email || "", u.dateOfBirth || "", u.country || "", u.city || "",
+    u.provider === "google" ? "Google" : "Email",
+    u.emailVerified === true ? "Yes" : "No", fmtDate(u.createdAt)
+  ].map(cell).join(","));
+  const blob = new Blob(["\ufeff" + head.map(cell).join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "star-trading-users.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+function renderVisits(visits) {
+  const counts = {};
+  visits.forEach((v) => { const p = v.page || "/"; counts[p] = (counts[p] || 0) + 1; });
+  const pages = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const max = pages.length ? pages[0][1] : 1;
+  $("perPage").innerHTML = pages.length
+    ? pages.map(([p, c]) =>
+        '<div class="pagebar"><div>' + esc(p) + (p.startsWith("/admin") ? " 👑" : "") + '</div>' +
+        '<div class="track"><div class="fill" style="width:' + Math.max(3, Math.round(c / max * 100)) + '%"></div></div>' +
+        '<div class="cnt">' + c + "</div></div>").join("")
+    : '<div class="empty">Abhi koi visit record nahi hui.</div>';
+
+  const recent = visits.slice(0, 50);
+  $("visitsBody").innerHTML = recent.length
+    ? recent.map((v) => "<tr><td><b>" + esc(v.page || "/") + "</b></td>" +
+        "<td>" + esc(fmtDate(v.timestamp)) + "</td>" +
+        "<td>" + (v.uid && v.uid !== "guest" ? "👤 Login user" : "Guest") + "</td>" +
+        "<td>" + esc(v.referrer || "Direct") + "</td></tr>").join("")
+    : '<tr><td colspan="4" class="empty">Abhi koi visit record nahi hui.</td></tr>';
+}
+
+// ---------- Access control ----------
+if (!isConfigured) {
+  show("loginCard");
+  msg($("loginMsg"), "⏳ Login system setup pending hai.", "info");
+  $("googleBtn").disabled = true;
+  $("submitBtn").disabled = true;
+} else {
+  let verifyReloadTried = false;
+  onUser(async (user) => {
+    if (!user) { dashboardLoadedFor = null; show("loginCard"); return; }
+    const email = (user.email || "").toLowerCase();
+    if (email !== MASTER_EMAIL.toLowerCase()) {
+      show("deniedCard");
+      $("resendBtn").hidden = true;
+      $("deniedText").textContent = "Access denied — ye sirf master account ke liye hai. Aap " + (user.email || "") + " se login hain.";
+      return;
+    }
+    if (!user.emailVerified) {
+      let ok = false;
+      if (!verifyReloadTried) {
+        verifyReloadTried = true;
+        try { ok = await checkEmailVerified(); } catch (e) { /* neeche message */ }
+      }
+      if (!ok) {
+        show("deniedCard");
+        $("resendBtn").hidden = false;
+        $("deniedText").textContent = "Master email abhi verify nahi hai. Email mein aaye verification link par click karein, phir page refresh karein.";
+        return;
+      }
+    }
+    show("dashboard");
+    $("dashSub").textContent = "Welcome, Usama bhai 👑 · " + user.email;
+    loadDashboard(false);
+  });
+}
+</script>
+</body>
+</html>
