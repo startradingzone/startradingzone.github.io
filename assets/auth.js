@@ -68,7 +68,38 @@ export async function signUp(name, email, password, profile = {}) {
   } catch (e) {
     console.warn("Profile save failed (signup still complete):", e);
   }
+  // Email verification lazmi hai: account tabhi active hoga jab
+  // user email mein aaye verification link par click karega.
+  try {
+    await mod.sendEmailVerification(cred.user, {
+      url: "https://startradingzone.github.io/login/",
+      handleCodeInApp: false
+    });
+  } catch (e) {
+    console.warn("Verification email send failed:", e);
+  }
   return cred.user;
+}
+
+// Dobara verification email bhejein (signed-in user ke liye).
+export async function resendVerification() {
+  const { auth, mod } = await getAuth();
+  const user = auth.currentUser;
+  if (!user) throw Object.assign(new Error("no user"), { code: "auth/user-not-found" });
+  await mod.sendEmailVerification(user, {
+    url: "https://startradingzone.github.io/login/",
+    handleCodeInApp: false
+  });
+}
+
+// User data fresh reload karke check karein email verify hua ya nahi.
+// Returns true/false; signed-out ho to false.
+export async function checkEmailVerified() {
+  const { auth } = await getAuth();
+  const user = auth.currentUser;
+  if (!user) return false;
+  await user.reload();
+  return !!auth.currentUser.emailVerified;
 }
 
 export async function signIn(email, password) {
@@ -124,10 +155,25 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
     return;
   }
   const next = encodeURIComponent(location.pathname + location.search);
-  await onUser((user) => {
+  let reloadTried = false;
+  await onUser(async (user) => {
     if (!user) {
       location.replace("/login/?next=" + next);
       return;
+    }
+    if (!user.emailVerified) {
+      // Ho sakta hai user ne doosri tab mein abhi verify kiya ho —
+      // ek dafa fresh reload karke dobara check karein.
+      let verifiedNow = false;
+      if (!reloadTried) {
+        reloadTried = true;
+        try { verifiedNow = await checkEmailVerified(); } catch (e) { /* redirect hoga */ }
+      }
+      if (!verifiedNow) {
+        location.replace("/login/?next=" + next + "&verify=1");
+        return;
+      }
+      // Verify ho gaya — neeche user/logout dikha kar page khula rakhein.
     }
     if (userEl) {
       userEl.hidden = false;
