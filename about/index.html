@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="About Star Trading Charts — Free Gold & Forex Chart Tools">
 <meta name="twitter:description" content="About Star Trading Charts: free live XAUUSD and forex charts with order flow, volume footprint and SMC/ICT education for traders in Pakistan, India and worldwide.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "About Star Trading Charts — Free Gold & Forex Chart Tools", "description": "About Star Trading Charts: free live XAUUSD and forex charts with order flow, volume footprint and SMC/ICT education for traders in Pakistan, India and worldwide.", "url": "https://startradingzone.github.io/about/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Star Trading Charts", "url": "https://startradingzone.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Star Trading Charts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All charts and tools on the website are free, with no sign-up required."}}, {"@type": "Question", "name": "Who is this site for?", "acceptedAnswer": {"@type": "Answer", "text": "Gold and forex learners, especially the Urdu/Hindi community in Pakistan and India, and anyone worldwide who wants free chart and order-flow tools."}}, {"@type": "Question", "name": "Does the site give financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It provides educational tools and content only. Trading decisions and their risk remain your own."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "About Star Trading Charts — Free Gold & Forex Chart Tools", "description": "About Star Trading Charts: free live XAUUSD and forex charts with order flow, volume footprint and SMC/ICT education for traders in Pakistan, India and worldwide.", "url": "https://startradingzone.github.io/about/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Star Trading Charts", "url": "https://startradingzone.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Star Trading Charts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All charts and tools on the website are free for registered members — a free account with email verification is required."}}, {"@type": "Question", "name": "Who is this site for?", "acceptedAnswer": {"@type": "Answer", "text": "Gold and forex learners, especially the Urdu/Hindi community in Pakistan and India, and anyone worldwide who wants free chart and order-flow tools."}}, {"@type": "Question", "name": "Does the site give financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It provides educational tools and content only. Trading decisions and their risk remain your own."}}]}]}</script>
 <style>
 :root{--navy:#071426;--navy2:#0d2138;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--card:#0e243c;--line:#1e3a57}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.65}
@@ -34,6 +34,9 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 .result{font-size:1.15rem;font-weight:700;color:var(--gold2);margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{color:var(--gold2)}
 @media(max-width:560px){.bar{justify-content:center;text-align:center}}
 </style>
+<!-- Site-wide login guard: sirf verified login walay users -->
+<script>document.documentElement.style.visibility="hidden";</script>
+<script type="module">import { guardPage } from "/assets/auth.js"; guardPage();</script>
 </head>
 <body>
 <header><div class="bar">
@@ -57,7 +60,7 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 <p>Start with the <a href="https://startradingzone.github.io/xauusd-live-chart/">XAUUSD live chart guide</a>, learn <a href="https://startradingzone.github.io/gold-order-flow/">gold order flow</a> and the <a href="https://startradingzone.github.io/volume-footprint/">volume footprint</a>, organise your analysis with the <a href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT setup engine</a>, and size every trade with the <a href="https://startradingzone.github.io/gold-risk-calculator/">risk calculator</a>. Urdu/Hindi learners can begin with the <a href="https://startradingzone.github.io/urdu/xauusd-gold-chart-guide/">Roman Urdu gold chart guide</a>.</p>
 
 <h2>Frequently Asked Questions</h2>
-<details><summary>Is Star Trading Charts free?</summary><p>Yes. All charts and tools on the website are free, with no sign-up required.</p></details>
+<details><summary>Is Star Trading Charts free?</summary><p>Yes. All charts and tools on the website are free for registered members — a free account with email verification is required.</p></details>
 <details><summary>Who is this site for?</summary><p>Gold and forex learners, especially the Urdu/Hindi community in Pakistan and India, and anyone worldwide who wants free chart and order-flow tools.</p></details>
 <details><summary>Does the site give financial advice?</summary><p>No. It provides educational tools and content only. Trading decisions and their risk remain your own.</p></details>
 <h2>Explore Related Tools</h2>
@@ -77,5 +80,6 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 <p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
 </footer>
 
+<script type="module" src="/assets/track.js"></script>
 </body>
 </html>
