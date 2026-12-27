@@ -78,6 +78,22 @@ Tab tak <a href="/ict-smc-signals/">Signal System</a> open hai.
 <button class="btn" id="logoutBtn" type="button" style="background:#132c52;color:#eaf1f8;border:1px solid var(--line)">Logout</button>
 </div>
 
+<div id="verifyPanel" hidden>
+<div class="msg info" style="display:block;text-align:center">
+<div style="font-size:2.6rem;line-height:1.2">📧</div>
+<b style="font-size:1.3rem">Email Verify Karein</b><br><br>
+Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br>
+1) Apna email inbox kholein (spam folder bhi check karein)<br>
+2) Email mein aaye <b>verification link</b> par click karein<br>
+3) Phir yahan neeche wala button dabayein<br><br>
+<b>Verify kiye baghair account active nahi hoga aur Signal page nahi khulega.</b>
+</div>
+<button class="btn" id="verifyDoneBtn" type="button">✅ Maine Verify Kar Liya</button>
+<button class="btn" id="resendBtn" type="button" style="background:#132c52;color:#eaf1f8;border:1px solid var(--line)">📩 Dobara Verification Email Bhejein</button>
+<button class="btn" id="verifyLogoutBtn" type="button" style="background:transparent;color:var(--mut);border:1px solid var(--line)">Logout / Doosra Account</button>
+<div class="msg" id="verifyMsg" role="alert"></div>
+</div>
+
 <form id="authForm" novalidate>
 <div id="nameRow" hidden>
 <label for="name">Your Name (aapka naam)</label>
@@ -136,7 +152,7 @@ Tab tak <a href="/ict-smc-signals/">Signal System</a> open hai.
 </footer>
 
 <script type="module">
-import { isConfigured, onUser, signIn, signUp, signOutUser, resetPassword, friendlyError, safeNext } from "/assets/auth.js";
+import { isConfigured, onUser, signIn, signUp, signOutUser, resetPassword, resendVerification, checkEmailVerified, friendlyError, safeNext } from "/assets/auth.js";
 
 const $ = (id) => document.getElementById(id);
 const next = safeNext(new URLSearchParams(location.search).get("next"));
@@ -172,18 +188,73 @@ function showMsg(text, kind) {
   el.className = "msg" + (kind ? " " + kind : "");
 }
 
+function showVerifyMsg(text, kind) {
+  const el = $("verifyMsg");
+  el.textContent = text;
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+function showVerifyPanel(user) {
+  $("authForm").hidden = true;
+  document.querySelector(".tabs").hidden = true;
+  $("loggedIn").hidden = true;
+  $("verifyPanel").hidden = false;
+  $("verifyEmail").textContent = user.email || "";
+}
+$("verifyDoneBtn").onclick = async () => {
+  const btn = $("verifyDoneBtn");
+  btn.disabled = true;
+  btn.textContent = "Check ho raha hai…";
+  try {
+    if (await checkEmailVerified()) {
+      showVerifyMsg("✅ Email verify ho gaya! Redirect ho rahe hain…", "ok");
+      location.href = next;
+      return;
+    }
+    showVerifyMsg("❌ Abhi verify nahi hua. Email mein aaye link par click karke phir ye button dabayein. Spam folder bhi check karein.", "err");
+  } catch (e) {
+    showVerifyMsg(friendlyError(e), "err");
+  }
+  btn.disabled = false;
+  btn.textContent = "✅ Maine Verify Kar Liya";
+};
+$("resendBtn").onclick = async () => {
+  const btn = $("resendBtn");
+  btn.disabled = true;
+  try {
+    await resendVerification();
+    showVerifyMsg("✅ Verification email dobara bhej di hai. Inbox aur spam folder check karein.", "ok");
+    let sec = 30;
+    btn.textContent = "Dobara bhejne ke liye " + sec + " second rukain…";
+    const t = setInterval(() => {
+      sec -= 1;
+      if (sec <= 0) {
+        clearInterval(t);
+        btn.disabled = false;
+        btn.textContent = "📩 Dobara Verification Email Bhejein";
+      } else {
+        btn.textContent = "Dobara bhejne ke liye " + sec + " second rukain…";
+      }
+    }, 1000);
+  } catch (e) {
+    showVerifyMsg(friendlyError(e), "err");
+    btn.disabled = false;
+  }
+};
+$("verifyLogoutBtn").onclick = async () => { await signOutUser(); location.reload(); };
+
 if (!isConfigured) {
   $("setupNotice").hidden = false;
   $("submitBtn").disabled = true;
   $("submitBtn").textContent = "Setup Pending…";
 } else {
   onUser((user) => {
-    if (user) {
-      $("authForm").hidden = true;
-      document.querySelector(".tabs").hidden = true;
-      $("loggedIn").hidden = false;
-      $("loggedInMsg").textContent = "✅ Aap login hain: " + (user.displayName ? user.displayName + " · " : "") + user.email;
-    }
+    if (!user) return;
+    if (!user.emailVerified) { showVerifyPanel(user); return; }
+    $("authForm").hidden = true;
+    document.querySelector(".tabs").hidden = true;
+    $("verifyPanel").hidden = true;
+    $("loggedIn").hidden = false;
+    $("loggedInMsg").textContent = "✅ Aap login hain: " + (user.displayName ? user.displayName + " · " : "") + user.email;
   });
 }
 
@@ -228,8 +299,17 @@ $("authForm").onsubmit = async (ev) => {
   btn.disabled = true;
   btn.textContent = mode === "in" ? "Sign in ho raha hai…" : "Account ban raha hai…";
   try {
-    if (mode === "in") await signIn(email, password);
-    else await signUp(name, email, password, { dateOfBirth, country, city });
+    const user = mode === "in"
+      ? await signIn(email, password)
+      : await signUp(name, email, password, { dateOfBirth, country, city });
+    if (!user.emailVerified) {
+      // Account verify kiye baghair aagay nahi jayega.
+      showVerifyPanel(user);
+      showVerifyMsg(mode === "up"
+        ? "✅ Account ban gaya hai. Ab email verify karein, phir account active hoga."
+        : "⚠️ Aapka email abhi verify nahi hai. Pehle verify karein, phir login hoga.", "info");
+      return;
+    }
     showMsg("✅ Ho gaya! Redirect ho rahe hain…", "ok");
     location.href = next;
   } catch (e) {
