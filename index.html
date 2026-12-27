@@ -232,7 +232,8 @@ header{top:42px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
     </div>
   </div>
   <div class="pricebar">
-    <div class="pricelabel">🥇 GOLD (XAUUSD) Live Price</div>
+    <div class="pricelabel" id="priceLabel">🥇 GOLD (XAUUSD) Live Price</div>
+    <div data-symbol-selector></div>
     <div class="price" id="price">Loading…</div>
     <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
   </div>
@@ -322,7 +323,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div id="indstatus" role="status">Clean chart — no indicators applied.</div>
         </aside>
       </div>
-      <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Changing the chart symbol does not affect the gold order flow below.</p>
+      <p class="hint">Drawing tools are built into the chart. Use the watchlist or symbol search above to change the symbol, timeframe and chart type, and apply indicators from the side panel whenever you like. Selecting Gold, BTC, EUR/USD, GBP/USD or ETH above refreshes the whole page — price, chart, order flow, footprint, delta and setup — for that symbol.</p>
     </section>
     <div class="hero wide" style="grid-column:1/-1">
       <h1 style="font-size:clamp(22px,3.5vw,32px)">Free live <span class="gold">gold (XAUUSD) trading charts</span> &amp; order flow, on one screen</h1>
@@ -330,7 +331,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <section class="card wide" id="setup">
-      <h2>🎯 SMC/ICT Setup Engine</h2>
+      <h2>🎯 SMC/ICT Setup Engine — <span class="symname">Gold (XAUUSD)</span></h2>
       <div class="big" id="signal">—</div>
       <div class="bar"><i id="scorebar"></i></div>
       <p class="muted" id="score" style="margin:8px 0 0"></p>
@@ -338,7 +339,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="hint">The score combines bias, premium/discount zone, killzone timing, delta and pressure. This is educational analysis — every trade decision and its risk are always your own.</p>
     </section>
     <section class="card wide" id="flow">
-      <h2>🔥 Order Book Heatmap + Volume Dots</h2>
+      <h2>🔥 Order Book Heatmap + Volume Dots — <span class="symname">Gold (XAUUSD)</span></h2>
       <canvas id="heat" width="1200" height="480"></canvas>
       <p class="hint">Bright levels = heavy resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot size follows volume. Time runs left to right.</p>
     </section>
@@ -362,7 +363,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="hint">Where a price level holds despite heavy volume, a big player may be hiding iceberg orders there.</p>
     </section>
     <section class="card">
-      <h2>👣 Volume Footprint Ladder</h2>
+      <h2>👣 Volume Footprint Ladder — <span class="symname">Gold (XAUUSD)</span></h2>
       <div id="ladder" class="muted">Loading…</div>
     </section>
     <section class="card">
@@ -388,7 +389,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <h2>🕯️ Star Chart + Liquidity Levels</h2>
       <canvas id="chart" width="1200" height="440"></canvas>
       <p class="hint">Gold lines = Buy-Side Liquidity (BSL, stops above old highs), blue lines = Sell-Side Liquidity (SSL, stops below old lows).</p>
-      <p class="hint">Note: the chart above shows the OANDA XAUUSD spot price, while this Star chart and the order flow run on live gold-backed PAXG market data — so a small price difference is normal. Data refreshes every 5 seconds.</p>
+      <p class="hint" id="feedNote">Note: order flow, footprint, delta and setup data run on the selected symbol's free live market feed (Gold = gold-backed PAXG), so a small difference from your broker price is normal. Data refreshes every 5 seconds.</p>
     </section>
     <section class="card" id="tools">
       <h2>🧮 Risk Calculator</h2>
@@ -396,7 +397,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <label>Risk (%)<input id="risk" type="number" value="1" step="0.1" min="0"></label>
       <label>Stop-loss distance ($)<input id="sld" type="number" value="5" step="0.1" min="0"></label>
       <div id="lot" style="margin-top:14px;font-size:16px"></div>
-      <p class="hint">On gold, 1.00 lot = 100 oz, so a $1 move = $100 per lot. The stop-loss distance fills in automatically from the setup engine; you can change it.</p>
+      <p class="hint">Lot value differs per symbol (gold: 1.00 lot = 100 oz, $1 move = $100/lot). The stop-loss distance fills in automatically from the setup engine; you can change it.</p>
     </section>
     <section class="card">
       <h2>📓 Trade Journal</h2>
@@ -434,9 +435,20 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </nav>
 
+<script src="/assets/symbol.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
-var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null;
+var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null, loadSeq=0;
+var SYM=(window.STZ?STZ.get():{key:'XAUUSD',label:'Gold (XAUUSD)',icon:'🥇',feed:'PAXGUSDT',tv:'OANDA:XAUUSD',dec:2,levelDec:0,bucket:1,unit:'oz',whale:2,absorb:3});
+function applySymbol(sym,fromTV){
+  SYM=sym; heatHist=[]; lastTrades=[]; lastShownPrice=null; state={};
+  $('priceLabel').textContent=sym.icon+' '+sym.label.toUpperCase()+' Live Price';
+  Array.prototype.forEach.call(document.querySelectorAll('.symname'),function(el){el.textContent=sym.label;});
+  $('price').textContent='Loading…'; $('price').style.color='';
+  if(!fromTV&&window.__setTvSymbol)window.__setTvSymbol(sym.tv);
+  load();
+}
+document.addEventListener('stz-symbol-change',function(e){applySymbol(e.detail.symbol,false);});
 var fmt=function(n,d){if(d===undefined)d=2;return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})};
 
 /* Free public market data: Binance public mirror first, main API as fallback */
@@ -480,11 +492,11 @@ function drawChart(c,sw){
   sw.hi.forEach(function(v){if(v.h<min||v.h>max)return;
     g.strokeStyle='#ffc107';g.fillStyle='#ffc107';
     g.beginPath();g.moveTo(0,Y(v.h));g.lineTo(x.width,Y(v.h));g.stroke();
-    g.fillText('BSL '+fmt(v.h,0),12,Y(v.h)-6);});
+    g.fillText('BSL '+fmt(v.h,SYM.levelDec),12,Y(v.h)-6);});
   sw.lo.forEach(function(v){if(v.l<min||v.l>max)return;
     g.strokeStyle='#4da3ff';g.fillStyle='#4da3ff';
     g.beginPath();g.moveTo(0,Y(v.l));g.lineTo(x.width,Y(v.l));g.stroke();
-    g.fillText('SSL '+fmt(v.l,0),12,Y(v.l)+22);});
+    g.fillText('SSL '+fmt(v.l,SYM.levelDec),12,Y(v.l)+22);});
   g.setLineDash([]);
 }
 
@@ -513,7 +525,7 @@ function drawHeat(depth,price){
   g.strokeStyle='#fff';g.lineWidth=2;
   g.beginPath();g.moveTo(0,py);g.lineTo(x.width,py);g.stroke();
   g.fillStyle='#fff';g.font='bold 22px Arial';
-  g.fillText('$'+fmt(price),14,Math.max(24,py-10));
+  g.fillText('$'+fmt(price,SYM.dec),14,Math.max(24,py-10));
   /* Volume dots: executed market orders */
   var recent=lastTrades.slice(-220);
   recent.forEach(function(tr,i){
@@ -527,7 +539,7 @@ function drawHeat(depth,price){
   });
 }
 
-function whaleCount(t){return t.filter(function(tr){return +tr.q>=2;}).length;}
+function whaleCount(t){return t.filter(function(tr){return +tr.q>=SYM.whale;}).length;}
 
 function killzone(){
   var pkt=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
@@ -575,13 +587,13 @@ $('dlj').addEventListener('click',function(){
 renderJ();calc();
 
 function load(){
-  if(loading)return;
-  loading=true;
+  var seq=++loadSeq, feed=SYM.feed;
   Promise.all([
-    api('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=320'),
-    api('/api/v3/aggTrades?symbol=PAXGUSDT&limit=1000'),
-    api('/api/v3/depth?symbol=PAXGUSDT&limit=100')
+    api('/api/v3/klines?symbol='+feed+'&interval=15m&limit=320'),
+    api('/api/v3/aggTrades?symbol='+feed+'&limit=1000'),
+    api('/api/v3/depth?symbol='+feed+'&limit=100')
   ]).then(function(res){
+    if(seq!==loadSeq)return; /* symbol badal gaya — purana data ignore */
     var k=res[0],t=res[1],dep=res[2];
     var c=k.map(function(v){return{o:+v[1],h:+v[2],l:+v[3],c:+v[4],v:+v[5]};});
     var last=c[c.length-1],sw=swings(c);
@@ -592,7 +604,7 @@ function load(){
     var bull=last.c>c[c.length-50].c,premium=last.c>eq;
     var atr=c.slice(-14).reduce(function(s,v){return s+v.h-v.l;},0)/14;
     var livePrice=t.length?+t[t.length-1].p:last.c;
-    $('price').textContent='$'+fmt(livePrice);
+    $('price').textContent='$'+fmt(livePrice,SYM.dec);
     if(lastShownPrice!==null&&livePrice!==lastShownPrice){
       $('price').style.color=livePrice>lastShownPrice?'#00c896':'#ff5c5c';
     }
@@ -601,7 +613,7 @@ function load(){
     var pktNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));
     $('updated').textContent='• Updated '+pktNow.toLocaleTimeString();
     $('bias').textContent='Bias: '+(bull?'Bullish':'Bearish');
-    $('zone').textContent=(premium?'Premium':'Discount')+' • EQ $'+fmt(eq);
+    $('zone').textContent=(premium?'Premium':'Discount')+' • EQ $'+fmt(eq,SYM.dec);
 
     var ema=function(arr,n){var kk=2/(n+1),e=arr[0];arr.forEach(function(v){e=v*kk+e*(1-kk);});return e;};
     var closes=c.map(function(v){return v.c;});
@@ -613,12 +625,12 @@ function load(){
     recent.forEach(function(v){vwapNum+=(v.h+v.l+v.c)/3*v.v;vwapDen+=v.v;});
     var vwap=vwapDen?vwapNum/vwapDen:last.c;
     $('indicators').innerHTML='<table>'
-      +'<tr><td>EMA 20</td><td>$'+fmt(e20)+'</td></tr>'
-      +'<tr><td>EMA 50</td><td>$'+fmt(e50)+'</td></tr>'
+      +'<tr><td>EMA 20</td><td>$'+fmt(e20,SYM.dec)+'</td></tr>'
+      +'<tr><td>EMA 50</td><td>$'+fmt(e50,SYM.dec)+'</td></tr>'
       +'<tr><td>Trend</td><td>'+(e20>e50?'<b class="green">Bullish</b>':'<b class="red">Bearish</b>')+'</td></tr>'
       +'<tr><td>RSI 14</td><td>'+fmt(rsi,1)+(rsi>70?' (Overbought)':rsi<30?' (Oversold)':'')+'</td></tr>'
-      +'<tr><td>VWAP</td><td>$'+fmt(vwap)+'</td></tr>'
-      +'<tr><td>24h range (96 × 15m)</td><td>$'+fmt(lo,0)+' – $'+fmt(hi,0)+'</td></tr></table>';
+      +'<tr><td>VWAP</td><td>$'+fmt(vwap,SYM.dec)+'</td></tr>'
+      +'<tr><td>24h range (96 × 15m)</td><td>$'+fmt(lo,SYM.levelDec)+' – $'+fmt(hi,SYM.levelDec)+'</td></tr></table>';
 
     var inKZ=killzone();
     lastTrades=t;
@@ -627,7 +639,7 @@ function load(){
 
     var buy=0,sell=0,levels={},cvdSeries=[],run=0;
     t.forEach(function(tr){
-      var q=+tr.q,p=Math.round(+tr.p);
+      var q=+tr.q,p=Math.round(+tr.p/SYM.bucket)*SYM.bucket;
       if(!levels[p])levels[p]={b:0,s:0};
       if(tr.m){sell+=q;levels[p].s+=q;run-=q;}
       else{buy+=q;levels[p].b+=q;run+=q;}
@@ -638,14 +650,14 @@ function load(){
     $('sellring').style.setProperty('--p',100-bp);
     $('buypct').textContent=fmt(bp,0)+'%';
     $('sellpct').textContent=fmt(100-bp,0)+'%';
-    $('buyvol').textContent=fmt(buy,3)+' oz';
-    $('sellvol').textContent=fmt(sell,3)+' oz';
+    $('buyvol').textContent=fmt(buy,3)+' '+SYM.unit;
+    $('sellvol').textContent=fmt(sell,3)+' '+SYM.unit;
 
     var entries=Object.keys(levels).map(function(p){return[p,levels[p]];});
     var poc=entries.slice().sort(function(a,b){return (b[1].b+b[1].s)-(a[1].b+a[1].s);})[0];
     $('delta').innerHTML='<b class="'+(delta>=0?'green':'red')+'">'+fmt(delta,3)+'</b>';
     $('cvd').textContent=cvdSeries[cvdSeries.length-1]>cvdSeries[0]?'Rising (buyers)':'Falling (sellers)';
-    $('poc').textContent='$'+fmt(+poc[0],0);
+    $('poc').textContent='$'+fmt(+poc[0],SYM.levelDec);
     $('whale').textContent=whaleCount(t);
     var bidQ=dep.bids.reduce(function(s,v){return s+ +v[1];},0);
     var askQ=dep.asks.reduce(function(s,v){return s+ +v[1];},0);
@@ -655,15 +667,15 @@ function load(){
     $('ladder').innerHTML='<table><tr><th>Price</th><th>Bid vol</th><th>Ask vol</th><th>Delta</th></tr>'
       +rows.map(function(row){
           var p=row[0],v=row[1];
-          return '<tr><td>$'+fmt(+p,0)+'</td><td class="green">'+fmt(v.b,2)+'</td><td class="red">'+fmt(v.s,2)+'</td><td>'+fmt(v.b-v.s,2)+'</td></tr>';
+          return '<tr><td>$'+fmt(+p,SYM.levelDec)+'</td><td class="green">'+fmt(v.b,2)+'</td><td class="red">'+fmt(v.s,2)+'</td><td>'+fmt(v.b-v.s,2)+'</td></tr>';
         }).join('')+'</table>';
 
     var alerts=[];
     rows.slice(0,6).forEach(function(row){
       var p=row[0],v=row[1],tot=v.b+v.s;
-      if(tot>3&&Math.abs(last.c-+p)<atr*1.5){
+      if(tot>SYM.absorb&&Math.abs(last.c-+p)<atr*1.5){
         alerts.push((v.s>v.b?'🧊 Possible buy absorption near $':'🧊 Possible sell absorption near $')
-          +fmt(+p,0)+' — volume '+fmt(tot,2)+' oz, price level is holding.');
+          +fmt(+p,SYM.levelDec)+' — volume '+fmt(tot,2)+' '+SYM.unit+', price level is holding.');
       }
     });
     if(whaleCount(t)>=5)alerts.push('🐋 Heavy whale activity — large market orders are coming in.');
@@ -682,14 +694,14 @@ function load(){
       vg.fillStyle='#ff5c5c';vg.fillRect(150+(v.b/vmax)*720,y,(v.s/vmax)*720,12);
       if(+p===+poc[0]){vg.strokeStyle='#ffc107';vg.lineWidth=2;vg.strokeRect(148,y-2,724,16);}
       vg.fillStyle='#cfe0f2';vg.font='17px Arial';
-      vg.fillText('$'+fmt(+p,0),10,y+12);
+      vg.fillText('$'+fmt(+p,SYM.levelDec),10,y+12);
       vg.fillText(fmt(tot,2),890,y+12);
     });
 
     $('dom').innerHTML='<table><tr><th>Bid</th><th>Qty</th><th>Ask</th><th>Qty</th></tr>'
       +Array.from({length:10},function(_,i){
-          return '<tr><td class="green">'+fmt(+dep.bids[i][0])+'</td><td>'+fmt(+dep.bids[i][1],3)
-            +'</td><td class="red">'+fmt(+dep.asks[i][0])+'</td><td>'+fmt(+dep.asks[i][1],3)+'</td></tr>';
+          return '<tr><td class="green">'+fmt(+dep.bids[i][0],SYM.dec)+'</td><td>'+fmt(+dep.bids[i][1],3)
+            +'</td><td class="red">'+fmt(+dep.asks[i][0],SYM.dec)+'</td><td>'+fmt(+dep.asks[i][1],3)+'</td></tr>';
         }).join('')+'</table>';
 
     var checks=[true, bull?!premium:premium, inKZ, bull?delta>0:delta<0, bull?bp>52:bp<48,
@@ -706,25 +718,26 @@ function load(){
       ? sw.hi.filter(function(v){return v.h>last.c;}).map(function(v){return v.h;})
       : sw.lo.filter(function(v){return v.l<last.c;}).map(function(v){return v.l;})).slice(0,3);
     $('plan').innerHTML='<table>'
-      +'<tr><td>Entry zone</td><td>$'+fmt(last.c-atr*.2)+' – $'+fmt(last.c+atr*.2)+'</td></tr>'
-      +'<tr><td>Stop loss</td><td>$'+fmt(sl)+'</td></tr>'
-      +targets.map(function(v,i){return '<tr><td>TP'+(i+1)+' (liquidity)</td><td>$'+fmt(v)+'</td></tr>';}).join('')
+      +'<tr><td>Entry zone</td><td>$'+fmt(last.c-atr*.2,SYM.dec)+' – $'+fmt(last.c+atr*.2,SYM.dec)+'</td></tr>'
+      +'<tr><td>Stop loss</td><td>$'+fmt(sl,SYM.dec)+'</td></tr>'
+      +targets.map(function(v,i){return '<tr><td>TP'+(i+1)+' (liquidity)</td><td>$'+fmt(v,SYM.dec)+'</td></tr>';}).join('')
       +'</table>';
-    if(document.activeElement!==$('sld')){$('sld').value=Math.abs(last.c-sl).toFixed(2);calc();}
+    if(document.activeElement!==$('sld')){$('sld').value=Math.abs(last.c-sl).toFixed(Math.max(2,SYM.dec));calc();}
     state={price:last.c,signal:signal,score:score};
   }).catch(function(){
+    if(seq!==loadSeq)return;
     $('price').textContent='Data error';
     $('livedot').style.background='#ff5c5c';
     $('clock').textContent='Check your internet / data source — retrying';
   }).then(function(){loading=false;});
 }
-load();
+applySymbol(SYM,false);
 setInterval(load,5000);
 setInterval(killzone,30000);
 </script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-var tvSymbol='OANDA:XAUUSD',tvInterval='15',tvStyle='1';
+var tvSymbol=(window.STZ?STZ.get().tv:'OANDA:XAUUSD'),tvInterval='15',tvStyle='1';
 /* Indicators default OFF — the chart loads clean.
    They apply only when toggled in the side panel. */
 var INDICATORS=[
@@ -838,7 +851,16 @@ function setSymbol(sym){
   document.getElementById('symbolInput').value=sym;
   updateSymbolUI();
   loadTV();
+  /* Chart se symbol select ho to poori site usi symbol par refresh ho */
+  if(window.STZ){
+    var match=null;
+    STZ.SYMBOLS.forEach(function(s){
+      if(s.tv===sym||s.feed===sym.split(':').pop()||s.key===sym.split(':').pop())match=s;
+    });
+    if(match&&match.key!==STZ.get().key)STZ.set(match.key);
+  }
 }
+window.__setTvSymbol=function(sym){ if(sym!==tvSymbol){tvSymbol=sym;document.getElementById('symbolInput').value=sym;updateSymbolUI();loadTV();} };
 (function buildWatchlist(){
   var box=document.getElementById('watchlist');
   WATCHLIST.forEach(function(group){
