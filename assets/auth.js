@@ -1,0 +1,127 @@
+// ============================================================
+// Star Trading Charts — Login / Sign Up (Firebase Auth)
+// ------------------------------------------------------------
+// SETUP: Neeche FIREBASE_CONFIG mein apni Firebase values paste karein.
+// Firebase Console > Project settings > Your apps > Web app > SDK setup
+// se ye values milti hain. Ye values password NAHI hain, website code
+// mein public hoti hain — share karna safe hai.
+// Jab tak placeholder values hain, login system "setup pending"
+// notice dikhayega aur koi page lock nahi hoga.
+// ============================================================
+export const FIREBASE_CONFIG = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+export const isConfigured = !Object.values(FIREBASE_CONFIG).some(
+  (v) => typeof v !== "string" || v.startsWith("PASTE_")
+);
+
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2";
+let authPromise = null;
+
+async function getAuth() {
+  if (!isConfigured) return null;
+  if (!authPromise) {
+    authPromise = (async () => {
+      const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+      const authMod = await import(`${SDK}/firebase-auth.js`);
+      const app = initializeApp(FIREBASE_CONFIG);
+      return { auth: authMod.getAuth(app), mod: authMod };
+    })();
+  }
+  return authPromise;
+}
+
+// Calls cb(user|null) whenever login state changes.
+// In placeholder mode cb(null) is called once with configured=false.
+export async function onUser(cb) {
+  if (!isConfigured) { cb(null, false); return () => {}; }
+  const { auth, mod } = await getAuth();
+  return mod.onAuthStateChanged(auth, (user) => cb(user, true));
+}
+
+export async function signUp(name, email, password) {
+  const { auth, mod } = await getAuth();
+  const cred = await mod.createUserWithEmailAndPassword(auth, email, password);
+  if (name) {
+    try { await mod.updateProfile(cred.user, { displayName: name }); } catch (e) { /* name optional */ }
+  }
+  return cred.user;
+}
+
+export async function signIn(email, password) {
+  const { auth, mod } = await getAuth();
+  const cred = await mod.signInWithEmailAndPassword(auth, email, password);
+  return cred.user;
+}
+
+export async function signOutUser() {
+  const { auth, mod } = await getAuth();
+  await mod.signOut(auth);
+}
+
+export async function resetPassword(email) {
+  const { auth, mod } = await getAuth();
+  await mod.sendPasswordResetEmail(auth, email);
+}
+
+// Friendly error messages (easy English / Roman Urdu mix)
+export function friendlyError(err) {
+  const code = (err && err.code) || "";
+  const map = {
+    "auth/invalid-email": "Email sahi nahi hai. Please check your email.",
+    "auth/missing-password": "Password likhein. / Please enter your password.",
+    "auth/weak-password": "Password kamzor hai. Kam se kam 6 characters ka password rakhein.",
+    "auth/email-already-in-use": "Ye email pehle se registered hai. Sign In karein.",
+    "auth/invalid-credential": "Email ya password galat hai. Dobara check karein.",
+    "auth/wrong-password": "Password galat hai. Dobara try karein.",
+    "auth/user-not-found": "Is email ka account nahi mila. Pehle Sign Up karein.",
+    "auth/user-disabled": "Ye account band (disabled) hai. Admin se rabta karein.",
+    "auth/too-many-requests": "Bohat zyada tries ho gayi hain. Thodi der baad try karein.",
+    "auth/network-request-failed": "Internet problem hai. Connection check karke dobara try karein.",
+    "auth/unauthorized-domain": "Website domain Firebase mein authorized nahi hai. Admin setup check karein."
+  };
+  return map[code] || "Kuch problem ho gayi. Dobara try karein. (" + (code || "unknown") + ")";
+}
+
+// Only allow safe same-site redirect targets like "/ict-smc-signals/"
+export function safeNext(raw, fallback = "/ict-smc-signals/") {
+  if (typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//")) return raw;
+  return fallback;
+}
+
+// Protect a page: redirect to /login/?next=<this page> if not signed in.
+// Placeholder mode: no lock — shows the banner element (if given) instead.
+export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = null } = {}) {
+  if (!isConfigured) {
+    if (bannerEl) {
+      bannerEl.hidden = false;
+      bannerEl.innerHTML = "🔐 <b>Login system setup pending.</b> Abhi ye page sab ke liye open hai. " +
+        "Firebase setup complete hote hi sirf login walay users isay use kar sakenge.";
+    }
+    return;
+  }
+  const next = encodeURIComponent(location.pathname + location.search);
+  await onUser((user) => {
+    if (!user) {
+      location.replace("/login/?next=" + next);
+      return;
+    }
+    if (userEl) {
+      userEl.hidden = false;
+      userEl.textContent = "👤 " + (user.displayName ? user.displayName + " · " : "") + user.email;
+    }
+    if (logoutBtn) {
+      logoutBtn.hidden = false;
+      logoutBtn.onclick = async () => {
+        await signOutUser();
+        location.replace("/login/?next=" + next);
+      };
+    }
+  });
+}
