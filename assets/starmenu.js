@@ -3,6 +3,7 @@
 var links=
 '<div class="menulabel">Trading</div>'+
 '<a class="mlink hot" href="/ict-smc-signals/"><span class="ic">🎯</span>ICT/SMC Signals</a>'+
+'<a class="mlink" href="/star-method/"><span class="ic">⭐</span>Star Method</a>'+
 '<a class="mlink" href="/"><span class="ic">📈</span>Live Chart</a>'+
 '<a class="mlink" href="/lessons/"><span class="ic">🎓</span>ICT/SMC Lessons</a>'+
 '<a class="mlink" href="/gold-order-flow/"><span class="ic">🔥</span>Order Flow</a>'+
