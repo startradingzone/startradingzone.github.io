@@ -14,34 +14,36 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 a{color:var(--gold2)}
 header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
 .bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:1.15rem}.logo span{color:var(--gold)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill{display:inline-block;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
 .pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px 48px}
-.card{width:100%;max-width:440px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:28px 26px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.card h1{margin:0 0 4px;font-size:1.55rem;text-align:center}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px 64px;min-height:calc(100vh - 70px)}
+.card{width:100%;max-width:600px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:26px;padding:48px 44px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.card h1{margin:0 0 10px;font-size:2.4rem;line-height:1.15;text-align:center}
 .card h1 .g{color:var(--gold)}
-.sub{color:var(--mut);text-align:center;font-size:.93rem;margin:0 0 20px}
-.tabs{display:flex;background:#081a2e;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:20px}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:700;padding:10px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.sub{color:var(--mut);text-align:center;font-size:1.12rem;line-height:1.6;margin:0 0 30px}
+.tabs{display:flex;background:#081a2e;border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px;margin-bottom:30px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:800;padding:16px;border-radius:999px;cursor:pointer;font-size:1.15rem}
 .tabs button.on{background:var(--gold);color:#231a05}
-label{display:block;font-size:.85rem;font-weight:700;color:var(--gold2);margin:14px 0 6px}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#081a2e;color:var(--ink);font-size:1rem;outline:none}
-input:focus{border-color:var(--gold)}
+label{display:block;font-size:1rem;font-weight:700;color:var(--gold2);margin:22px 0 10px}
+input,select{width:100%;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#081a2e;color:var(--ink);font-size:1.15rem;outline:none;color-scheme:dark}
+input:focus,select:focus{border-color:var(--gold)}
+select{cursor:pointer}
 .pw{position:relative}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:.82rem;font-weight:700;padding:6px 8px}
-.btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-size:1.02rem;font-weight:900;cursor:pointer}
+.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1rem;font-weight:700;padding:10px 12px}
+.btn{width:100%;margin-top:30px;padding:20px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;font-size:1.25rem;font-weight:900;cursor:pointer}
 .btn:hover{filter:brightness(1.06)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.msg{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.92rem}
+.msg{display:none;margin-top:20px;padding:16px 18px;border-radius:14px;font-size:1.05rem}
 .msg.err{display:block;background:rgba(234,57,67,.13);border:1px solid rgba(234,57,67,.5);color:#ffb3b9}
 .msg.ok{display:block;background:rgba(22,199,132,.13);border:1px solid rgba(22,199,132,.5);color:#9be8cd}
 .msg.info{display:block;background:rgba(232,182,76,.10);border:1px solid rgba(232,182,76,.5);color:var(--gold2)}
-.forgot{display:block;text-align:right;margin-top:10px;font-size:.87rem;background:none;border:0;cursor:pointer;padding:0}
-.note{color:var(--mut);font-size:.84rem;text-align:center;margin:18px 0 0}
+.forgot{display:block;text-align:right;margin-top:14px;font-size:1rem;background:none;border:0;cursor:pointer;padding:0;color:var(--gold2)}
+.note{color:var(--mut);font-size:1rem;line-height:1.6;text-align:center;margin:26px 0 0}
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mut);font-size:.9rem}
 footer a{margin:0 6px}
+@media(max-width:640px){main{padding:28px 14px 40px;align-items:flex-start}.card{max-width:100%;padding:36px 22px;border-radius:22px}.card h1{font-size:2rem}.sub{font-size:1.05rem}input,select{font-size:1.1rem;padding:16px 18px}.btn{font-size:1.18rem;padding:18px}.tabs button{font-size:1.08rem;padding:14px 8px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -81,6 +83,37 @@ Tab tak <a href="/ict-smc-signals/">Signal System</a> open hai.
 <label for="name">Your Name (aapka naam)</label>
 <input id="name" type="text" autocomplete="name" placeholder="e.g. Usama">
 </div>
+<div id="dobRow" hidden>
+<label for="dateOfBirth">Date of Birth (paidaish ki tareekh)</label>
+<input id="dateOfBirth" type="date" autocomplete="bday" min="1900-01-01" required>
+</div>
+<div id="countryRow" hidden>
+<label for="country">Country (mulk)</label>
+<select id="country" autocomplete="country-name" required>
+<option value="Pakistan" selected>Pakistan</option>
+<option value="India">India</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="United Arab Emirates">United Arab Emirates (UAE)</option>
+<option value="Saudi Arabia">Saudi Arabia</option>
+<option value="United Kingdom">United Kingdom (UK)</option>
+<option value="United States">United States (USA)</option>
+<option value="Canada">Canada</option>
+<option value="Australia">Australia</option>
+<option value="Afghanistan">Afghanistan</option>
+<option value="China">China</option>
+<option value="Germany">Germany</option>
+<option value="Malaysia">Malaysia</option>
+<option value="Nepal">Nepal</option>
+<option value="Qatar">Qatar</option>
+<option value="Sri Lanka">Sri Lanka</option>
+<option value="Turkey">Turkey</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div id="cityRow" hidden>
+<label for="city">City (sheher)</label>
+<input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" required>
+</div>
 <label for="email">Email</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 <label for="password">Password</label>
@@ -114,6 +147,9 @@ function setMode(m) {
   $("tabIn").classList.toggle("on", m === "in");
   $("tabUp").classList.toggle("on", m === "up");
   $("nameRow").hidden = m === "in";
+  $("dobRow").hidden = m === "in";
+  $("countryRow").hidden = m === "in";
+  $("cityRow").hidden = m === "in";
   $("forgotBtn").hidden = m === "up";
   $("submitBtn").textContent = m === "in" ? "Sign In" : "Create Free Account";
   $("password").autocomplete = m === "in" ? "current-password" : "new-password";
@@ -121,6 +157,7 @@ function setMode(m) {
 }
 $("tabIn").onclick = () => setMode("in");
 $("tabUp").onclick = () => setMode("up");
+$("dateOfBirth").max = new Date().toISOString().slice(0, 10);
 
 $("togglePw").onclick = () => {
   const p = $("password");
@@ -166,9 +203,24 @@ $("authForm").onsubmit = async (ev) => {
   ev.preventDefault();
   if (!isConfigured) return;
   const name = $("name").value.trim();
+  const dateOfBirth = $("dateOfBirth").value;
+  const country = $("country").value;
+  const city = $("city").value.trim();
   const email = $("email").value.trim();
   const password = $("password").value;
   if (!email || !password) { showMsg("Email aur password dono likhein.", "err"); return; }
+  if (mode === "up" && !dateOfBirth) {
+    showMsg("Date of Birth lazmi select karein.", "err"); return;
+  }
+  if (mode === "up" && dateOfBirth > new Date().toISOString().slice(0, 10)) {
+    showMsg("Date of Birth aaj se aagay ki nahi ho sakti.", "err"); return;
+  }
+  if (mode === "up" && !country) {
+    showMsg("Country lazmi select karein.", "err"); return;
+  }
+  if (mode === "up" && !city) {
+    showMsg("City lazmi likhein.", "err"); return;
+  }
   if (mode === "up" && password.length < 6) {
     showMsg("Password kam se kam 6 characters ka rakhein.", "err"); return;
   }
@@ -177,7 +229,7 @@ $("authForm").onsubmit = async (ev) => {
   btn.textContent = mode === "in" ? "Sign in ho raha hai…" : "Account ban raha hai…";
   try {
     if (mode === "in") await signIn(email, password);
-    else await signUp(name, email, password);
+    else await signUp(name, email, password, { dateOfBirth, country, city });
     showMsg("✅ Ho gaya! Redirect ho rahe hain…", "ok");
     location.href = next;
   } catch (e) {
