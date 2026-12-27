@@ -39,9 +39,11 @@
       var st = document.createElement("style");
       st.id = "stz-sym-style";
       st.textContent =
-        ".stzsym{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px auto 4px}" +
-        ".stzsym button{border:1px solid rgba(232,182,76,.55);background:rgba(232,182,76,.08);color:#f6d58a;" +
-        "font-weight:800;font-size:14.5px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}" +
+        ".stzsym{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;margin:4px auto 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 2px}" +
+        ".stzsym::-webkit-scrollbar{display:none}" +
+        "@media(min-width:560px){.stzsym{justify-content:center}}" +
+        ".stzsym button{flex:0 0 auto;white-space:nowrap;border:1px solid rgba(232,182,76,.55);background:rgba(232,182,76,.08);color:#f6d58a;" +
+        "font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px}" +
         ".stzsym button.on{background:linear-gradient(180deg,#f6d58a,#e8b64c);color:#231a05;border-color:#e8b64c}" +
         ".stzsym button:active{transform:scale(.97)}";
       document.head.appendChild(st);
