@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55;padding-bottom:76px}
 a{color:var(--gold2)}
-header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
+header{position:relative;top:auto!important;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
 .bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -29,12 +29,12 @@ h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .
 .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem}
 .seg button.on{background:var(--gold);color:#231a05}
-.live{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
+.livebar{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
 .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-@media(max-width:860px){.grid,.cards{grid-template-columns:1fr}.live{margin-left:0}}
+@media(max-width:860px){.grid,.cards{grid-template-columns:1fr}.livebar{margin-left:0;width:100%}}
 .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}.sub{color:var(--mut);font-size:.88rem}
 #chart{width:100%;height:420px;display:block}@media(max-width:560px){#chart{height:320px}}
@@ -63,6 +63,9 @@ h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .
 .how b{color:var(--gold2)}.err{color:#ff9aa2}
 footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
 footer a{margin:0 6px}
+.livebar{white-space:normal;line-height:1.4}
+@media(max-width:640px){.bar{flex-wrap:nowrap;padding:10px 12px}.pills .pill{display:none}.pills #logoutBtn{display:inline-block}.logo{white-space:nowrap;font-size:.95rem}main{padding:14px 10px 40px}.controls{gap:8px}.controls [data-symbol-selector]{width:100%}}
+#priceLine{font-size:1.15rem;font-weight:800;color:#fff}#priceLine.up{color:var(--green)}#priceLine.down{color:var(--red)}
 </style>
 <script>document.documentElement.style.visibility="hidden";
 setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
@@ -90,7 +93,7 @@ setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){l
 <button data-tf="15m" class="on">15m</button>
 <button data-tf="1h">1h</button>
 </div>
-<div class="live"><span class="dot"></span><span id="updated">Loading live data…</span></div>
+<div class="livebar"><span class="dot"></span><span id="updated">Loading live data…</span></div>
 </div>
 <p class="sub">Chart selected symbol ka hai. Gold card hamesha 15m par hai (1h par ye method backtest mein fail hua tha); timeframe BTC card aur chart ke liye hai. Method sirf Gold/BTC ke liye test hua hai — baaki symbols par signal nahi diya jata.</p>
 
@@ -277,7 +280,7 @@ function load(){
   document.getElementById("chartTitle").textContent=state.label+" — "+(state.key==="XAUUSD"?"15m":state.tf);
   document.getElementById("priceLine").textContent="Price: "+fmt(state.chartRes.price,state.dec);
   draw();
-  document.getElementById("updated").textContent="Live • Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT • refreshes every 30s";
+  document.getElementById("updated").textContent="Live • Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT • price har 3 second, chart har 15 second";
  }).catch(function(){
   document.getElementById("updated").innerHTML='<span class="err">Live feed unavailable right now — retrying…</span>';});
 }
@@ -286,7 +289,7 @@ function draw(){
  var W=cv.clientWidth,H=cv.clientHeight;if(!W||!state.chartCandles.length)return;
  cv.width=W*dpr;cv.height=H*dpr;
  var x=cv.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
- var all=state.chartCandles.slice(0,-1),c=all.slice(-90),r=state.chartRes||{};
+ var all=state.chartCandles,c=all.slice(-90),r=state.chartRes||{};
  var off=all.length-c.length,padR=74,padT=14,padB=22,cw=W-padR,ch=H-padT-padB;
  var hi=Math.max.apply(null,c.map(function(k){return k.h;})),lo=Math.min.apply(null,c.map(function(k){return k.l;}));
  [r.tp,r.sl,r.rngHi,r.rngLo,r.vwap].forEach(function(v){if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}});
@@ -319,7 +322,19 @@ document.getElementById("tfSeg").addEventListener("click",function(e){
  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
  b.classList.add("on");state.tf=b.dataset.tf;load();});
 window.addEventListener("resize",draw);
-load();setInterval(load,30000);
+load();setInterval(load,15000);
+var lastPrice=null;
+function tick(){api("/api/v3/ticker/price?symbol="+state.sym).then(function(d){
+ var price=parseFloat(d.price);if(!price)return;
+ var el=document.getElementById("priceLine");
+ el.textContent="Price: "+fmt(price,state.dec)+"  ● LIVE";
+ el.className="sub"+(lastPrice==null?"":price>lastPrice?" up":price<lastPrice?" down":"");
+ lastPrice=price;
+ if(state.chartCandles.length){var k=state.chartCandles[state.chartCandles.length-1];
+  k.c=price;if(price>k.h)k.h=price;if(price<k.l)k.l=price;draw();}
+ document.getElementById("updated").textContent="Live • "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT";
+}).catch(function(){});}
+tick();setInterval(tick,3000);
 </script>
 <script type="module">
 try {
