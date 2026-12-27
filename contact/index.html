@@ -34,6 +34,9 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 .result{font-size:1.15rem;font-weight:700;color:var(--gold2);margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{color:var(--gold2)}
 @media(max-width:560px){.bar{justify-content:center;text-align:center}}
 </style>
+<!-- Site-wide login guard: sirf verified login walay users -->
+<script>document.documentElement.style.visibility="hidden";</script>
+<script type="module">import { guardPage } from "/assets/auth.js"; guardPage();</script>
 </head>
 <body>
 <header><div class="bar">
@@ -77,5 +80,6 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 <p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
 </footer>
 
+<script type="module" src="/assets/track.js"></script>
 </body>
 </html>
