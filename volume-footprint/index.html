@@ -48,6 +48,7 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 <a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
 </nav></div></header>
 <main>
+<div style="max-width:1100px;margin:14px auto 0;padding:0 16px;text-align:center"><b style="color:#f6d58a">Symbol select karein — poori website isi par chalegi:</b><div data-symbol-selector></div></div>
 <h1>Volume Footprint Chart for Gold, Explained</h1>
 <p class="lead">A footprint chart opens each candle and shows how much volume traded at every price — who was aggressive, where the battle was won, and where big orders are hiding.</p>
 
@@ -86,5 +87,7 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 </footer>
 
 <script type="module" src="/assets/track.js"></script>
+<script src="/assets/symbol.js"></script>
+<script>document.addEventListener("stz-symbol-change",function(){location.href="/";});</script>
 </body>
 </html>
