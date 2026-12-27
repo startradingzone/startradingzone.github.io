@@ -23,6 +23,9 @@ h1{font-size:clamp(1.5rem,4.5vw,2.3rem);margin:.2em 0 .25em}h1 .g{color:var(--go
 @media(max-width:820px){.layout{grid-template-columns:1fr}}
 .playerwrap{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 video{width:100%;max-height:min(72vh,640px);aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+.ytwrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{width:100%;height:100%;border:0;display:block}
+.loading{color:var(--mut);padding:14px 4px}
 .now{margin:12px 2px 2px;font-weight:800;font-size:1.05rem}
 .nowmeta{color:var(--mut);font-size:.88rem;margin:0 2px}
 .list{display:flex;flex-direction:column;gap:10px}
@@ -55,11 +58,12 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
 <div class="layout">
 <section class="playerwrap">
 <video id="player" controls playsinline preload="metadata" src="/lessons/videos/intro.mp4"></video>
+<div class="ytwrap" id="ytWrap" hidden></div>
 <p class="now" id="nowTitle">Intro — Star Forex Zone</p>
 <p class="nowmeta" id="nowMeta">Shuruaat · 0:29</p>
 </section>
 
-<section class="list" id="lessonList" aria-label="Lessons list"></section>
+<section class="list" id="lessonList" aria-label="Lessons list"><div class="loading">⏳ Lessons load ho rahe hain…</div></section>
 </div>
 
 <div class="note">⚠️ Ye lessons sirf education ke liye hain, financial advice nahi. Trading mein risk hai, profit ki koi guarantee nahi. Har trade par sirf 1% risk lein.</div>
@@ -67,39 +71,93 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
 
 <footer>© 2026 Star Trading Charts · Educational content only — trading involves risk.</footer>
 
-<script>
-var lessons=[
+<script type="module">
+import { getDb } from "/assets/auth.js?v=20261227e";
+
+// Website par pehle se lagi videos — ye hamesha rahengi.
+// Master dashboard se add kiye gaye lectures Firestore se aa kar
+// in ke baad apni playlist mein lag jate hain.
+var defaults=[
  {week:"Shuruaat",n:"▶",t:"Intro — Star Forex Zone",d:"Usama ka intro",dur:"0:29",src:"/lessons/videos/intro.mp4"},
  {week:"Week 1 — Liquidity & Structure",n:"1",t:"Lesson 1: Liquidity Pools",d:"Equal highs/lows, session high/low, stop hunt ki pehchan",dur:"1:39",src:"/lessons/videos/lesson1-liquidity-pools.mp4"},
- {n:"2",t:"Lesson 2: Inducement aur Stop Hunt",d:"Trap pehchanna aur asli move ka intezar",dur:"3:09",src:"/lessons/videos/lesson2-inducement-stop-hunt.mp4"},
- {n:"3",t:"Lesson 3: Market Structure Pro",d:"HH/HL, LH/LL aur trend ki sahi reading",dur:"2:19",src:"/lessons/videos/lesson3-market-structure-pro.mp4"},
- {n:"4",t:"Lesson 4: BOS vs CHoCH vs MSS",d:"Structure break ki teen qisam, farq clear",dur:"2:18",src:"/lessons/videos/lesson4-bos-choch-mss.mp4"},
- {n:"5",t:"Lesson 5: Premium / Discount / Equilibrium",d:"Buy discount mein, sell premium mein",dur:"3:12",src:"/lessons/videos/lesson5-premium-discount.mp4"},
- {n:"6",t:"Lesson 6: Chart Practice Day",d:"Seekha hua sab chart par lagana",dur:"1:40",src:"/lessons/videos/lesson6-chart-practice.mp4"},
- {n:"7",t:"Lesson 7: Weekly Review + Journal",d:"Apni trades review karna aur journal rakhna",dur:"2:49",src:"/lessons/videos/lesson7-weekly-review-journal.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"2",t:"Lesson 2: Inducement aur Stop Hunt",d:"Trap pehchanna aur asli move ka intezar",dur:"3:09",src:"/lessons/videos/lesson2-inducement-stop-hunt.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"3",t:"Lesson 3: Market Structure Pro",d:"HH/HL, LH/LL aur trend ki sahi reading",dur:"2:19",src:"/lessons/videos/lesson3-market-structure-pro.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"4",t:"Lesson 4: BOS vs CHoCH vs MSS",d:"Structure break ki teen qisam, farq clear",dur:"2:18",src:"/lessons/videos/lesson4-bos-choch-mss.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"5",t:"Lesson 5: Premium / Discount / Equilibrium",d:"Buy discount mein, sell premium mein",dur:"3:12",src:"/lessons/videos/lesson5-premium-discount.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"6",t:"Lesson 6: Chart Practice Day",d:"Seekha hua sab chart par lagana",dur:"1:40",src:"/lessons/videos/lesson6-chart-practice.mp4"},
+ {week:"Week 1 — Liquidity & Structure",n:"7",t:"Lesson 7: Weekly Review + Journal",d:"Apni trades review karna aur journal rakhna",dur:"2:49",src:"/lessons/videos/lesson7-weekly-review-journal.mp4"},
  {week:"Week 2 — Entry Models",n:"8",t:"Lesson 8: Order Block Pro",d:"Valid order block, mitigation, mean threshold entry",dur:"3:35",src:"/lessons/videos/lesson8-order-block-pro.mp4"},
  {week:"Bonus",n:"★",t:"Lesson 1 (Intro ke saath)",d:"Intro + Lesson 1 ek hi video mein",dur:"2:09",src:"/lessons/videos/lesson1-with-intro.mp4"}
 ];
+var lessons=defaults.slice();
 var list=document.getElementById('lessonList'),player=document.getElementById('player'),
+    ytWrap=document.getElementById('ytWrap'),
     nowTitle=document.getElementById('nowTitle'),nowMeta=document.getElementById('nowMeta'),cur=0,btns=[];
-lessons.forEach(function(L,i){
-  if(L.week){var w=document.createElement('div');w.className='week';w.textContent=L.week;list.appendChild(w);}
-  var b=document.createElement('button');b.type='button';b.className='lesson'+(i===0?' on':'');
-  b.innerHTML='<span class="num">'+L.n+'</span><span><b></b><small></small></span><span class="play">▶</span>';
-  b.querySelector('b').textContent=L.t;
-  b.querySelector('small').textContent=L.d+' · '+L.dur;
-  b.addEventListener('click',function(){play(i,true);});
-  list.appendChild(b);btns.push(b);
-});
+
+function render(){
+  list.innerHTML='';btns=[];var lastWeek=null;
+  lessons.forEach(function(L,i){
+    if(L.week&&L.week!==lastWeek){lastWeek=L.week;var w=document.createElement('div');w.className='week';w.textContent=L.week;list.appendChild(w);}
+    var b=document.createElement('button');b.type='button';b.className='lesson'+(i===cur?' on':'');
+    b.innerHTML='<span class="num"></span><span><b></b><small></small></span><span class="play">▶</span>';
+    b.querySelector('.num').textContent=L.n||String(i+1);
+    b.querySelector('b').textContent=L.t;
+    b.querySelector('small').textContent=(L.d||'')+(L.dur?' · '+L.dur:'');
+    b.addEventListener('click',function(){play(i,true);});
+    list.appendChild(b);btns.push(b);
+  });
+}
 function play(i,scroll){
-  cur=i;var L=lessons[i];
+  cur=i;var L=lessons[i];if(!L)return;
   btns.forEach(function(b,j){b.classList.toggle('on',j===i);});
-  nowTitle.textContent=L.t;nowMeta.textContent=L.d+' · '+L.dur;
-  if(player.getAttribute('src')!==L.src){player.src=L.src;}
-  player.play().catch(function(){});
+  nowTitle.textContent=L.t;nowMeta.textContent=(L.d||'')+(L.dur?' · '+L.dur:'');
+  if(L.youtubeId){
+    player.pause();player.hidden=true;ytWrap.hidden=false;
+    ytWrap.innerHTML='';
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(L.youtubeId)+'?autoplay=1&rel=0';
+    f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen=true;f.title=L.t;
+    ytWrap.appendChild(f);
+  }else{
+    ytWrap.hidden=true;ytWrap.innerHTML='';player.hidden=false;
+    if(player.getAttribute('src')!==L.src){player.src=L.src;}
+    player.play().catch(function(){});
+  }
   if(scroll&&window.innerWidth<=820){player.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 player.addEventListener('ended',function(){if(cur<lessons.length-1)play(cur+1,false);});
+render();
+
+// Master dashboard walay lectures (Firestore). Fail ho to sirf
+// upar wali default videos rahengi — page kabhi khaali nahi hoga.
+(async function(){
+  try{
+    var got=await getDb();if(!got)return;
+    var db=got.db,fs=got.fs;
+    var res=await Promise.all([
+      fs.getDocs(fs.collection(db,'playlists')),
+      fs.getDocs(fs.collection(db,'lessons'))
+    ]);
+    var pls=res[0].docs.map(function(d){return d.data();})
+      .sort(function(a,b){return (a.order||0)-(b.order||0);});
+    var items=res[1].docs.map(function(d){return d.data();})
+      .filter(function(l){return l.visible!==false&&(l.youtubeId||l.videoUrl);})
+      .sort(function(a,b){return (a.order||0)-(b.order||0);});
+    if(!items.length)return;
+    var order=pls.map(function(p){return p.name;}).filter(Boolean);
+    items.forEach(function(l){var n=l.playlist||'Lessons';if(order.indexOf(n)<0)order.push(n);});
+    var extra=[];
+    order.forEach(function(name){
+      items.filter(function(l){return (l.playlist||'Lessons')===name;}).forEach(function(l,i){
+        extra.push({week:name,n:String(i+1),t:l.title||'Lecture',d:l.description||'',
+          src:l.type==='mp4'?l.videoUrl:'',youtubeId:l.youtubeId||''});
+      });
+    });
+    lessons=defaults.concat(extra);
+    render();
+  }catch(e){/* rules publish na hon to default lessons hi chalenge */}
+})();
 </script>
 <script type="module" src="/assets/track.js?v=20261227e"></script>
 <script src="/assets/starmenu.js?v=20261227f"></script>
