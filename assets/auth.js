@@ -21,6 +21,9 @@ export const isConfigured = !Object.values(FIREBASE_CONFIG).some(
   (v) => typeof v !== "string" || v.startsWith("PASTE_")
 );
 
+// Master (admin) account — sirf ye email /admin/ dashboard khol sakta hai.
+export const MASTER_EMAIL = "u8010623@gmail.com";
+
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2";
 let authPromise = null;
 
@@ -35,6 +38,27 @@ async function getAuth() {
     })();
   }
   return authPromise;
+}
+
+// Firestore access for admin dashboard + visit tracking.
+// Returns { app, db, fs } or null in placeholder mode.
+export async function getDb() {
+  if (!isConfigured) return null;
+  const { app } = await getAuth();
+  const fs = await import(`${SDK}/firebase-firestore.js`);
+  return { app, db: fs.getFirestore(app), fs };
+}
+
+// Best-effort: users/{uid} doc mein emailVerified flag update karein
+// taake master dashboard par verified/unverified count sahi aaye.
+async function markEmailVerified(user) {
+  try {
+    const got = await getDb();
+    if (!got) return;
+    const { db, fs } = got;
+    await fs.setDoc(fs.doc(db, "users", user.uid),
+      { email: user.email || "", emailVerified: true }, { merge: true });
+  } catch (e) { /* dashboard count best-effort hai */ }
 }
 
 // Calls cb(user|null) whenever login state changes.
@@ -63,6 +87,8 @@ export async function signUp(name, email, password, profile = {}) {
       dateOfBirth: profile.dateOfBirth || "",
       country: profile.country || "",
       city: profile.city || "",
+      provider: "email",
+      emailVerified: false,
       createdAt: fs.serverTimestamp()
     }, { merge: true });
   } catch (e) {
@@ -99,12 +125,51 @@ export async function checkEmailVerified() {
   const user = auth.currentUser;
   if (!user) return false;
   await user.reload();
-  return !!auth.currentUser.emailVerified;
+  const verified = !!auth.currentUser.emailVerified;
+  if (verified) await markEmailVerified(auth.currentUser);
+  return verified;
 }
 
 export async function signIn(email, password) {
   const { auth, mod } = await getAuth();
   const cred = await mod.signInWithEmailAndPassword(auth, email, password);
+  if (cred.user.emailVerified) await markEmailVerified(cred.user);
+  return cred.user;
+}
+
+// Continue with Google (popup). Google accounts ka email Google ki
+// taraf se pehle hi verified hota hai, is liye alag verification
+// email ki zaroorat nahi. Pehli dafa profile Firestore mein save
+// hota hai (name/email; dateOfBirth/country/city khaali — user
+// baad mein de sakta hai). Profile save best-effort hai, fail ho
+// to bhi login complete hoga.
+export async function signInWithGoogle() {
+  const { app, auth, mod } = await getAuth();
+  const provider = new mod.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  const cred = await mod.signInWithPopup(auth, provider);
+  try {
+    const fs = await import(`${SDK}/firebase-firestore.js`);
+    const db = fs.getFirestore(app);
+    const ref = fs.doc(db, "users", cred.user.uid);
+    const snap = await fs.getDoc(ref);
+    if (!snap.exists()) {
+      await fs.setDoc(ref, {
+        name: cred.user.displayName || "",
+        email: cred.user.email || "",
+        dateOfBirth: "",
+        country: "",
+        city: "",
+        provider: "google",
+        emailVerified: !!cred.user.emailVerified,
+        createdAt: fs.serverTimestamp()
+      });
+    } else if (cred.user.emailVerified && snap.data().emailVerified !== true) {
+      await fs.setDoc(ref, { emailVerified: true }, { merge: true });
+    }
+  } catch (e) {
+    console.warn("Google profile save failed (login still complete):", e);
+  }
   return cred.user;
 }
 
@@ -132,7 +197,12 @@ export function friendlyError(err) {
     "auth/user-disabled": "Ye account band (disabled) hai. Admin se rabta karein.",
     "auth/too-many-requests": "Bohat zyada tries ho gayi hain. Thodi der baad try karein.",
     "auth/network-request-failed": "Internet problem hai. Connection check karke dobara try karein.",
-    "auth/unauthorized-domain": "Website domain Firebase mein authorized nahi hai. Admin setup check karein."
+    "auth/unauthorized-domain": "Website domain Firebase mein authorized nahi hai. Admin setup check karein.",
+    "auth/popup-closed-by-user": "Google login window band kar di gayi. Dobara try karein.",
+    "auth/cancelled-popup-request": "Google login cancel ho gaya. Dobara try karein.",
+    "auth/popup-blocked": "Browser ne Google login window rok di. Popup allow karke dobara try karein.",
+    "auth/operation-not-allowed": "Google login abhi enable nahi hai. Email aur password se login karein.",
+    "auth/account-exists-with-different-credential": "Ye email pehle se email/password account mein hai. Email aur password se Sign In karein."
   };
   return map[code] || "Kuch problem ho gayi. Dobara try karein. (" + (code || "unknown") + ")";
 }
