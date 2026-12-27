@@ -15,40 +15,61 @@
 <meta name="twitter:title" content="Gold Order Flow — Buying & Selling Pressure, Delta, Heatmap | Star Trading Charts">
 <meta name="twitter:description" content="Free gold order flow tools: liquidity heatmap, volume dots, buying vs selling pressure, delta, CVD, POC, whale prints and absorption alerts for XAUUSD traders.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Gold Order Flow — Buying & Selling Pressure, Delta, Heatmap | Star Trading Charts", "description": "Free gold order flow tools: liquidity heatmap, volume dots, buying vs selling pressure, delta, CVD, POC, whale prints and absorption alerts for XAUUSD traders.", "url": "https://startradingzone.github.io/gold-order-flow/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Star Trading Charts", "url": "https://startradingzone.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is gold order flow?", "acceptedAnswer": {"@type": "Answer", "text": "Order flow studies aggressive buy and sell orders, resting liquidity and large trades to understand who is pushing price, rather than only looking at finished candles."}}, {"@type": "Question", "name": "What data do these order-flow tools use?", "acceptedAnswer": {"@type": "Answer", "text": "They use free public gold-backed PAXG market data because broker forex footprint data is a paid feed. A small difference from the OANDA chart price is normal."}}, {"@type": "Question", "name": "What does delta tell a trader?", "acceptedAnswer": {"@type": "Answer", "text": "Delta is aggressive buy volume minus aggressive sell volume. Positive delta with rising price confirms buyer aggression; divergence can warn of exhaustion."}}, {"@type": "Question", "name": "Can order flow guarantee winning trades?", "acceptedAnswer": {"@type": "Answer", "text": "No. It adds context to your analysis but cannot guarantee outcomes. Always manage risk and treat the tools as educational."}}]}]}</script>
-<style>
-:root{--navy:#071426;--navy2:#0d2138;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--card:#0e243c;--line:#1e3a57}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.65}
-a{color:var(--gold2)}header{position:sticky;top:0;background:rgba(7,20,38,.95);border-bottom:1px solid var(--line);z-index:5}
-.bar{max-width:980px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
-.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
-.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
-main{max-width:860px;margin:auto;padding:28px 16px 48px}h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.2;margin:.2em 0 .4em}
-h2{color:var(--gold2);margin-top:1.6em;font-size:1.3rem}h3{margin-top:1.2em}p,li{color:#d7e3ef}.lead{font-size:1.08rem;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
-.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:#fff}
-.related{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
-footer a{margin:0 6px}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#081a2e;color:#fff;font-size:1rem}
-button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background:var(--gold);color:#231a05;font-weight:800;cursor:pointer;font-size:1rem}
-.result{font-size:1.15rem;font-weight:700;color:var(--gold2);margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{color:var(--gold2)}
-@media(max-width:560px){.bar{justify-content:center;text-align:center}}
-</style>
-<!-- Site-wide login guard: sirf verified login walay users -->
+
+
+
+<link rel="stylesheet" href="/assets/tool.css?v=20261227d">
 <script>document.documentElement.style.visibility="hidden";</script>
-<script type="module">import { guardPage } from "/assets/auth.js"; guardPage();</script>
+<script type="module">import { guardPage } from "/assets/auth.js?v=20261227d"; guardPage();</script>
 </head>
 <body>
-<header><div class="bar">
-<a class="logo" href="https://startradingzone.github.io/">STAR <span>TRADING CHARTS</span></a>
-<nav class="pills">
-<a class="pill" href="https://startradingzone.github.io/">Live Charts</a>
-<a class="pill" href="https://youtube.com/@guardeerfree" rel="noopener">▶ YouTube</a>
-<a class="pill" href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">💬 WhatsApp Community</a>
-<a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
-</nav></div></header>
+<header>
+  <div class="hwrap"><div class="brand">
+    <a class="backlink" href="/">← Chart</a>
+    <div><div class="logo">STAR <span>TRADING CHARTS</span></div><div class="sub">🔥 Order Flow</div></div>
+  </div></div>
+  <div class="pricebar">
+    <div class="pricelabel" id="priceLabel">🥇 GOLD (XAUUSD) Live Price</div>
+    <div data-symbol-selector></div>
+    <div class="price" id="price">Loading…</div>
+    <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
+  </div>
+  <div class="sigwrap"><a class="socialbtn sig" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a></div>
+</header>
 <main>
-<div style="max-width:1100px;margin:14px auto 0;padding:0 16px;text-align:center"><b style="color:#f6d58a">Symbol select karein — poori website isi par chalegi:</b><div data-symbol-selector></div></div>
+  <div class="grid">
+<section class="card wide" id="flow">
+      <h2>🔥 Order Book Heatmap + Volume Dots — <span class="symname">Gold (XAUUSD)</span></h2>
+      <canvas id="heat" width="1200" height="480"></canvas>
+      <p class="hint">Bright levels = heavy resting orders / liquidity. Green dots = aggressive buying, red dots = aggressive selling; dot size follows volume. Time runs left to right.</p>
+    </section>
+<section class="card">
+      <h2>⚖️ Buying vs Selling Pressure</h2>
+      <div class="gauges">
+        <div class="gauge"><div class="ring buy" id="buyring" style="--p:0"><i id="buypct">—</i></div><b class="green">BUYING</b><div class="muted" id="buyvol"></div></div>
+        <div class="gauge"><div class="ring sell" id="sellring" style="--p:0"><i id="sellpct">—</i></div><b class="red">SELLING</b><div class="muted" id="sellvol"></div></div>
+      </div>
+      <table>
+        <tr><td>Delta</td><td id="delta">—</td></tr>
+        <tr><td>CVD trend</td><td id="cvd">—</td></tr>
+        <tr><td>POC (highest volume)</td><td id="poc">—</td></tr>
+        <tr><td>Whale prints (large orders)</td><td id="whale">—</td></tr>
+        <tr><td>Bid/Ask imbalance</td><td id="imb">—</td></tr>
+      </table>
+    </section>
+<section class="card">
+      <h2>🧊 Absorption / Iceberg Alerts</h2>
+      <div id="alerts" class="muted">Analyzing…</div>
+      <p class="hint">Where a price level holds despite heavy volume, a big player may be hiding iceberg orders there.</p>
+    </section>
+<section class="card">
+      <h2>📚 DOM — Market Orders Book</h2>
+      <div id="dom" class="muted">Loading…</div>
+      <p class="hint">Bid = buyers’ resting orders, Ask = sellers’. Higher quantity means more liquidity at that level.</p>
+    </section>
+  </div>
+  <div class="article">
+</div>
 <h1>Gold Order Flow — See Who Is Pushing the Market</h1>
 <p class="lead">Price shows the result. Order flow shows the fight behind it: aggressive buyers, aggressive sellers, resting liquidity and large orders, refreshed every few seconds.</p>
 
@@ -79,15 +100,14 @@ button{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background
 <div class="card"><strong>Learn with the community:</strong> Watch free Urdu/Hindi trading lessons on
 <a href="https://youtube.com/@guardeerfree" rel="noopener">YouTube @guardeerfree</a> and join the
 <a href="https://chat.whatsapp.com/I8UmgrLicHUK321wmLDjio?s=cl&p=a&iam=2" rel="noopener">WhatsApp Community</a> for chart updates and discussion.</div>
+</div>
 </main>
 <footer>
-<a href="https://startradingzone.github.io/about/">About</a>·<a href="https://startradingzone.github.io/contact/">Contact</a>·<a href="https://startradingzone.github.io/privacy/">Privacy</a>·
-<a href="https://startradingzone.github.io/terms/">Terms</a>·<a href="https://startradingzone.github.io/risk-disclaimer/">Risk Disclaimer</a>
-<p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
+  <p class="warn">⚠️ Risk warning: trading carries a risk of loss. Educational analysis only, not financial advice, profit never guaranteed.</p>
 </footer>
-
-<script type="module" src="/assets/track.js"></script>
-<script src="/assets/symbol.js"></script>
-<script>document.addEventListener("stz-symbol-change",function(){location.href="/";});</script>
+<script src="/assets/symbol.js?v=20261227d"></script>
+<script src="/assets/tools.js?v=20261227d"></script>
+<script src="/assets/starmenu.js?v=20261227d"></script>
+<script type="module" src="/assets/track.js?v=20261227d"></script>
 </body>
 </html>
