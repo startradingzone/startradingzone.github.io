@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Swing Volume Pro — Swing Retest + Volume Profile Signals | Star Trading Charts</title>
+<meta name="description" content="Live swing + volume profile dashboard: confirmed swing highs/lows, POC and high-volume zones, EMA 50/200 trend filter and retest confirmation with entry, stop loss and 1:2 target. Educational only.">
+<link rel="canonical" href="https://startradingzone.github.io/swing-volume-pro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="Star Swing Volume Pro — Swing Retest + Volume Profile">
+<meta property="og:description" content="Confirmed swings, POC/HVN zones, EMA trend filter and honest retest BUY/SELL/NO TRADE checklist.">
+<meta property="og:url" content="https://startradingzone.github.io/swing-volume-pro/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Star Swing Volume Pro — Swing Retest + Volume Profile">
+<meta name="twitter:description" content="Confirmed swings, POC/HVN zones, EMA trend filter and honest retest BUY/SELL/NO TRADE checklist.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Star Swing Volume Pro — Swing Retest + Volume Profile Signals","description":"Live swing and volume profile dashboard with confirmed swing markers, POC, high-volume zones, EMA 50/200 trend filter and retest confirmation.","url":"https://startradingzone.github.io/swing-volume-pro/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Star Trading Charts","url":"https://startradingzone.github.io/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a confirmed swing high or low?","acceptedAnswer":{"@type":"Answer","text":"A pivot candle that is higher (or lower) than the 5 candles on each side. It is only confirmed 5 candles later, so this page draws the marker at the confirmation candle, not back-dated to the pivot."}},{"@type":"Question","name":"What are POC and HVN zones?","acceptedAnswer":{"@type":"Answer","text":"The volume profile groups the last 120 closed candles into 20 price bins by typical price. POC is the highest-volume bin. HVN zones are merged bins with at least 70% of POC volume, where heavy trading may act as support or resistance."}},{"@type":"Question","name":"Does Swing Volume Pro guarantee profit?","acceptedAnswer":{"@type":"Answer","text":"No. It is an educational checklist tool. Volume comes from the free exchange feed for the selected pair, not your broker tick volume, and no setup wins every time."}}]}]}</script>
+<link rel="stylesheet" href="/assets/tool.css?v=20261228a">
+<style>
+.wrap{max-width:1180px;margin:auto}
+.lead{color:var(--muted);font-size:15px;line-height:1.6;max-width:820px;margin:6px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem;min-height:36px}
+.seg button.active{background:var(--gold);color:#1a1400}
+.updated{color:var(--muted);font-size:.88rem;display:flex;align-items:center;gap:7px;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 0 rgba(0,200,150,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(0,200,150,0)}100%{box-shadow:0 0 0 0 rgba(0,200,150,0)}}
+.svgrid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.svgrid{grid-template-columns:1fr}.updated{margin-left:0}}
+#chart{width:100%;height:440px;display:block}
+@media(max-width:560px){#chart{height:340px}.card{padding:12px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+.legend i{display:inline-block;width:20px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend .poc i{border-top:3px dashed #ffd60a}
+.legend .buy i{border-top:10px solid rgba(20,184,166,.45)}
+.legend .sell i{border-top:10px solid rgba(234,57,67,.45)}
+.legend .ema50 i{border-top-color:#e8b64c}.legend .ema200 i{border-top-color:#7fb3e8}
+.signal{border-radius:16px;padding:20px 16px;text-align:center;border:1px solid var(--line);background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:all .4s}
+.signal .tag{font-size:.78rem;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.signal .big{font-size:clamp(2.1rem,7vw,3.2rem);font-weight:900;letter-spacing:.03em;line-height:1.1;margin:6px 0}
+.signal.buy{border-color:rgba(0,200,150,.65);box-shadow:0 0 34px rgba(0,200,150,.25)}
+.signal.buy .big{color:var(--green)}
+.signal.sell{border-color:rgba(255,92,92,.65);box-shadow:0 0 34px rgba(255,92,92,.25)}
+.signal.sell .big{color:var(--red)}
+.signal.none .big{color:#8b98a9}
+.signal .why{color:var(--muted);font-size:.93rem;line-height:1.55;min-height:1.4em}
+.levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.lv{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 6px;min-width:0}
+.lv .k{font-size:.7rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.lv .v{font-size:clamp(.95rem,3.4vw,1.12rem);font-weight:800;margin-top:3px;word-break:break-all}
+.lv.entry .v{color:#f6d58a}.lv.sl .v{color:var(--red)}.lv.tp .v{color:var(--green)}
+.check{list-style:none;margin:14px 0 0;padding:0;text-align:left}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line2);border-radius:12px;margin-bottom:8px;background:rgba(8,20,38,.55);font-size:.93rem;line-height:1.45}
+.check .ic{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:rgba(139,152,169,.18);color:#8b98a9}
+.check li.ok .ic{background:rgba(0,200,150,.18);color:var(--green)}
+.check li.bad .ic{background:rgba(255,92,92,.16);color:var(--red)}
+.check small{display:block;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:1/-1}}
+.stat{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:14px 8px;text-align:center}
+.stat .k{font-size:.7rem;letter-spacing:.12em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.stat .v{font-size:1.5rem;font-weight:900;margin-top:3px}
+.stat .v.green{color:var(--green)}.stat .v.red{color:var(--red)}.stat .v.gold{color:#f6d58a}
+.warnbox{border-left:4px solid var(--gold);background:rgba(255,193,7,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#d7e3ef;line-height:1.6;font-size:14.5px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.how .card{padding:16px}.how b{color:#f6d58a}.how p{color:var(--muted);font-size:14px;line-height:1.6}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.related a{color:#f6d58a;text-decoration:none;border:1px solid var(--btnline);background:var(--btn);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+</style>
+<!-- Site-wide login guard: sirf verified login walay users -->
+<script>document.documentElement.style.visibility="hidden";
+/* Failsafe: agar auth module load na ho to page black na rahe. */
+setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
+</head>
+<body>
+<header>
+  <div class="hwrap"><div class="brand">
+    <a class="backlink" href="/">← Chart</a>
+    <div><div class="logo">STAR <span>TRADING CHARTS</span></div><div class="sub">📊 Swing Volume Pro</div></div>
+  </div></div>
+  <div class="pricebar">
+    <div class="pricelabel" id="priceLabel">🥇 GOLD (XAUUSD) Live Price</div>
+    <div data-symbol-selector></div>
+    <div class="price" id="price">Loading…</div>
+    <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
+  </div>
+  <div class="sigwrap"><a class="socialbtn sig" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a></div>
+</header>
+<main><div class="wrap">
+<h1 style="font-size:clamp(24px,5vw,36px);margin:14px 0 2px;line-height:1.15">📊 Star Swing Volume <span style="color:var(--gold)">Pro</span></h1>
+<p class="lead">Confirmed swing highs/lows + volume profile (POC &amp; high-volume zones) + EMA 50/200 trend filter. A BUY/SELL only appears when price <b>retests</b> a swing level that sits inside a high-volume zone, in the direction of the trend, and a confirmation candle closes back the right way. Otherwise it honestly says <b>NO TRADE</b>.</p>
+
+<div class="controls">
+<div class="seg" id="tfSeg" role="group" aria-label="Timeframe">
+<button type="button" data-tf="5m">5m</button>
+<button type="button" data-tf="15m" class="active">15m</button>
+<button type="button" data-tf="1h">1h</button>
+</div>
+<button type="button" id="refreshBtn">↻ Refresh</button>
+<div class="updated"><span class="dot"></span><span id="updatedLine">Loading live data…</span></div>
+</div>
+
+<div class="svgrid">
+<section class="card">
+<h2 id="chartTitle">Gold (XAUUSD) — 15m</h2>
+<div class="muted" id="priceLine">Price: —</div>
+<canvas id="chart" aria-label="Live candlestick chart with confirmed swing markers, POC and high-volume zones"></canvas>
+<div class="legend">
+<span class="poc"><i></i>POC (highest volume)</span>
+<span class="buy"><i></i>HVN buy zone (below price)</span>
+<span class="sell"><i></i>HVN sell zone (above price)</span>
+<span class="ema50"><i></i>EMA 50</span>
+<span class="ema200"><i></i>EMA 200</span>
+<span>▼ SH / ▲ SL = swing confirmed here (pivot was 5 candles earlier)</span>
+</div>
+<p class="hint" id="profileLine">Volume profile: last 120 closed candles, 20 bins by typical price.</p>
+</section>
+
+<section>
+<div class="signal none" id="signalCard">
+<div class="tag">SWING VOLUME PRO SIGNAL</div>
+<div class="big" id="signalBig">…</div>
+<div class="why" id="signalWhy">Checking trend, swing + HVN confluence, retest and confirmation…</div>
+<div class="levels">
+<div class="lv entry"><div class="k">ENTRY</div><div class="v" id="lvEntry">—</div></div>
+<div class="lv sl"><div class="k">STOP LOSS</div><div class="v" id="lvSL">—</div></div>
+<div class="lv tp"><div class="k">TARGET 1:2</div><div class="v" id="lvTP">—</div></div>
+</div>
+<ul class="check" id="checklist"></ul>
+<div class="muted" id="trendLine" style="margin-top:10px;text-align:left"></div>
+</div>
+</section>
+</div>
+
+<section class="card" style="margin-top:16px">
+<h2>📋 Dashboard — backtest on the loaded candles</h2>
+<div class="muted" id="statsNote">Running the same rules candle-by-candle over the loaded history…</div>
+<div class="stats">
+<div class="stat"><div class="k">Signals</div><div class="v" id="stSignals">—</div></div>
+<div class="stat"><div class="k">Wins</div><div class="v green" id="stWins">—</div></div>
+<div class="stat"><div class="k">Losses</div><div class="v red" id="stLosses">—</div></div>
+<div class="stat"><div class="k">Win Rate</div><div class="v gold" id="stWinrate">—</div></div>
+<div class="stat"><div class="k">Net R</div><div class="v" id="stNetR">—</div></div>
+</div>
+<p class="hint">Honest rules: each signal is taken at the <b>next candle open</b>, one trade at a time, the same swing is never counted twice, and if one candle touches both stop loss and target it is counted as a <b>loss (SL first)</b>. Unfinished trades are excluded. Spread, fees and slippage are <b>not</b> included, the sample is only the loaded candles, and past results do not guarantee future results.</p>
+</section>
+
+<div class="warnbox"><strong>⚠️ Disclaimer:</strong> Educational tool only — not financial advice and not a guaranteed signal service. Prices and volume use the selected symbol's free exchange feed (Gold = gold-backed PAXG on Binance); this is exchange volume for that pair, <b>not your broker's tick volume</b>, and prices can differ slightly from your broker. No setup wins every time. Always use a stop loss, risk only a small part of your account (for example 1%), avoid red-folder news, and make your own final decision.</div>
+
+<h2>How the signal works</h2>
+<div class="how">
+<div class="card"><b>1. EMA 50/200 Trend Filter</b><p>Buys only when EMA 50 is above EMA 200, sells only when it is below. Counter-trend retests are ignored, however clean they look.</p></div>
+<div class="card"><b>2. Confirmed Swing + HVN Zone</b><p>A swing pivot (5 candles each side) is only known 5 candles later — markers sit at confirmation, never back-dated. The swing level must sit inside a high-volume zone (bins with ≥70% of POC volume), so real trading happened there.</p></div>
+<div class="card"><b>3. Retest</b><p>Price must first move away from the level, then come back and touch the zone within the last 4 closed candles without closing through it. Chasing price far from the zone is not a trade.</p></div>
+<div class="card"><b>4. Confirmation + 1:2 Plan</b><p>The latest closed candle must reject the zone (close back beyond the zone middle, strong close in trend direction). Entry is that close, stop loss beyond the retest extreme, target fixed at 1:2. If the stop is too tight or too wide versus ATR, it stays NO TRADE.</p></div>
+</div>
+
+<h2>Related tools</h2>
+<div class="related">
+<a href="/ict-smc-signals/">🎯 ICT/SMC Signals</a>
+<a href="/volume-footprint/">👣 Volume Footprint</a>
+<a href="/gold-order-flow/">🔥 Order Flow</a>
+<a href="/smc-ict-setup-engine/">🧠 SMC/ICT Setup Engine</a>
+<a href="/gold-risk-calculator/">🧮 Risk Calculator</a>
+<a href="/lessons/">🎓 ICT/SMC Lessons</a>
+</div>
+</div></main>
+<footer>
+  <p class="warn">⚠️ Risk warning: trading carries a risk of loss. Educational analysis only, not financial advice, profit never guaranteed.</p>
+  <p>© 2026 Star Trading Charts. <a href="/about/" style="color:#f6d58a">About</a> · <a href="/privacy/" style="color:#f6d58a">Privacy</a> · <a href="/terms/" style="color:#f6d58a">Terms</a> · <a href="/risk-disclaimer/" style="color:#f6d58a">Risk Disclaimer</a></p>
+</footer>
+
+<script src="/assets/symbol.js?v=20261228a"></script>
+<script>
+"use strict";
+/* ===== Star Swing Volume Pro logic (pure functions, unit-tested) =====
+   Rules (original):
+   - Pivot length 5: a swing at candle i is only CONFIRMED at i+5.
+     Markers and signals never use a swing before its confirmation.
+   - Volume profile: last 120 closed candles, 20 bins, each candle's
+     actual exchange volume assigned to the bin of its typical price
+     (H+L+C)/3. POC = highest-volume bin centre. HVN zones = merged
+     contiguous bins with volume >= 70% of POC volume.
+   - Trend filter: EMA50 vs EMA200.
+   - Signal: trend + confirmed swing level inside an HVN zone +
+     price moved away, retested the zone in the last 4 closed
+     candles, and the latest closed candle confirms rejection.
+     Entry = confirmation close, SL beyond retest extreme (+0.15 ATR),
+     TP = 1:2. SL distance must be 0.25–2.5 ATR.
+   - Backtest: same rules at each historical candle using only data
+     up to that candle, entry at next candle open, one trade at a
+     time, same swing never counted twice, SL-first when a candle
+     touches both SL and TP. */
+/*LOGIC-START*/
+var SV_PIVOT=5, SV_PROFILE_N=120, SV_BINS=20, SV_HVN_RATIO=0.7;
+function svEma(c,n){var out=new Array(c.length).fill(null);if(c.length<n)return out;
+ var k=2/(n+1),s=0,i;for(i=0;i<n;i++)s+=c[i].c;var e=s/n;out[n-1]=e;
+ for(i=n;i<c.length;i++){e=c[i].c*k+e*(1-k);out[i]=e;}return out;}
+function svAtr(c,n){var out=new Array(c.length).fill(null),s=0;
+ for(var i=1;i<c.length;i++){var tr=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));
+  s+=tr;if(i>n){var j=i-n;var ptr=Math.max(c[j].h-c[j].l,Math.abs(c[j].h-c[j-1].c),Math.abs(c[j].l-c[j-1].c));s-=ptr;}
+  if(i>=n)out[i]=s/n;}return out;}
+function svSwings(c){var H=[],L=[],p=SV_PIVOT;
+ for(var i=p;i<c.length-p;i++){var isH=true,isL=true;
+  for(var j=1;j<=p;j++){
+   if(!(c[i].h>c[i-j].h&&c[i].h>=c[i+j].h))isH=false;
+   if(!(c[i].l<c[i-j].l&&c[i].l<=c[i+j].l))isL=false;}
+  if(isH)H.push({i:i,confirm:i+p,p:c[i].h});
+  if(isL)L.push({i:i,confirm:i+p,p:c[i].l});}
+ return{H:H,L:L};}
+function svProfile(c,endIdx){var start=Math.max(0,endIdx-SV_PROFILE_N+1);
+ var lo=Infinity,hi=-Infinity,i;
+ for(i=start;i<=endIdx;i++){if(c[i].l<lo)lo=c[i].l;if(c[i].h>hi)hi=c[i].h;}
+ if(!(hi>lo))return null;
+ var binH=(hi-lo)/SV_BINS,bins=[];
+ for(i=0;i<SV_BINS;i++)bins.push({lo:lo+i*binH,hi:lo+(i+1)*binH,vol:0});
+ for(i=start;i<=endIdx;i++){var tp=(c[i].h+c[i].l+c[i].c)/3;
+  var b=Math.min(SV_BINS-1,Math.max(0,Math.floor((tp-lo)/binH)));
+  bins[b].vol+=c[i].v||0;}
+ var pocBin=0;for(i=1;i<SV_BINS;i++)if(bins[i].vol>bins[pocBin].vol)pocBin=i;
+ var poc=(bins[pocBin].lo+bins[pocBin].hi)/2,pocVol=bins[pocBin].vol;
+ var zones=[],cur=null;
+ for(i=0;i<SV_BINS;i++){var hvn=pocVol>0&&bins[i].vol>=SV_HVN_RATIO*pocVol;
+  if(hvn){if(!cur)cur={lo:bins[i].lo,hi:bins[i].hi,vol:0,bins:0};
+   cur.hi=bins[i].hi;cur.vol+=bins[i].vol;cur.bins++;}
+  else if(cur){zones.push(cur);cur=null;}}
+ if(cur)zones.push(cur);
+ return{start:start,end:endIdx,lo:lo,hi:hi,binH:binH,bins:bins,poc:poc,pocBin:pocBin,pocVol:pocVol,zones:zones};}
+function svPrepare(c){return{ema50:svEma(c,50),ema200:svEma(c,200),atr:svAtr(c,14),swings:svSwings(c)};}
+function svSide(c,prep,idx,dir,dec){
+ /* dir: 1 buy (support retest), -1 sell (resistance retest) */
+ var price=c[idx].c,A=prep.atr[idx]||0;
+ var e50=prep.ema50[idx],e200=prep.ema200[idx];
+ var trendOk=e50!=null&&e200!=null&&(dir>0?e50>e200:e50<e200);
+ var prof=svProfile(c,idx);
+ var pool=dir>0?prep.swings.L:prep.swings.H;
+ var cands=[];
+ if(prof&&A>0){
+  pool.forEach(function(sw){
+   if(sw.confirm>idx||sw.i<idx-90)return;
+   /* level must not have been closed through since confirmation */
+   for(var i=sw.confirm;i<=idx;i++){
+    if(dir>0&&c[i].c<sw.p-0.25*A)return;
+    if(dir<0&&c[i].c>sw.p+0.25*A)return;}
+   prof.zones.forEach(function(z){
+    if(sw.p<z.lo-0.2*A||sw.p>z.hi+0.2*A)return; /* swing inside/near HVN */
+    if(dir>0&&(z.lo>=price||z.hi>price+0.5*A))return; /* buy zone at/below price */
+    if(dir<0&&(z.hi<=price||z.lo<price-0.5*A))return; /* sell zone at/above price */
+    var dist=dir>0?Math.max(0,price-z.hi):Math.max(0,z.lo-price);
+    if(dist>1.5*A)return; /* retest must be near, not far away */
+    /* price must have moved away from the level before retesting */
+    var away=false;
+    for(var j=sw.i+1;j<=idx-4;j++){
+     if(dir>0&&c[j].h>=sw.p+0.8*A)away=true;
+     if(dir<0&&c[j].l<=sw.p-0.8*A)away=true;}
+    if(!away)return;
+    cands.push({swing:sw,zone:z,dist:dist});});});
+  cands.sort(function(a,b){return a.dist-b.dist||b.swing.i-a.swing.i;});
+ }
+ function evaluate(cand){
+  var z=cand.zone,mid=(z.lo+z.hi)/2,touch=null;
+  for(var i=Math.max(0,idx-3);i<=idx;i++){
+   var hit=dir>0?(c[i].l<=z.hi+0.1*A&&c[i].l>=z.lo-0.6*A)
+                :(c[i].h>=z.lo-0.1*A&&c[i].h<=z.hi+0.6*A);
+   var through=dir>0?c[i].c<z.lo-0.25*A:c[i].c>z.hi+0.25*A;
+   if(through)return{touch:null,broken:true};
+   if(hit&&!touch)touch={i:i,extreme:dir>0?c[i].l:c[i].h};
+   if(hit&&touch)touch.extreme=dir>0?Math.min(touch.extreme,c[i].l):Math.max(touch.extreme,c[i].h);}
+  var last=c[idx],range=last.h-last.l||1e-12;
+  var confirm=!!touch&&(dir>0
+   ?(last.c>last.o&&last.c>=mid&&(last.c-last.l)/range>=0.6)
+   :(last.c<last.o&&last.c<=mid&&(last.h-last.c)/range>=0.6));
+  var entry=last.c;
+  var sl=touch?(dir>0?Math.min(touch.extreme,cand.swing.p)-0.15*A
+                     :Math.max(touch.extreme,cand.swing.p)+0.15*A):null;
+  var risk=sl==null?null:Math.abs(entry-sl);
+  var riskOk=risk!=null&&A>0&&risk>=0.25*A&&risk<=2.5*A;
+  var tp=risk==null?null:(dir>0?entry+2*risk:entry-2*risk);
+  return{touch:touch,confirm:confirm,entry:entry,sl:sl,tp:tp,risk:risk,riskOk:riskOk,mid:mid};}
+ var best=null,bestEv=null;
+ for(var ci=0;ci<cands.length;ci++){var ev=evaluate(cands[ci]);
+  if(!best){best=cands[ci];bestEv=ev;}
+  if(ev.touch&&ev.confirm&&ev.riskOk){best=cands[ci];bestEv=ev;break;}}
+ var f=function(v){return v==null||isNaN(v)?"—":Number(v).toFixed(dec);};
+ var checks=[
+  {ok:trendOk,label:"EMA 50/200 Trend Filter",
+   detail:e50==null||e200==null?"Not enough candles for EMA 200 yet"
+    :("EMA50 "+f(e50)+" "+(e50>e200?"above":"below")+" EMA200 "+f(e200)+"; "+(dir>0?"buys need EMA50 above":"sells need EMA50 below"))},
+  {ok:!!best,label:"Confirmed Swing + HVN Zone",
+   detail:best?((dir>0?"Swing low ":"Swing high ")+f(best.swing.p)+" inside HVN zone "+f(best.zone.lo)+" – "+f(best.zone.hi))
+    :"No confirmed swing level inside a nearby high-volume zone"},
+  {ok:!!(bestEv&&bestEv.touch),label:"Zone Retest (last 4 candles)",
+   detail:bestEv&&bestEv.touch?("Price retested the zone, extreme "+f(bestEv.touch.extreme))
+    :"Price has not retested the zone in the last 4 closed candles"},
+  {ok:!!(bestEv&&bestEv.confirm),label:"Confirmation Candle",
+   detail:bestEv&&bestEv.confirm?("Latest closed candle rejected the zone and closed at "+f(price))
+    :"Latest closed candle has not confirmed rejection of the zone"},
+  {ok:!!(bestEv&&bestEv.riskOk),label:"Risk Size (SL vs ATR)",
+   detail:bestEv&&bestEv.risk!=null?("SL distance "+f(bestEv.risk)+" vs ATR "+f(A)+" (allowed 0.25–2.5× ATR)")
+    :"No valid stop-loss distance yet"}];
+ var score=checks.filter(function(ch){return ch.ok;}).length;
+ return{dir:dir,trendOk:trendOk,profile:prof,cand:best,ev:bestEv,checks:checks,score:score,
+  full:score===checks.length};}
+function svAnalyze(c,dec){
+ /* c = closed candles only */
+ if(c.length<220)return{status:"NO TRADE",reason:"Not enough closed candles yet (need 220+ for EMA 200).",
+  checks:[],price:c.length?c[c.length-1].c:null};
+ var prep=svPrepare(c),idx=c.length-1,price=c[idx].c;
+ var buy=svSide(c,prep,idx,1,dec),sell=svSide(c,prep,idx,-1,dec);
+ var best=buy.score>sell.score?buy:(sell.score>buy.score?sell:(buy.trendOk?buy:sell));
+ var status=best.full?(best.dir>0?"BUY":"SELL"):"NO TRADE";
+ var f=function(v){return v==null||isNaN(v)?"—":Number(v).toFixed(dec);};
+ return{status:status,dir:best.dir,price:price,prep:prep,idx:idx,
+  ema50:prep.ema50[idx],ema200:prep.ema200[idx],atr:prep.atr[idx],
+  profile:best.profile,cand:best.cand,checks:best.checks,score:best.score,
+  entry:best.full?best.ev.entry:null,sl:best.full?best.ev.sl:null,tp:best.full?best.ev.tp:null,
+  swingKey:best.cand?best.dir+":"+best.cand.swing.i:null,
+  reason:best.full
+   ?((best.dir>0?"Buy":"Sell")+" retest confirmed at HVN zone "+f(best.cand.zone.lo)+" – "+f(best.cand.zone.hi)
+     +" with the EMA trend. Entry is the confirmation close; the next candle open may differ slightly.")
+   :("Setup incomplete ("+best.score+"/5 conditions). No confirmed retest = no trade. Wait for the checklist to complete.")};}
+function svBacktest(c,dec){
+ /* Same rules candle-by-candle, data up to that candle only.
+    Entry next candle open, one trade at a time, same swing never
+    counted twice, SL-first if both levels are touched in a candle. */
+ var prep=svPrepare(c),wins=0,losses=0,open=0,skipped=0,used={};
+ var i=220;
+ while(i<c.length-1){
+  var buy=svSide(c,prep,i,1,dec),sell=svSide(c,prep,i,-1,dec);
+  var side=buy.full?buy:(sell.full?sell:null);
+  if(!side){i++;continue;}
+  var key=side.dir+":"+side.cand.swing.i;
+  if(used[key]){i++;continue;}
+  used[key]=true;
+  var entry=c[i+1].o,sl=side.ev.sl;
+  if(side.dir>0?entry<=sl:entry>=sl){skipped++;i++;continue;}
+  var risk=Math.abs(entry-sl),tp=side.dir>0?entry+2*risk:entry-2*risk;
+  var exit=-1,result=null;
+  for(var j=i+1;j<c.length;j++){
+   var hitSL=side.dir>0?c[j].l<=sl:c[j].h>=sl;
+   var hitTP=side.dir>0?c[j].h>=tp:c[j].l<=tp;
+   if(hitSL){result="loss";exit=j;break;} /* SL first, even if TP also touched */
+   if(hitTP){result="win";exit=j;break;}}
+  if(!result){open++;break;}
+  if(result==="win")wins++;else losses++;
+  i=exit+1;}
+ var signals=wins+losses;
+ return{signals:signals,wins:wins,losses:losses,open:open,skipped:skipped,
+  winrate:signals?wins/signals*100:null,netR:2*wins-losses,candles:c.length};}
+/*LOGIC-END*/
+</script>
+
+<script>
+"use strict";
+/* ===== Live data + dashboard ===== */
+var API_HOSTS=["https://data-api.binance.vision","https://api.binance.com"];
+var _saved=(window.STZ?STZ.get():{feed:"PAXGUSDT",label:"Gold (XAUUSD)",dec:2,icon:"🥇"});
+var state={sym:_saved.feed,label:_saved.label,dec:_saved.dec,icon:_saved.icon||"",
+ tf:"15m",candles:[],closed:[],res:null,stats:null,loading:false};
+function api(path,i){i=i||0;return fetch(API_HOSTS[i]+path).then(function(r){
+ if(!r.ok)throw new Error(r.status);return r.json();})
+ .catch(function(e){if(i+1<API_HOSTS.length)return api(path,i+1);throw e;});}
+function fmt(v){return v==null||isNaN(v)?"—":Number(v).toLocaleString("en-US",
+ {minimumFractionDigits:state.dec,maximumFractionDigits:state.dec});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(ch){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function load(){
+ if(state.loading)return;state.loading=true;
+ api("/api/v3/klines?symbol="+state.sym+"&interval="+state.tf+"&limit=1000").then(function(rows){
+  state.candles=rows.map(function(r){return{t:r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]};});
+  state.closed=state.candles.slice(0,-1); /* analysis on closed candles only */
+  state.res=svAnalyze(state.closed,state.dec);
+  state.stats=svBacktest(state.closed,state.dec);
+  render();
+  document.getElementById("updatedLine").textContent="Live • Updated "+
+   new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT • refreshes every 30s";
+  document.getElementById("updated").textContent="• auto-refresh 30s";
+ }).catch(function(){
+  document.getElementById("updatedLine").innerHTML='<span class="err">Live feed unavailable right now — retrying…</span>';
+ }).then(function(){state.loading=false;});
+}
+function render(){
+ var r=state.res;if(!r)return;
+ var live=state.candles.length?state.candles[state.candles.length-1].c:r.price;
+ document.getElementById("priceLabel").textContent=(state.icon?state.icon+" ":"")+
+  state.label.toUpperCase()+" Live Price";
+ document.getElementById("price").textContent=fmt(live);
+ document.getElementById("chartTitle").textContent=state.label+" — "+state.tf;
+ var prof=r.profile;
+ document.getElementById("priceLine").textContent="Live price: "+fmt(live)+
+  "  •  Last closed: "+fmt(r.price)+(prof?"  •  POC: "+fmt(prof.poc):"")+
+  (r.atr?"  •  ATR(14): "+fmt(r.atr):"");
+ document.getElementById("profileLine").textContent=prof?
+  ("Volume profile: last "+(prof.end-prof.start+1)+" closed candles, 20 bins by typical price • POC "+
+   fmt(prof.poc)+" • "+prof.zones.length+" HVN zone(s) (≥70% of POC volume). Teal = below price (potential support), red = above price (potential resistance).")
+  :"Volume profile unavailable yet.";
+ var card=document.getElementById("signalCard");
+ card.className="signal "+(r.status==="BUY"?"buy":r.status==="SELL"?"sell":"none");
+ document.getElementById("signalBig").textContent=
+  r.status==="BUY"?"🟢 BUY":r.status==="SELL"?"🔴 SELL":"⚪ NO TRADE";
+ document.getElementById("signalWhy").textContent=r.reason;
+ document.getElementById("lvEntry").textContent=fmt(r.entry);
+ document.getElementById("lvSL").textContent=fmt(r.sl);
+ document.getElementById("lvTP").textContent=fmt(r.tp);
+ document.getElementById("checklist").innerHTML=(r.checks||[]).map(function(ch){
+  return '<li class="'+(ch.ok?"ok":"bad")+'"><span class="ic">'+(ch.ok?"✓":"✕")+
+   '</span><span><b>'+esc(ch.label)+'</b><small>'+esc(ch.detail)+'</small></span></li>';}).join("");
+ document.getElementById("trendLine").textContent=(r.ema50!=null&&r.ema200!=null)?
+  ("Trend: EMA50 "+fmt(r.ema50)+(r.ema50>r.ema200?" above ":" below ")+"EMA200 "+fmt(r.ema200)+
+   " → "+(r.ema50>r.ema200?"uptrend, only buy retests":"downtrend, only sell retests")+".")
+  :"Trend: waiting for enough candles for EMA 200.";
+ var s=state.stats;
+ if(s){
+  document.getElementById("stSignals").textContent=s.signals;
+  document.getElementById("stWins").textContent=s.wins;
+  document.getElementById("stLosses").textContent=s.losses;
+  document.getElementById("stWinrate").textContent=s.winrate==null?"—":s.winrate.toFixed(1)+"%";
+  document.getElementById("stNetR").textContent=(s.netR>0?"+":"")+s.netR+"R";
+  document.getElementById("statsNote").textContent=
+   state.label+" "+state.tf+" • "+s.candles+" closed candles loaded • "+
+   s.signals+" completed signal(s)"+(s.open?", "+s.open+" still open (excluded)":"")+
+   (s.skipped?", "+s.skipped+" skipped (next open already beyond SL)":"")+
+   (s.signals<10?". Small sample — treat the win rate as a rough check, not proof.":".");
+ }
+ draw();
+}
+function draw(){
+ var cv=document.getElementById("chart"),dpr=window.devicePixelRatio||1;
+ var W=cv.clientWidth,H=cv.clientHeight;if(!W||!state.candles.length)return;
+ cv.width=W*dpr;cv.height=H*dpr;
+ var x=cv.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ var all=state.candles,visN=Math.min(110,all.length),start=all.length-visN;
+ var c=all.slice(start),r=state.res;
+ var padR=76,padT=16,padB=26,cw=W-padR,ch=H-padT-padB;
+ var hi=-Infinity,lo=Infinity;
+ c.forEach(function(k){hi=Math.max(hi,k.h);lo=Math.min(lo,k.l);});
+ if(r){[r.tp,r.sl,r.entry,r.profile&&r.profile.poc].forEach(function(v){
+  if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}});}
+ var m=(hi-lo)*0.07||1;hi+=m;lo-=m;
+ function Y(p){return padT+(hi-p)/(hi-lo)*ch;}
+ function X(globalIdx){return (globalIdx-start+0.5)*(cw/c.length);}
+ var step=cw/c.length,bw=Math.max(2,step*0.62);
+ var live=all[all.length-1].c;
+ /* HVN zone boxes */
+ if(r&&r.profile){r.profile.zones.forEach(function(z){
+  var buyZone=(z.lo+z.hi)/2<=live;
+  x.fillStyle=buyZone?"rgba(20,184,166,.15)":"rgba(234,57,67,.15)";
+  x.strokeStyle=buyZone?"rgba(20,184,166,.55)":"rgba(234,57,67,.55)";
+  var y1=Y(z.hi),y2=Y(z.lo);
+  x.fillRect(0,y1,cw,Math.max(2,y2-y1));x.lineWidth=1;x.strokeRect(0,y1,cw,Math.max(2,y2-y1));});
+  /* volume profile bars (right side) */
+  var maxV=r.profile.pocVol||1;
+  r.profile.bins.forEach(function(b,i){
+   var w=(b.vol/maxV)*Math.min(58,cw*0.16);
+   x.fillStyle=i===r.profile.pocBin?"rgba(255,214,10,.55)":"rgba(232,182,76,.28)";
+   var y1=Y(b.hi),y2=Y(b.lo);
+   x.fillRect(cw-w,y1,w,Math.max(1,y2-y1-1));});}
+ /* grid + price labels */
+ x.strokeStyle="rgba(120,150,190,.14)";x.fillStyle="#8fa9c4";x.font="11px system-ui";x.lineWidth=1;
+ for(var g=0;g<=4;g++){var p=lo+(hi-lo)*g/4,y=Y(p);
+  x.beginPath();x.moveTo(0,y);x.lineTo(cw,y);x.stroke();x.fillText(fmt(p),cw+8,y+4);}
+ /* time labels (PKT) */
+ x.fillStyle="#8fa9c4";x.font="10px system-ui";
+ for(var t=0;t<c.length;t+=Math.ceil(c.length/5)){
+  var lab=new Date(c[t].t).toLocaleTimeString("en-GB",
+   {timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit"});
+  x.fillText(lab,Math.min(cw-34,Math.max(0,t*step)),H-8);}
+ function hline(p,color,dash,label){if(p==null)return;
+  x.strokeStyle=color;x.setLineDash(dash||[]);x.lineWidth=1.4;
+  x.beginPath();x.moveTo(0,Y(p));x.lineTo(cw,Y(p));x.stroke();x.setLineDash([]);
+  if(label){x.fillStyle=color;x.font="bold 11px system-ui";x.fillText(label,cw+8,Y(p)-5);}}
+ if(r&&r.profile)hline(r.profile.poc,"#ffd60a",[7,5],"POC");
+ if(r){hline(r.entry,"#f6d58a",[],"ENTRY");hline(r.sl,"#ff5c5c",[],"SL");
+  hline(r.tp,"#00c896",[],"TP 1:2");}
+ /* EMA lines */
+ function emaLine(arr,color){if(!arr)return;x.strokeStyle=color;x.lineWidth=1.6;x.beginPath();
+  var started=false;
+  for(var i=0;i<c.length;i++){var v=arr[start+i];if(v==null)continue;
+   var px=i*step+step/2,py=Y(v);
+   if(!started){x.moveTo(px,py);started=true;}else x.lineTo(px,py);}
+  x.stroke();}
+ if(r&&r.prep){emaLine(r.prep.ema200,"#7fb3e8");emaLine(r.prep.ema50,"#e8b64c");}
+ /* candles (last one is still forming) */
+ c.forEach(function(k,i){var cx=i*step+step/2,up=k.c>=k.o,col=up?"#00c896":"#ff5c5c";
+  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+  x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
+  var y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));
+  x.fillRect(cx-bw/2,y1,bw,Math.max(1.5,y2-y1));});
+ /* confirmed swing markers: triangle at CONFIRMATION candle,
+    dashed connector back to the pivot candle */
+ if(r&&r.prep){
+  var marks=[];
+  r.prep.swings.H.forEach(function(sw){marks.push({sw:sw,high:true});});
+  r.prep.swings.L.forEach(function(sw){marks.push({sw:sw,high:false});});
+  marks=marks.filter(function(mk){return mk.sw.confirm>=start&&mk.sw.confirm<start+c.length;})
+             .sort(function(a,b){return a.sw.confirm-b.sw.confirm;}).slice(-16);
+  marks.forEach(function(mk){var sw=mk.sw,cx=X(sw.confirm),py=Y(sw.p);
+   var col=mk.high?"#ff5c5c":"#14b8a6";
+   if(sw.i>=start){x.strokeStyle=col;x.globalAlpha=.45;x.setLineDash([3,3]);x.lineWidth=1;
+    x.beginPath();x.moveTo(X(sw.i),py);x.lineTo(cx,py);x.stroke();
+    x.setLineDash([]);x.globalAlpha=1;
+    x.fillStyle=col;x.beginPath();x.arc(X(sw.i),py,2.4,0,Math.PI*2);x.fill();}
+   var ty=mk.high?py-13:py+13;
+   x.fillStyle=col;x.beginPath();
+   if(mk.high){x.moveTo(cx,py-4);x.lineTo(cx-6,ty-6);x.lineTo(cx+6,ty-6);}
+   else{x.moveTo(cx,py+4);x.lineTo(cx-6,ty+6);x.lineTo(cx+6,ty+6);}
+   x.closePath();x.fill();
+   x.font="bold 9px system-ui";x.textAlign="center";
+   x.fillText(mk.high?"SH":"SL",cx,mk.high?ty-9:ty+16);x.textAlign="left";});}
+ hline(live,"rgba(255,255,255,.55)",[2,3],"");
+}
+function seg(id,fn){var el=document.getElementById(id);
+ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  el.querySelectorAll("button").forEach(function(x){x.classList.remove("active");});
+  b.classList.add("active");fn(b);load();});}
+document.addEventListener("stz-symbol-change",function(e){var s=e.detail.symbol;
+ state.sym=s.feed;state.label=s.label;state.dec=s.dec;state.icon=s.icon||"";
+ state.candles=[];state.closed=[];state.res=null;state.stats=null;load();});
+seg("tfSeg",function(b){state.tf=b.dataset.tf;});
+document.getElementById("refreshBtn").addEventListener("click",load);
+function tickClock(){document.getElementById("clock").textContent="PKT "+
+ new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"});}
+tickClock();setInterval(tickClock,1000);
+window.addEventListener("resize",draw);
+load();setInterval(load,30000);
+</script>
+
+<script type="module">
+/* Version query lazmi hai taake purani cached auth.js guard ko na roke.
+   Dynamic import + fallback: guard hamesha chalega. */
+try {
+  const m = await import("/assets/auth.js?v=20261228a");
+  m.guardPage();
+} catch (e) {
+  location.replace("/login/?next=" + encodeURIComponent(location.pathname + location.search));
+}
+</script>
+<script type="module" src="/assets/track.js?v=20261228a"></script>
+<script src="/assets/starmenu.js?v=20261228a"></script>
+</body>
+</html>
