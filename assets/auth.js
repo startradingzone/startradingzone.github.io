@@ -9,12 +9,12 @@
 // notice dikhayega aur koi page lock nahi hoga.
 // ============================================================
 export const FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyCLPavHDHBTjSzFhwp3dRr_R82jN1KMy-s",
+  authDomain: "star-trading-zone.firebaseapp.com",
+  projectId: "star-trading-zone",
+  storageBucket: "star-trading-zone.firebasestorage.app",
+  messagingSenderId: "954230935119",
+  appId: "1:954230935119:web:5c2230f958c069de73e43a"
 };
 
 export const isConfigured = !Object.values(FIREBASE_CONFIG).some(
