@@ -97,11 +97,7 @@ footer a{margin:0 6px}
 <p class="lead">Liquidity Sweep + Market Structure Shift (MSS) + Fair Value Gap entry, filtered by Premium/Discount. The dashboard checks every condition live and only shows BUY or SELL when the full setup is present — otherwise it honestly says NO TRADE.</p>
 
 <div class="controls">
-<div class="seg" id="symSeg" role="group" aria-label="Symbol">
-<button data-sym="PAXGUSDT" data-label="Gold (XAUUSD)" data-dec="2" class="on">🥇 Gold</button>
-<button data-sym="BTCUSDT" data-label="Bitcoin (BTC)" data-dec="1">₿ BTC</button>
-<button data-sym="EURUSDT" data-label="EUR/USD" data-dec="5">€ EURUSD</button>
-</div>
+<div data-symbol-selector></div>
 <div class="seg" id="tfSeg" role="group" aria-label="Timeframe">
 <button data-tf="5m">5m</button>
 <button data-tf="15m" class="on">15m</button>
@@ -143,7 +139,7 @@ footer a{margin:0 6px}
 </section>
 </div>
 
-<div class="note"><strong>⚠️ Disclaimer:</strong> Educational tool only — not financial advice and not a guaranteed signal service. Gold price uses the free gold-backed PAXG market feed, which can differ slightly from your broker's XAUUSD price and may be delayed. No setup wins every time. Always use a stop loss, risk only a small part of your account (for example 1%), avoid red-folder news, and make your own final decision.</div>
+<div class="note"><strong>⚠️ Disclaimer:</strong> Educational tool only — not financial advice and not a guaranteed signal service. Prices use the selected symbol's free live market feed (Gold = gold-backed PAXG), which can differ slightly from your broker's price and may be delayed. No setup wins every time. Always use a stop loss, risk only a small part of your account (for example 1%), avoid red-folder news, and make your own final decision.</div>
 
 <h2>How the signal works</h2>
 <div class="how">
@@ -165,6 +161,7 @@ footer a{margin:0 6px}
 <p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
 </footer>
 
+<script src="/assets/symbol.js"></script>
 <script>
 "use strict";
 /* ===== ICT/SMC detection logic (pure functions, unit-tested) ===== */
@@ -230,7 +227,8 @@ function analyze(candles){
 
 /* ===== Live data + dashboard ===== */
 var API_HOSTS=["https://data-api.binance.vision","https://api.binance.com"];
-var state={sym:"PAXGUSDT",label:"Gold (XAUUSD)",dec:2,tf:"15m",candles:[],res:null};
+var _saved=(window.STZ?STZ.get():{feed:"PAXGUSDT",label:"Gold (XAUUSD)",dec:2});
+var state={sym:_saved.feed,label:_saved.label,dec:_saved.dec,tf:"15m",candles:[],res:null};
 function api(path,i){i=i||0;return fetch(API_HOSTS[i]+path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .catch(function(e){if(i+1<API_HOSTS.length)return api(path,i+1);throw e;});}
 function fmt(v){return v==null||isNaN(v)?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:state.dec,maximumFractionDigits:state.dec});}
@@ -291,7 +289,7 @@ function seg(id,fn){var el=document.getElementById(id);
  el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   el.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
   b.classList.add("on");fn(b);load();});}
-seg("symSeg",function(b){state.sym=b.dataset.sym;state.label=b.dataset.label;state.dec=+b.dataset.dec;});
+document.addEventListener("stz-symbol-change",function(e){var s=e.detail.symbol;state.sym=s.feed;state.label=s.label;state.dec=s.dec;state.candles=[];state.res=null;load();});
 seg("tfSeg",function(b){state.tf=b.dataset.tf;});
 window.addEventListener("resize",draw);
 load();setInterval(load,30000);
