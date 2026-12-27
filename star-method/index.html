@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Method — Gold Session Break + BTC POC Pullback | Star Trading Charts</title>
+<meta name="description" content="Star Method live dashboard: Gold Session Break (15m) aur BTC POC Pullback backtested rules, live BUY/SELL/NO TRADE checklist, entry, stop loss aur target. Educational only.">
+<link rel="canonical" href="https://startradingzone.github.io/star-method/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="Star Method — Gold + BTC Live Signals">
+<meta property="og:description" content="Apna backtested method: Gold Session Break aur BTC POC Pullback, live checklist ke saath.">
+<meta property="og:url" content="https://startradingzone.github.io/star-method/">
+<style>
+:root{--navy:#071426;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943;--grey:#8b98a9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55;padding-bottom:76px}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill.solid{background:var(--gold);color:#231a05}
+main{max-width:1100px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .g{color:var(--gold)}
+.lead{color:var(--mut);font-size:1.05rem;max-width:780px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem}
+.seg button.on{background:var(--gold);color:#231a05}
+.live{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.grid,.cards{grid-template-columns:1fr}.live{margin-left:0}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}.sub{color:var(--mut);font-size:.88rem}
+#chart{width:100%;height:420px;display:block}@media(max-width:560px){#chart{height:320px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:.82rem;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px}
+.signal{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.signal .tag{font-size:.78rem;letter-spacing:.18em;color:var(--mut);font-weight:700}
+.signal .big{font-size:clamp(2rem,6vw,3rem);font-weight:900;line-height:1.1;margin:6px 0}
+.signal.buy{border-color:rgba(22,199,132,.65);box-shadow:0 0 34px rgba(22,199,132,.25)}.signal.buy .big{color:var(--green)}
+.signal.sell{border-color:rgba(234,57,67,.65);box-shadow:0 0 34px rgba(234,57,67,.25)}.signal.sell .big{color:var(--red)}
+.signal.none .big{color:var(--grey)}
+.signal .why{color:var(--mut);font-size:.93rem;min-height:1.4em}
+.levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.lv{background:#081a2e;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.lv .k{font-size:.72rem;letter-spacing:.12em;color:var(--mut);font-weight:700}
+.lv .v{font-size:1.05rem;font-weight:800;margin-top:3px;word-break:break-all}
+.lv.entry .v{color:var(--gold2)}.lv.sl .v{color:var(--red)}.lv.tp .v{color:var(--green)}
+.check{list-style:none;margin:14px 0 0;padding:0;text-align:left}
+.check li{display:flex;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(8,26,46,.55);font-size:.94rem}
+.check .ic{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:rgba(139,152,169,.18);color:var(--grey)}
+.check li.ok .ic{background:rgba(22,199,132,.18);color:var(--green)}
+.check li.bad .ic{background:rgba(234,57,67,.16);color:var(--red)}
+.check small{display:block;color:var(--mut)}
+.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#d7e3ef}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.how b{color:var(--gold2)}.err{color:#ff9aa2}
+footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 6px}
+</style>
+<script>document.documentElement.style.visibility="hidden";
+setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
+<link rel="stylesheet" href="/assets/tool.css?v=20261227d">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="/">📈 Live Chart</a>
+<a class="pill" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a>
+<a class="pill" href="/lessons/">🎓 Lessons</a>
+<span class="pill" id="authUser" hidden></span>
+<button class="pill" id="logoutBtn" type="button" hidden style="cursor:pointer;font:inherit">Logout</button>
+</nav></div></header>
+
+<div id="authBanner" class="note" hidden style="max-width:1100px;margin:16px auto 0"></div>
+<main>
+<h1>⭐ Star <span class="g">Method</span></h1>
+<p class="lead">Apna original, backtested method — ICT/SMC copy nahi. <b>Gold par Session Break (15m)</b> aur <b>BTC par POC Pullback</b>. Har card sirf tab BUY/SELL dikhata hai jab saari shartein closed candle par poori hon — warna imaandari se NO TRADE.</p>
+
+<div class="controls">
+<div data-symbol-selector></div>
+<div class="seg" id="tfSeg" role="group" aria-label="Timeframe">
+<button data-tf="15m" class="on">15m</button>
+<button data-tf="1h">1h</button>
+</div>
+<div class="live"><span class="dot"></span><span id="updated">Loading live data…</span></div>
+</div>
+<p class="sub">Chart selected symbol ka hai. Gold card hamesha 15m par hai (1h par ye method backtest mein fail hua tha); timeframe BTC card aur chart ke liye hai. Method sirf Gold/BTC ke liye test hua hai — baaki symbols par signal nahi diya jata.</p>
+
+<div class="grid">
+<section class="card">
+<h2 id="chartTitle">Gold (XAUUSD) — 15m</h2>
+<div class="sub" id="priceLine">Price: —</div>
+<canvas id="chart" aria-label="Live candlestick chart with Star Method levels"></canvas>
+<div class="legend">
+<span><i style="border-top-color:#f59e0b"></i>EMA 50</span>
+<span><i style="border-top-color:#60a5fa"></i>EMA 200</span>
+<span><i style="border-top-color:#f6d58a"></i>Range / POC-VWAP48</span>
+<span><i style="border-top-color:#ea3943"></i>Stop Loss</span>
+<span><i style="border-top-color:#16c784"></i>Target</span>
+</div>
+</section>
+<section>
+<div class="signal none" id="selCard">
+<div class="tag" id="selTag">SELECTED SYMBOL</div>
+<div class="big" id="selBig">…</div>
+<div class="why" id="selWhy">Live data check ho raha hai…</div>
+<div class="levels">
+<div class="lv entry"><div class="k">ENTRY</div><div class="v" id="selEntry">—</div></div>
+<div class="lv sl"><div class="k">STOP LOSS</div><div class="v" id="selSL">—</div></div>
+<div class="lv tp"><div class="k">TARGET</div><div class="v" id="selTP">—</div></div>
+</div>
+<ul class="check" id="selCheck"></ul>
+</div>
+</section>
+</div>
+
+<div class="cards">
+<section class="signal none" id="goldCard">
+<div class="tag">🥇 GOLD — STAR SESSION BREAK • 15m</div>
+<div class="big" id="goldBig">…</div>
+<div class="why" id="goldWhy">Check ho raha hai…</div>
+<div class="levels">
+<div class="lv entry"><div class="k">ENTRY</div><div class="v" id="goldEntry">—</div></div>
+<div class="lv sl"><div class="k">STOP LOSS</div><div class="v" id="goldSL">—</div></div>
+<div class="lv tp"><div class="k">TARGET 1:2</div><div class="v" id="goldTP">—</div></div>
+</div>
+<ul class="check" id="goldCheck"></ul>
+<p class="sub" style="text-align:left">Backtest (~83 din, cost ke baad): 70 trades, 41.4% win, +11.4R, max drawdown −6.6R. Unseen test: 23 trades, 47.8% win, +8.16R. Past data hai, guarantee nahi.</p>
+</section>
+
+<section class="signal none" id="btcCard">
+<div class="tag" id="btcTag">₿ BTC — STAR POC PULLBACK • 15m</div>
+<div class="big" id="btcBig">…</div>
+<div class="why" id="btcWhy">Check ho raha hai…</div>
+<div class="levels">
+<div class="lv entry"><div class="k">ENTRY</div><div class="v" id="btcEntry">—</div></div>
+<div class="lv sl"><div class="k">STOP LOSS</div><div class="v" id="btcSL">—</div></div>
+<div class="lv tp"><div class="k" id="btcTpK">TARGET 1:1.5</div><div class="v" id="btcTP">—</div></div>
+</div>
+<ul class="check" id="btcCheck"></ul>
+<p class="sub" style="text-align:left">Backtest 15m (cost ke baad): 180 trades, 47.8% win, +20.6R, max drawdown −10.92R. 1h: 109 trades, +8.28R. Past data hai, guarantee nahi.</p>
+</section>
+</div>
+
+<div class="note"><strong>⚠️ Risk rules (method ka hissa hain):</strong> Har trade risk max 1%, din mein max 2 trades, lagataar 3 loss = us din band. Red-folder news (CPI, FOMC, NFP) se 30 minute pehle/baad no trade. Pehle demo par kam az kam 50 trades. Win rate 40–48% hai — aadhe se zyada trades loss ho sakte hain, paisa RR se banta hai. Educational tool only, financial advice nahi, profit ki koi guarantee nahi. Gold price free PAXG feed se hai, broker price se thoda farq ho sakta hai.</div>
+
+<h2>Method kaisay kaam karta hai</h2>
+<div class="how">
+<div class="card"><b>🥇 Gold Session Break</b><p>Sirf London/New York session (12:00–21:15 PKT), EMA50/200 trend ki direction mein pichli 40 candles ki range close se break ho aur volume average se zyada ho. SL 1.2×ATR, TP 1:2.</p></div>
+<div class="card"><b>₿ BTC POC Pullback</b><p>EMA trend mein price 48-candle volume-weighted POC/VWAP zone tak wapas aaye, wahan rejection candle bane aur RSI extreme na ho. SL 1.2×ATR, TP 15m par 1:1.5, 1h par 1:2.</p></div>
+<div class="card"><b>🚫 Jo fail hua, woh nahi lagaya</b><p>Gold EMA pullback, mean reversion aur squeeze unseen test mein fail hue, is liye page par nahi hain. Gold wala method BTC par aur BTC wala Gold par bhi fail hua — har card sirf apne symbol ke liye hai.</p></div>
+<div class="card"><b>🕯️ Repaint nahi</b><p>Signal sirf closed candle par banta hai, entry agli candle ke open ke qareeb. Live candle ke beech mein signal badal sakta hai, is liye page closed candle hi check karta hai.</p></div>
+</div>
+</main>
+
+<footer>
+<a href="/about/">About</a>·<a href="/contact/">Contact</a>·<a href="/privacy/">Privacy</a>·
+<a href="/terms/">Terms</a>·<a href="/risk-disclaimer/">Risk Disclaimer</a>
+<p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
+</footer>
+
+<script src="/assets/symbol.js"></script>
+<script>
+"use strict";
+/*LOGIC-START*/
+function emaSeries(vals,n){var k=2/(n+1),out=[],e=vals[0];
+ for(var i=0;i<vals.length;i++){e=i===0?vals[0]:vals[i]*k+e*(1-k);out.push(i>=n-1?e:null);}return out;}
+function atrSeries(c,n){var out=[],trs=[];
+ for(var i=0;i<c.length;i++){var tr=i===0?c[i].h-c[i].l:Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));
+  trs.push(tr);if(i>=n-1){var s=0;for(var j=i-n+1;j<=i;j++)s+=trs[j];out.push(s/n);}else out.push(null);}return out;}
+function rsiSeries(c,n){var out=new Array(c.length).fill(null),g=[],l=[];
+ for(var i=1;i<c.length;i++){var d=c[i].c-c[i-1].c;g.push(Math.max(d,0));l.push(Math.max(-d,0));
+  if(i>=n){var ag=0,al=0;for(var j=i-n;j<i;j++){ag+=g[j];al+=l[j];}ag/=n;al/=n;
+   out[i]=al===0?100:100-100/(1+ag/al);}}return out;}
+function vwap48(c,i){if(i<47)return null;var sv=0,sp=0;
+ for(var j=i-47;j<=i;j++){var tp=(c[j].h+c[j].l+c[j].c)/3;sp+=tp*c[j].v;sv+=c[j].v;}
+ return sv?sp/sv:c[i].c;}
+function prep(candles){var c=candles.slice(0,-1); /* closed candles only */
+ var closes=c.map(function(x){return x.c;});
+ return{c:c,i:c.length-1,ef:emaSeries(closes,50),es:emaSeries(closes,200),
+        atr:atrSeries(c,14),rsi:rsiSeries(c,14)};}
+function levels(dir,entry,atr,rr){var dist=1.2*atr;
+ return{entry:entry,sl:dir>0?entry-dist:entry+dist,tp:dir>0?entry+rr*dist:entry-rr*dist,risk:dist};}
+function analyzeGold(candles){
+ var p=prep(candles),c=p.c,i=p.i;
+ if(i<220||p.ef[i]==null||p.es[i]==null||p.atr[i]==null)
+  return{status:"NO TRADE",reason:"Data kam hai, thodi dair baad check karein.",checks:[],price:c.length?c[i].c:null};
+ var up=p.ef[i]>p.es[i],dir=up?1:-1,hr=new Date(c[i].t).getUTCHours();
+ var inSession=hr>=7&&hr<=16;
+ var prior=c.slice(i-40,i);
+ var rngHi=Math.max.apply(null,prior.map(function(x){return x.h;}));
+ var rngLo=Math.min.apply(null,prior.map(function(x){return x.l;}));
+ var volAvg=0;for(var j=i-20;j<i;j++)volAvg+=c[j].v;volAvg/=20;
+ var volOk=c[i].v>volAvg;
+ var broke=up?c[i].c>rngHi:c[i].c<rngLo;
+ var full=inSession&&volOk&&broke;
+ var lv=full?levels(dir,c[i].c,p.atr[i],2):{};
+ var checks=[
+  {ok:inSession,label:"London/New York session",detail:"Signal candle "+new Date(c[i].t).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit"})+" PKT — session 12:00–21:15 PKT"},
+  {ok:true,label:"EMA50/200 trend",detail:up?"EMA50 EMA200 se upar — sirf BUY dekha jayega":"EMA50 EMA200 se neeche — sirf SELL dekha jayega"},
+  {ok:broke,label:"40-candle range break (close)",detail:"Range "+rngLo+" – "+rngHi+", close "+c[i].c},
+  {ok:volOk,label:"Volume average se zyada",detail:"Volume "+Math.round(c[i].v)+" vs 20-candle average "+Math.round(volAvg)}];
+ return{status:full?(dir>0?"BUY":"SELL"):"NO TRADE",dir:dir,price:c[i].c,
+  entry:lv.entry,sl:lv.sl,tp:lv.tp,rr:2,rngHi:rngHi,rngLo:rngLo,
+  ef:p.ef,es:p.es,checks:checks,score:checks.filter(function(x){return x.ok;}).length,
+  reason:full?("Session break confirm ho gaya. Entry agli candle open ke qareeb, SL 1.2×ATR, TP 1:2.")
+             :(!inSession?"Session band hai — Gold method sirf 12:00–21:15 PKT chalta hai."
+                         :"Setup incomplete hai — range break aur volume dono chahiye. Wait karein.")};}
+function analyzeBTC(candles,tf){
+ var p=prep(candles),c=p.c,i=p.i,rr=tf==="1h"?2:1.5;
+ if(i<220||p.ef[i]==null||p.es[i]==null||p.atr[i]==null)
+  return{status:"NO TRADE",reason:"Data kam hai, thodi dair baad check karein.",checks:[],price:c.length?c[i].c:null,rr:rr};
+ var up=p.ef[i]>p.es[i],dir=up?1:-1,vw=vwap48(c,i),rsi=p.rsi[i];
+ var near=vw!=null&&Math.abs(c[i].c-vw)<0.5*p.atr[i];
+ var rejection=up?(c[i].l<vw&&c[i].c>c[i].o):(c[i].h>vw&&c[i].c<c[i].o);
+ var rsiOk=rsi!=null&&(up?(rsi>40&&rsi<65):(rsi>35&&rsi<60));
+ var full=near&&rejection&&rsiOk;
+ var lv=full?levels(dir,c[i].c,p.atr[i],rr):{};
+ var checks=[
+  {ok:true,label:"EMA50/200 trend",detail:up?"Uptrend — sirf BUY pullback":"Downtrend — sirf SELL pullback"},
+  {ok:near,label:"Price POC/VWAP48 zone ke qareeb",detail:"POC/VWAP "+(vw==null?"—":vw.toFixed(1))+", close "+c[i].c},
+  {ok:rejection,label:"Rejection candle",detail:up?"Zone se neeche wick, bullish close chahiye":"Zone se upar wick, bearish close chahiye"},
+  {ok:rsiOk,label:"RSI extreme nahi",detail:"RSI "+(rsi==null?"—":rsi.toFixed(1))+" — "+(up?"40–65 chahiye":"35–60 chahiye")}];
+ return{status:full?(dir>0?"BUY":"SELL"):"NO TRADE",dir:dir,price:c[i].c,
+  entry:lv.entry,sl:lv.sl,tp:lv.tp,rr:rr,vwap:vw,ef:p.ef,es:p.es,checks:checks,
+  score:checks.filter(function(x){return x.ok;}).length,
+  reason:full?("POC pullback rejection confirm. Entry agli candle open ke qareeb, SL 1.2×ATR.")
+             :"Setup incomplete hai — pullback, rejection aur RSI teeno chahiye. Wait karein."};}
+/*LOGIC-END*/
+
+var API_HOSTS=["https://data-api.binance.vision","https://api.binance.com"];
+var _saved=(window.STZ?STZ.get():{key:"XAUUSD",feed:"PAXGUSDT",label:"Gold (XAUUSD)",dec:2});
+var state={key:_saved.key,sym:_saved.feed,label:_saved.label,dec:_saved.dec,tf:"15m",
+           chartCandles:[],chartRes:null,gold:null,btc:null};
+function api(path,i){i=i||0;return fetch(API_HOSTS[i]+path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .catch(function(e){if(i+1<API_HOSTS.length)return api(path,i+1);throw e;});}
+function klines(sym,tf){return api("/api/v3/klines?symbol="+sym+"&interval="+tf+"&limit=320")
+ .then(function(rows){return rows.map(function(r){return{t:r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]};});});}
+function fmt(v,dec){return v==null||isNaN(v)?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function checkHtml(checks){return (checks||[]).map(function(ch){
+ return '<li class="'+(ch.ok?"ok":"bad")+'"><span class="ic">'+(ch.ok?"✓":"✕")+'</span><span><b>'+ch.label+'</b><small>'+ch.detail+'</small></span></li>';}).join("");}
+function paint(prefix,r,dec){
+ var card=document.getElementById(prefix+"Card");
+ card.className="signal "+(r.status==="BUY"?"buy":r.status==="SELL"?"sell":"none");
+ document.getElementById(prefix+"Big").textContent=r.status==="BUY"?"🟢 BUY":r.status==="SELL"?"🔴 SELL":"⚪ NO TRADE";
+ document.getElementById(prefix+"Why").textContent=r.reason;
+ document.getElementById(prefix+"Entry").textContent=fmt(r.entry,dec);
+ document.getElementById(prefix+"SL").textContent=fmt(r.sl,dec);
+ document.getElementById(prefix+"TP").textContent=fmt(r.tp,dec);
+ document.getElementById(prefix+"Check").innerHTML=checkHtml(r.checks);
+}
+function load(){
+ var jobs=[klines("PAXGUSDT","15m"),klines("BTCUSDT",state.tf)];
+ if(state.key!=="XAUUSD"&&state.key!=="BTCUSD")jobs.push(klines(state.sym,state.tf));
+ Promise.all(jobs).then(function(all){
+  state.gold=analyzeGold(all[0]);
+  state.btc=analyzeBTC(all[1],state.tf);
+  paint("gold",state.gold,2);paint("btc",state.btc,1);
+  document.getElementById("btcTag").textContent="₿ BTC — STAR POC PULLBACK • "+state.tf;
+  document.getElementById("btcTpK").textContent="TARGET 1:"+state.btc.rr;
+  if(state.key==="XAUUSD"){state.chartCandles=all[0];state.chartRes=state.gold;
+   document.getElementById("selTag").textContent="🥇 GOLD — SESSION BREAK • 15m";paint("sel",state.gold,2);}
+  else if(state.key==="BTCUSD"){state.chartCandles=all[1];state.chartRes=state.btc;
+   document.getElementById("selTag").textContent="₿ BTC — POC PULLBACK • "+state.tf;paint("sel",state.btc,1);}
+  else{state.chartCandles=all[2];
+   var p=prep(all[2]);state.chartRes={price:p.c[p.i].c,ef:p.ef,es:p.es,vwap:vwap48(p.c,p.i)};
+   paint("sel",{status:"NO TRADE",reason:"Star Method sirf Gold aur BTC par backtest hua hai — "+state.label+" par signal nahi diya jata. Gold ya BTC select karein.",checks:[]},state.dec);
+   document.getElementById("selTag").textContent=state.label.toUpperCase();}
+  document.getElementById("chartTitle").textContent=state.label+" — "+(state.key==="XAUUSD"?"15m":state.tf);
+  document.getElementById("priceLine").textContent="Price: "+fmt(state.chartRes.price,state.dec);
+  draw();
+  document.getElementById("updated").textContent="Live • Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT • refreshes every 30s";
+ }).catch(function(){
+  document.getElementById("updated").innerHTML='<span class="err">Live feed unavailable right now — retrying…</span>';});
+}
+function draw(){
+ var cv=document.getElementById("chart"),dpr=window.devicePixelRatio||1;
+ var W=cv.clientWidth,H=cv.clientHeight;if(!W||!state.chartCandles.length)return;
+ cv.width=W*dpr;cv.height=H*dpr;
+ var x=cv.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ var all=state.chartCandles.slice(0,-1),c=all.slice(-90),r=state.chartRes||{};
+ var off=all.length-c.length,padR=74,padT=14,padB=22,cw=W-padR,ch=H-padT-padB;
+ var hi=Math.max.apply(null,c.map(function(k){return k.h;})),lo=Math.min.apply(null,c.map(function(k){return k.l;}));
+ [r.tp,r.sl,r.rngHi,r.rngLo,r.vwap].forEach(function(v){if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}});
+ var m=(hi-lo)*0.06||1;hi+=m;lo-=m;
+ function Y(p){return padT+(hi-p)/(hi-lo)*ch;}
+ var step=cw/c.length,bw=Math.max(2,step*0.62);
+ x.strokeStyle="rgba(120,150,190,.14)";x.fillStyle="#8fa9c4";x.font="11px system-ui";x.lineWidth=1;
+ for(var g=0;g<=4;g++){var p=lo+(hi-lo)*g/4,y=Y(p);x.beginPath();x.moveTo(0,y);x.lineTo(cw,y);x.stroke();x.fillText(fmt(p,state.dec),cw+8,y+4);}
+ function hline(p,color,dash,label){if(p==null)return;x.strokeStyle=color;x.setLineDash(dash||[]);x.lineWidth=1.4;
+  x.beginPath();x.moveTo(0,Y(p));x.lineTo(cw,Y(p));x.stroke();x.setLineDash([]);
+  x.fillStyle=color;x.font="bold 11px system-ui";x.fillText(label,cw+8,Y(p)-4);}
+ hline(r.rngHi,"#f6d58a",[5,4],"RANGE");hline(r.rngLo,"#f6d58a",[5,4],"RANGE");
+ hline(r.vwap,"#f6d58a",[5,4],"POC");
+ hline(r.entry,"#f6d58a",[],"ENTRY");hline(r.sl,"#ea3943",[],"SL");hline(r.tp,"#16c784",[],"TP");
+ c.forEach(function(k,i){var cx=i*step+step/2,up=k.c>=k.o,col=up?"#16c784":"#ea3943";
+  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+  x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
+  var y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));
+  x.fillRect(cx-bw/2,y1,bw,Math.max(1.5,y2-y1));});
+ function emaLine(series,color){if(!series)return;x.strokeStyle=color;x.lineWidth=1.4;x.beginPath();var started=false;
+  c.forEach(function(k,i){var v=series[off+i];if(v==null)return;var cx=i*step+step/2;
+   if(!started){x.moveTo(cx,Y(v));started=true;}else x.lineTo(cx,Y(v));});x.stroke();}
+ emaLine(r.ef,"#f59e0b");emaLine(r.es,"#60a5fa");
+ hline(r.price,"rgba(255,255,255,.55)",[2,3],"");
+}
+document.addEventListener("stz-symbol-change",function(e){var s=e.detail.symbol;
+ state.key=s.key;state.sym=s.feed;state.label=s.label;state.dec=s.dec;load();});
+document.getElementById("tfSeg").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+ b.classList.add("on");state.tf=b.dataset.tf;load();});
+window.addEventListener("resize",draw);
+load();setInterval(load,30000);
+</script>
+<script type="module">
+try {
+  const m = await import("/assets/auth.js?v=20261227g");
+  m.guardPage({
+    bannerEl: document.getElementById("authBanner"),
+    userEl: document.getElementById("authUser"),
+    logoutBtn: document.getElementById("logoutBtn")
+  });
+} catch (e) {
+  location.replace("/login/?next=" + encodeURIComponent(location.pathname + location.search));
+}
+</script>
+<script type="module" src="/assets/track.js"></script>
+<script src="/assets/starmenu.js?v=20261228b"></script>
+</body>
+</html>
