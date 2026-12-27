@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT/SMC Signals — Liquidity Sweep + MSS + FVG | Star Trading Charts</title>
+<meta name="description" content="Free ICT/SMC signal dashboard for Gold XAUUSD: liquidity sweep, market structure shift, fair value gap, order block and premium/discount checklist with entry, stop loss and target. Educational only.">
+<link rel="canonical" href="https://startradingzone.github.io/ict-smc-signals/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Star Trading Charts">
+<meta property="og:title" content="ICT/SMC Signals — Liquidity Sweep + MSS + FVG">
+<meta property="og:description" content="Live ICT/SMC setup dashboard for Gold: sweep, MSS, FVG, premium/discount, entry, SL and target checklist.">
+<meta property="og:url" content="https://startradingzone.github.io/ict-smc-signals/">
+<style>
+:root{--navy:#071426;--navy2:#0a1d33;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943;--grey:#8b98a9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55}
+a{color:var(--gold2)}
+header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(6px)}
+.bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
+.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+main{max-width:1100px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
+h1 .g{color:var(--gold)}
+.lead{color:var(--mut);font-size:1.05rem;max-width:760px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem}
+.seg button.on{background:var(--gold);color:#231a05}
+.live{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.live{margin-left:0}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}
+.sub{color:var(--mut);font-size:.88rem}
+#chart{width:100%;height:420px;display:block}
+@media(max-width:560px){#chart{height:320px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:.82rem;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend .fvg i{border-top:10px solid rgba(22,199,132,.35)}
+.legend .liq i{border-top:2px dashed #7fb3e8}
+.signal{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));transition:all .4s}
+.signal .tag{font-size:.8rem;letter-spacing:.22em;color:var(--mut);font-weight:700}
+.signal .big{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:900;letter-spacing:.03em;line-height:1.1;margin:6px 0}
+.signal.buy{border-color:rgba(22,199,132,.65);box-shadow:0 0 34px rgba(22,199,132,.28)}
+.signal.buy .big{color:var(--green)}
+.signal.sell{border-color:rgba(234,57,67,.65);box-shadow:0 0 34px rgba(234,57,67,.28)}
+.signal.sell .big{color:var(--red)}
+.signal.none .big{color:var(--grey)}
+.signal .why{color:var(--mut);font-size:.93rem;min-height:1.4em}
+.levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.lv{background:#081a2e;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.lv .k{font-size:.72rem;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.lv .v{font-size:1.12rem;font-weight:800;margin-top:3px;word-break:break-all}
+.lv.entry .v{color:var(--gold2)}.lv.sl .v{color:var(--red)}.lv.tp .v{color:var(--green)}
+.check{list-style:none;margin:14px 0 0;padding:0;text-align:left}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(8,26,46,.55);font-size:.94rem}
+.check .ic{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:rgba(139,152,169,.18);color:var(--grey)}
+.check li.ok .ic{background:rgba(22,199,132,.18);color:var(--green)}
+.check li.bad .ic{background:rgba(234,57,67,.16);color:var(--red)}
+.check small{display:block;color:var(--mut)}
+.zonebar{margin-top:16px}
+.zb{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,rgba(22,199,132,.55) 0 50%,rgba(234,57,67,.55) 50% 100%);border:1px solid var(--line)}
+.zb .eq{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
+.zb .ptr{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--gold);transform:translate(-50%,-50%);transition:left .5s}
+.zlab{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem;margin-top:6px}
+.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#d7e3ef}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.how .card{padding:16px}.how b{color:var(--gold2)}
+.err{color:#ff9aa2}
+footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 6px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="https://startradingzone.github.io/">STAR <span>TRADING CHARTS</span></a>
+<nav class="pills">
+<a class="pill" href="https://startradingzone.github.io/">Live Charts</a>
+<a class="pill" href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT Setup Engine</a>
+<a class="pill" href="https://startradingzone.github.io/gold-order-flow/">Gold Order Flow</a>
+<span class="pill" id="authUser" hidden></span>
+<button class="pill" id="logoutBtn" type="button" hidden style="cursor:pointer;font:inherit">Logout</button>
+<a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
+</nav></div></header>
+
+<div id="authBanner" class="note" hidden style="max-width:1100px;margin:16px auto 0"></div>
+<main>
+<h1>🎯 ICT/SMC <span class="g">Signal System</span></h1>
+<p class="lead">Liquidity Sweep + Market Structure Shift (MSS) + Fair Value Gap entry, filtered by Premium/Discount. The dashboard checks every condition live and only shows BUY or SELL when the full setup is present — otherwise it honestly says NO TRADE.</p>
+
+<div class="controls">
+<div class="seg" id="symSeg" role="group" aria-label="Symbol">
+<button data-sym="PAXGUSDT" data-label="Gold (XAUUSD)" data-dec="2" class="on">🥇 Gold</button>
+<button data-sym="BTCUSDT" data-label="Bitcoin (BTC)" data-dec="1">₿ BTC</button>
+<button data-sym="EURUSDT" data-label="EUR/USD" data-dec="5">€ EURUSD</button>
+</div>
+<div class="seg" id="tfSeg" role="group" aria-label="Timeframe">
+<button data-tf="5m">5m</button>
+<button data-tf="15m" class="on">15m</button>
+<button data-tf="1h">1h</button>
+</div>
+<div class="live"><span class="dot"></span><span id="updated">Loading live data…</span></div>
+</div>
+
+<div class="grid">
+<section class="card">
+<h2 id="chartTitle">Gold (XAUUSD) — 15m</h2>
+<div class="sub" id="priceLine">Price: —</div>
+<canvas id="chart" aria-label="Live candlestick chart with ICT zones"></canvas>
+<div class="legend">
+<span class="fvg"><i></i>FVG entry zone</span>
+<span class="liq"><i></i>Liquidity (swing high/low)</span>
+<span><i style="border-top-color:#f6d58a"></i>Entry</span>
+<span><i style="border-top-color:#ea3943"></i>Stop Loss</span>
+<span><i style="border-top-color:#16c784"></i>Target (1:2)</span>
+</div>
+<div class="zonebar">
+<div class="zb"><div class="eq"></div><div class="ptr" id="zonePtr" style="left:50%"></div></div>
+<div class="zlab"><span>🟢 DISCOUNT (buy zone)</span><span id="zoneTxt">Equilibrium</span><span>PREMIUM (sell zone) 🔴</span></div>
+</div>
+</section>
+
+<section>
+<div class="signal none" id="signalCard">
+<div class="tag">ICT / SMC SIGNAL</div>
+<div class="big" id="signalBig">…</div>
+<div class="why" id="signalWhy">Checking sweep, MSS, FVG and zone…</div>
+<div class="levels">
+<div class="lv entry"><div class="k">ENTRY ZONE</div><div class="v" id="lvEntry">—</div></div>
+<div class="lv sl"><div class="k">STOP LOSS</div><div class="v" id="lvSL">—</div></div>
+<div class="lv tp"><div class="k">TARGET 1:2</div><div class="v" id="lvTP">—</div></div>
+</div>
+<ul class="check" id="checklist"></ul>
+</div>
+</section>
+</div>
+
+<div class="note"><strong>⚠️ Disclaimer:</strong> Educational tool only — not financial advice and not a guaranteed signal service. Gold price uses the free gold-backed PAXG market feed, which can differ slightly from your broker's XAUUSD price and may be delayed. No setup wins every time. Always use a stop loss, risk only a small part of your account (for example 1%), avoid red-folder news, and make your own final decision.</div>
+
+<h2>How the signal works</h2>
+<div class="how">
+<div class="card"><b>1. Liquidity Sweep</b><p>Price wicks beyond a recent swing high/low to grab stop orders, then closes back inside. No sweep = no trade.</p></div>
+<div class="card"><b>2. Market Structure Shift</b><p>After the sweep, price must break structure in the opposite direction with a strong candle close (MSS).</p></div>
+<div class="card"><b>3. FVG / Order Block Entry</b><p>Entry is the retracement into the Fair Value Gap left by the displacement move. Stop loss goes beyond the sweep.</p></div>
+<div class="card"><b>4. Premium / Discount</b><p>Buys only in discount (lower half of range), sells only in premium (upper half). Target is minimum 1:2 risk-to-reward.</p></div>
+</div>
+<p style="color:var(--mut)">Related tools:
+<a href="https://startradingzone.github.io/xauusd-live-chart/">XAUUSD Live Chart</a> ·
+<a href="https://startradingzone.github.io/volume-footprint/">Volume Footprint</a> ·
+<a href="https://startradingzone.github.io/gold-risk-calculator/">Gold Risk Calculator</a> ·
+<a href="https://startradingzone.github.io/urdu/xauusd-gold-chart-guide/">Urdu/Hindi Guide</a></p>
+</main>
+
+<footer>
+<a href="https://startradingzone.github.io/about/">About</a>·<a href="https://startradingzone.github.io/contact/">Contact</a>·<a href="https://startradingzone.github.io/privacy/">Privacy</a>·
+<a href="https://startradingzone.github.io/terms/">Terms</a>·<a href="https://startradingzone.github.io/risk-disclaimer/">Risk Disclaimer</a>
+<p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
+</footer>
+
+<script>
+"use strict";
+/* ===== ICT/SMC detection logic (pure functions, unit-tested) ===== */
+/*LOGIC-START*/
+function swings(c){var H=[],L=[];for(var i=2;i<c.length-2;i++){
+ if(c[i].h>c[i-1].h&&c[i].h>c[i-2].h&&c[i].h>=c[i+1].h&&c[i].h>=c[i+2].h)H.push({i:i,p:c[i].h});
+ if(c[i].l<c[i-1].l&&c[i].l<c[i-2].l&&c[i].l<=c[i+1].l&&c[i].l<=c[i+2].l)L.push({i:i,p:c[i].l});}
+ return{H:H,L:L};}
+function atr(c,n){var s=0,k=0;for(var i=Math.max(1,c.length-n);i<c.length;i++){var tr=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));s+=tr;k++;}return k?s/k:0;}
+function analyze(candles){
+ var c=candles.slice(0,-1); /* closed candles only */
+ if(c.length<60)return{status:"NO TRADE",reason:"Not enough data yet.",checks:[]};
+ var price=c[c.length-1].c, sw=swings(c), A=atr(c,14);
+ var win=c.slice(-60), rHi=Math.max.apply(null,win.map(function(x){return x.h;})),
+     rLo=Math.min.apply(null,win.map(function(x){return x.l;})), eq=(rHi+rLo)/2;
+ var zone=price<eq?"DISCOUNT":(price>eq?"PREMIUM":"EQUILIBRIUM");
+ var zonePct=rHi>rLo?((price-rLo)/(rHi-rLo)*100):50;
+ function side(dir){ /* dir: 1 buy, -1 sell */
+  var pool=dir>0?sw.L:sw.H, sweep=null;
+  for(var s=pool.length-1;s>=0&&!sweep;s--){var lv=pool[s];
+   for(var i=Math.max(lv.i+1,c.length-16);i<c.length;i++){
+    var hit=dir>0?(c[i].l<lv.p&&c[i].c>lv.p):(c[i].h>lv.p&&c[i].c<lv.p);
+    if(hit){sweep={i:i,level:lv.p,extreme:dir>0?c[i].l:c[i].h};break;}}}
+  var mss=null,fvg=null;
+  if(sweep){
+   for(var j=sweep.i+1;j<c.length;j++){
+    var seg=c.slice(sweep.i,j); if(!seg.length)continue;
+    var ref=dir>0?Math.max.apply(null,seg.map(function(x){return x.h;}))
+                 :Math.min.apply(null,seg.map(function(x){return x.l;}));
+    if(dir>0?c[j].c>ref:c[j].c<ref){mss={i:j,level:ref};break;}}
+   for(var k=Math.max(2,sweep.i);k<c.length;k++){
+    if(dir>0&&c[k].l>c[k-2].h)fvg={i:k,lo:c[k-2].h,hi:c[k].l};
+    if(dir<0&&c[k].h<c[k-2].l)fvg={i:k,lo:c[k].h,hi:c[k-2].l};}
+   if(fvg){for(var m=fvg.i+1;m<c.length;m++){
+     if(dir>0&&c[m].c<fvg.lo)fvg=null;
+     if(dir<0&&c[m].c>fvg.hi)fvg=null; if(!fvg)break;}}}
+  var zoneOk=dir>0?zone==="DISCOUNT":zone==="PREMIUM";
+  var score=(sweep?1:0)+(mss?1:0)+(fvg?1:0)+(zoneOk?1:0);
+  var out={dir:dir,sweep:sweep,mss:mss,fvg:fvg,zoneOk:zoneOk,score:score};
+  if(sweep&&fvg){var entry=(fvg.lo+fvg.hi)/2, buf=A*0.15;
+   out.entry=entry;out.entryLo=fvg.lo;out.entryHi=fvg.hi;
+   out.sl=dir>0?sweep.extreme-buf:sweep.extreme+buf;
+   var risk=Math.abs(entry-out.sl);
+   out.tp=dir>0?entry+2*risk:entry-2*risk;out.risk=risk;}
+  return out;}
+ var buy=side(1),sell=side(-1);
+ var best=buy.score>=sell.score?buy:sell, other=best===buy?sell:buy;
+ var full=best.sweep&&best.mss&&best.fvg&&best.zoneOk;
+ var status=full?(best.dir>0?"BUY":"SELL"):"NO TRADE";
+ var liqHi=sw.H.length?sw.H[sw.H.length-1].p:rHi, liqLo=sw.L.length?sw.L[sw.L.length-1].p:rLo;
+ var checks=[
+  {ok:!!best.sweep,label:"Liquidity Sweep",detail:best.sweep?((best.dir>0?"Sell-side":"Buy-side")+" liquidity swept at "+best.sweep.level):"No sweep of a recent swing high/low in the last 15 candles"},
+  {ok:!!best.mss,label:"Market Structure Shift (MSS)",detail:best.mss?("Structure broken at "+best.mss.level):"No structure break after a sweep yet"},
+  {ok:!!best.fvg,label:"Fair Value Gap (FVG) Entry Zone",detail:best.fvg?("FVG "+best.fvg.lo+" – "+best.fvg.hi):"No valid unmitigated FVG yet"},
+  {ok:best.zoneOk,label:"Premium / Discount Filter",detail:"Price is in "+zone+" ("+zonePct.toFixed(0)+"% of range); "+(best.dir>0?"buys need discount":"sells need premium")}];
+ return{status:status,dir:best.dir,price:price,zone:zone,zonePct:zonePct,eq:eq,
+  rangeHi:rHi,rangeLo:rLo,liqHi:liqHi,liqLo:liqLo,checks:checks,
+  entry:best.entry,entryLo:best.entryLo,entryHi:best.entryHi,sl:best.sl,tp:best.tp,
+  fvg:best.fvg,sweep:best.sweep,score:best.score,
+  reason:full?((best.dir>0?"Buy":"Sell")+" setup complete: sweep + MSS + FVG in "+zone.toLowerCase()+". Wait for price to retrace into the entry zone.")
+              :"Setup incomplete ("+best.score+"/4 conditions). No sweep + no shift = no trade. Wait for the checklist to complete."};}
+/*LOGIC-END*/
+
+/* ===== Live data + dashboard ===== */
+var API_HOSTS=["https://data-api.binance.vision","https://api.binance.com"];
+var state={sym:"PAXGUSDT",label:"Gold (XAUUSD)",dec:2,tf:"15m",candles:[],res:null};
+function api(path,i){i=i||0;return fetch(API_HOSTS[i]+path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .catch(function(e){if(i+1<API_HOSTS.length)return api(path,i+1);throw e;});}
+function fmt(v){return v==null||isNaN(v)?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:state.dec,maximumFractionDigits:state.dec});}
+function load(){
+ api("/api/v3/klines?symbol="+state.sym+"&interval="+state.tf+"&limit=220").then(function(rows){
+  state.candles=rows.map(function(r){return{t:r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4]};});
+  state.res=analyze(state.candles);render();
+  document.getElementById("updated").textContent="Live • Updated "+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi"})+" PKT • refreshes every 30s";
+ }).catch(function(){
+  document.getElementById("updated").innerHTML='<span class="err">Live feed unavailable right now — retrying…</span>';});
+}
+function render(){
+ var r=state.res;if(!r)return;
+ document.getElementById("chartTitle").textContent=state.label+" — "+state.tf;
+ document.getElementById("priceLine").textContent="Price: "+fmt(r.price)+"  •  Range: "+fmt(r.rangeLo)+" – "+fmt(r.rangeHi)+"  •  Equilibrium: "+fmt(r.eq);
+ var card=document.getElementById("signalCard");
+ card.className="signal "+(r.status==="BUY"?"buy":r.status==="SELL"?"sell":"none");
+ document.getElementById("signalBig").textContent=r.status==="BUY"?"🟢 BUY":r.status==="SELL"?"🔴 SELL":"⚪ NO TRADE";
+ document.getElementById("signalWhy").textContent=r.reason;
+ document.getElementById("lvEntry").textContent=r.entryLo!=null?fmt(r.entryLo)+" – "+fmt(r.entryHi):"—";
+ document.getElementById("lvSL").textContent=fmt(r.sl);
+ document.getElementById("lvTP").textContent=fmt(r.tp);
+ document.getElementById("checklist").innerHTML=r.checks.map(function(ch){
+  return '<li class="'+(ch.ok?"ok":"bad")+'"><span class="ic">'+(ch.ok?"✓":"✕")+'</span><span><b>'+ch.label+'</b><small>'+ch.detail+'</small></span></li>';}).join("");
+ document.getElementById("zonePtr").style.left=Math.max(0,Math.min(100,r.zonePct))+"%";
+ document.getElementById("zoneTxt").textContent=r.zone+" • "+r.zonePct.toFixed(0)+"% of range";
+ draw();
+}
+function draw(){
+ var cv=document.getElementById("chart"),dpr=window.devicePixelRatio||1;
+ var W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+ cv.width=W*dpr;cv.height=H*dpr;
+ var x=cv.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ var c=state.candles.slice(-90),r=state.res;if(c.length<5)return;
+ var padR=74,padT=14,padB=22,cw=W-padR,ch=H-padT-padB;
+ var hi=Math.max.apply(null,c.map(function(k){return k.h;})),lo=Math.min.apply(null,c.map(function(k){return k.l;}));
+ [r&&r.tp,r&&r.sl,r&&r.entryHi,r&&r.entryLo].forEach(function(v){if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}});
+ var m=(hi-lo)*0.06||1;hi+=m;lo-=m;
+ function Y(p){return padT+(hi-p)/(hi-lo)*ch;}
+ var step=cw/c.length,bw=Math.max(2,step*0.62);
+ x.strokeStyle="rgba(120,150,190,.14)";x.fillStyle="#8fa9c4";x.font="11px system-ui";x.lineWidth=1;
+ for(var g=0;g<=4;g++){var p=lo+(hi-lo)*g/4,y=Y(p);x.beginPath();x.moveTo(0,y);x.lineTo(cw,y);x.stroke();x.fillText(fmt(p),cw+8,y+4);}
+ if(r&&r.fvg){x.fillStyle=r.dir>0?"rgba(22,199,132,.16)":"rgba(234,57,67,.16)";
+  x.fillRect(0,Y(r.fvg.hi),cw,Math.max(2,Y(r.fvg.lo)-Y(r.fvg.hi)));}
+ function hline(p,color,dash,label){if(p==null)return;x.strokeStyle=color;x.setLineDash(dash||[]);x.lineWidth=1.4;
+  x.beginPath();x.moveTo(0,Y(p));x.lineTo(cw,Y(p));x.stroke();x.setLineDash([]);
+  x.fillStyle=color;x.font="bold 11px system-ui";x.fillText(label,cw+8,Y(p)-4);}
+ if(r){hline(r.liqHi,"#7fb3e8",[5,4],"LIQ");hline(r.liqLo,"#7fb3e8",[5,4],"LIQ");
+  hline(r.entry,"#f6d58a",[],"ENTRY");hline(r.sl,"#ea3943",[],"SL");hline(r.tp,"#16c784",[],"TP 1:2");}
+ c.forEach(function(k,i){var cx=i*step+step/2,up=k.c>=k.o,col=up?"#16c784":"#ea3943";
+  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+  x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
+  var y1=Y(Math.max(k.o,k.c)),y2=Y(Math.min(k.o,k.c));
+  x.fillRect(cx-bw/2,y1,bw,Math.max(1.5,y2-y1));});
+ if(r){hline(r.price,"rgba(255,255,255,.55)",[2,3],"");}
+}
+function seg(id,fn){var el=document.getElementById(id);
+ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  el.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on");fn(b);load();});}
+seg("symSeg",function(b){state.sym=b.dataset.sym;state.label=b.dataset.label;state.dec=+b.dataset.dec;});
+seg("tfSeg",function(b){state.tf=b.dataset.tf;});
+window.addEventListener("resize",draw);
+load();setInterval(load,30000);
+</script>
+
+<script type="module">
+import { guardPage } from "/assets/auth.js";
+guardPage({
+  bannerEl: document.getElementById("authBanner"),
+  userEl: document.getElementById("authUser"),
+  logoutBtn: document.getElementById("logoutBtn")
+});
+</script>
+</body>
+</html>
