@@ -353,6 +353,34 @@ nav.bottomnav a:active{transform:scale(.94)}
   .menudrawer,.menuoverlay,.mgroup-panel,.menudrawer .mlink,.chipscroll button{transition:none!important}
 }
 
+
+/* ===== Bull/Bear Star Menu — moving CSS/SVG design (2026-12-28k) ===== */
+.starwrap{flex:1.7!important;padding-bottom:6px}
+.starbtn{width:min(196px,46vw)!important;height:64px!important;border-radius:18px!important;margin-top:-24px!important;overflow:hidden!important;position:relative!important;
+ background:radial-gradient(circle at 50% 38%,rgba(246,213,138,.95),rgba(232,182,76,.35) 24%,transparent 46%),linear-gradient(90deg,#3a0508 0%,#160a18 34%,#071426 50%,#062015 68%,#031a0c 100%)!important;
+ border:2px solid rgba(246,213,138,.9)!important;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(232,182,76,.45),inset 0 0 24px rgba(0,0,0,.65)!important;color:#fff!important}
+.starbtn::before{inset:0!important;border-radius:18px!important;border:1px solid rgba(255,243,207,.65)!important;animation:smGlow 2.4s ease-in-out infinite!important}
+.starbtn::after{top:-20%!important;bottom:-20%!important;width:34%!important;border-radius:0!important;z-index:6}
+.starlabel{display:none!important}
+.sm-art{position:absolute;inset:0;display:block;overflow:hidden;border-radius:16px}
+.sm-art svg{width:100%;height:100%;display:block}
+.sm-bear{animation:smBear 1.8s ease-in-out infinite;transform-origin:38px 42px;filter:drop-shadow(0 0 7px rgba(255,45,45,.95))}
+.sm-bull{animation:smBull 1.8s ease-in-out infinite;transform-origin:182px 42px;filter:drop-shadow(0 0 7px rgba(0,255,120,.9))}
+.sm-coin{animation:smCoin 2.2s ease-in-out infinite;transform-origin:110px 29px;filter:drop-shadow(0 0 10px rgba(255,205,60,.95))}
+.sm-star{animation:smStar 2.2s ease-in-out infinite;transform-origin:110px 29px}
+.sm-candle{animation:smCandle 1.15s ease-in-out infinite alternate}
+.sm-candle.c2{animation-delay:.25s}.sm-candle.c3{animation-delay:.5s}.sm-candle.c4{animation-delay:.15s}.sm-candle.c5{animation-delay:.4s}
+.sm-sweep{animation:smSweep 3.4s ease-in-out infinite}
+@keyframes smBear{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(3px) rotate(-2deg)}}
+@keyframes smBull{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-3px) rotate(2deg)}}
+@keyframes smCoin{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes smStar{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+@keyframes smCandle{from{opacity:.45}to{opacity:1}}
+@keyframes smGlow{0%,100%{box-shadow:inset 0 0 12px rgba(255,45,45,.35),inset 0 0 18px rgba(0,255,120,.22)}50%{box-shadow:inset 0 0 26px rgba(255,45,45,.65),inset 0 0 30px rgba(0,255,120,.45)}}
+@keyframes smSweep{0%{transform:translateX(-90px);opacity:0}35%{opacity:.8}70%,100%{transform:translateX(90px);opacity:0}}
+@media(max-width:380px){.starbtn{width:min(172px,48vw)!important;height:58px!important}}
+@media(prefers-reduced-motion:reduce){.sm-bear,.sm-bull,.sm-coin,.sm-star,.sm-candle,.sm-sweep{animation:none!important}}
+
 </style>
 <!-- Site-wide login guard: sirf verified login walay users -->
 <script>document.documentElement.style.visibility="hidden";</script>
@@ -498,7 +526,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="bottominner">
     <a href="#chart-sec"><b>📈</b>Charts</a>
     <div class="starwrap">
-      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein">⭐</button>
+      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein"><span class="sm-art" aria-hidden="true"><svg viewBox="0 0 220 74" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#e8b64c"/><stop offset="1" stop-color="#9a6a14"/></linearGradient><linearGradient id="smRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2d2d"/><stop offset="1" stop-color="#5c0606"/></linearGradient><linearGradient id="smGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#063d1e"/><stop offset="1" stop-color="#00e676"/></linearGradient></defs><path d="M0 62 Q55 38 110 62 T220 62 V74 H0Z" fill="#020812" opacity=".72"/><g stroke-width="2"><g class="sm-candle"><line x1="58" y1="12" x2="58" y2="42" stroke="#ff5252"/><rect x="54" y="18" width="8" height="17" rx="2" fill="#ff2d2d"/></g><g class="sm-candle c2"><line x1="72" y1="8" x2="72" y2="38" stroke="#00e676"/><rect x="68" y="14" width="8" height="18" rx="2" fill="#00c853"/></g><g class="sm-candle c3"><line x1="148" y1="8" x2="148" y2="38" stroke="#00e676"/><rect x="144" y="13" width="8" height="19" rx="2" fill="#00e676"/></g><g class="sm-candle c4"><line x1="162" y1="12" x2="162" y2="42" stroke="#ff5252"/><rect x="158" y="18" width="8" height="16" rx="2" fill="#ff2d2d"/></g></g><g class="sm-bear"><path d="M12 55 Q4 28 24 16 Q30 5 43 12 Q58 8 60 25 L52 34 Q62 43 52 56 Q34 66 12 55Z" fill="url(#smRed)" stroke="#ff8a80" stroke-width="2"/><circle cx="39" cy="25" r="3" fill="#fff"/><path d="M48 34 Q58 38 50 44 Q43 40 48 34Z" fill="#fff"/><path d="M18 14 Q10 4 24 8" fill="none" stroke="#ff8a80" stroke-width="4" stroke-linecap="round"/></g><g class="sm-bull"><path d="M208 55 Q216 28 196 16 Q190 5 177 12 Q162 8 160 25 L168 34 Q158 43 168 56 Q186 66 208 55Z" fill="url(#smGreen)" stroke="#69f0ae" stroke-width="2"/><circle cx="181" cy="25" r="3" fill="#fff"/><path d="M172 34 Q162 38 170 44 Q177 40 172 34Z" fill="#fff"/><path d="M202 14 Q210 4 196 8" fill="none" stroke="#69f0ae" stroke-width="4" stroke-linecap="round"/><path d="M176 10 Q168 0 160 6 M184 10 Q192 0 200 6" fill="none" stroke="#fff3cf" stroke-width="3" stroke-linecap="round"/></g><g class="sm-coin"><path d="M82 29 L62 20 L68 29 L62 38Z M138 29 L158 20 L152 29 L158 38Z" fill="url(#smGold)"/><circle cx="110" cy="29" r="21" fill="url(#smGold)" stroke="#fff3cf" stroke-width="2"/><circle cx="110" cy="29" r="16" fill="none" stroke="#8a5d10" stroke-width="1.5"/></g><path class="sm-star" d="M110 17 L114 25 L123 26 L116 32 L118 41 L110 36 L102 41 L104 32 L97 26 L106 25Z" fill="#fff8dc" stroke="#9a6a14"/><g><rect x="72" y="52" width="76" height="18" rx="7" fill="#071426" stroke="url(#smGold)" stroke-width="2"/><text x="110" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#fff">Star <tspan fill="#f6d58a">Menu</tspan></text></g><rect class="sm-sweep" x="96" y="0" width="18" height="74" fill="#ffffff" opacity=".18" transform="skewX(-18)"/></svg></span></button>
       <span class="starlabel">Star Menu</span>
     </div>
     <a href="/smc-ict-setup-engine/"><b>🎯</b>Setup</a>
