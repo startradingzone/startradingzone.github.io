@@ -20,6 +20,11 @@ var links=
 '<a class="mlink" href="/star-method/btc-ema-cross/"><span class="ic">₿</span><span>BTC EMA Cross<small data-method-stat="btc-ema-cross" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
 '</div></div>'+
 '<a class="mlink" href="/"><span class="ic">📈</span>Live Chart</a>'+
+'<button class="mlink mgroup" type="button" aria-expanded="false" aria-controls="fundamentalsPanel"><span class="ic">📰</span><span>Fundamentals<small>Gold aur BTC — alag alag news</small></span><span class="chev" aria-hidden="true">▾</span></button>'+
+'<div class="mgroup-panel" id="fundamentalsPanel" aria-hidden="true"><div class="mgroup-inner">'+
+'<a class="mlink" href="/fundamentals/"><span class="ic">🥇</span>Fundamentals — Gold (XAUUSD)</a>'+
+'<a class="mlink" href="/fundamentals/btc/"><span class="ic">₿</span>Fundamentals — BTC</a>'+
+'</div></div>'+
 '<a class="mlink" href="/lessons/"><span class="ic">🎓</span>ICT/SMC Lessons</a>'+
 '<a class="mlink" href="/gold-order-flow/"><span class="ic">🔥</span>Order Flow</a>'+
 '<a class="mlink" href="/volume-footprint/"><span class="ic">👣</span>Volume Footprint</a>'+
@@ -71,6 +76,6 @@ function init(){
   drawer.querySelectorAll('a.mlink').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 }
-if(!window.StarMethods){var ms=document.createElement('script');ms.src='/assets/methods.js?v=20261228e';document.head.appendChild(ms);}
+if(!window.StarMethods){var ms=document.createElement('script');ms.src='/assets/methods.js?v=20261228s';document.head.appendChild(ms);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

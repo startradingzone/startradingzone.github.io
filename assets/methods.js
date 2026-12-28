@@ -97,14 +97,34 @@ function fetchK(sym){
  return cache[sym];
 }
 function fmt(n){return n>=1000?n.toLocaleString('en-US',{maximumFractionDigits:2}):n.toFixed(2);}
+
+/* ---- daily results save (Firestore dailyResults, master admin) ---- */
+var savedSig={},lastSave=0;
+function saveDaily(id,s){
+ var today=pktDay(Date.now());
+ var closed=s.profit+s.loss;
+ var payload={date:today,methodId:id,methodName:METHODS[id].name,symbol:METHODS[id].sym,
+  chart:METHODS[id].sym==='PAXGUSDT'?'Gold (XAUUSD)':'BTC',timeframe:'4h (240 minute)',total:s.total,profit:s.profit,loss:s.loss,open:s.open,netR:Math.round(s.net*100)/100,
+  success:closed?Math.round(s.profit/closed*100):0,
+  trades:s.list.map(function(t){return{
+   time:new Date(t.entryTime).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'}),
+   direction:t.dir===1?'BUY':'SELL',chart:METHODS[id].sym==='PAXGUSDT'?'Gold (XAUUSD)':'BTC',symbol:METHODS[id].sym,timeframe:'4h (240 minute)',entry:t.entry,sl:t.sl,tp:t.tp,
+   r:Math.round(t.r*100)/100,open:!!t.open};})};
+ var sig=JSON.stringify(payload);
+ if(savedSig[id]===sig)return;
+ if(Date.now()-lastSave<20000&&savedSig[id])return;
+ savedSig[id]=sig;lastSave=Date.now();
+ import('/assets/auth.js?v=20261228s').then(function(m){
+   if(m.saveDailyResult)return m.saveDailyResult(payload);
+ }).catch(function(){delete savedSig[id];});
+}
 /* ---- menu stats ---- */
 function updateMenu(){
- var els=document.querySelectorAll('[data-method-stat]');if(!els.length)return;
  ['PAXGUSDT','BTCUSDT'].forEach(function(sym){
   fetchK(sym).then(function(K){
    Object.keys(METHODS).forEach(function(id){
     if(METHODS[id].sym!==sym)return;
-    var s=todayStats(id,K);
+    var s=todayStats(id,K);saveDaily(id,s);
     document.querySelectorAll('[data-method-stat="'+id+'"]').forEach(function(el){
       var closed=s.profit+s.loss;el.textContent='Aaj: '+s.total+' trades • ✅'+s.profit+' profit • ❌'+s.loss+' loss'+(closed?' • Success '+Math.round(s.profit/closed*100)+'%':'')+(s.open?' • ⏳'+s.open+' open':'');
     });

@@ -361,3 +361,62 @@ export async function queueSignalAlert(payload) {
     return { queued: false, reason: (e && e.code) || "write-failed" };
   }
 }
+
+// ------------------------------------------------------------
+// Daily results (Firestore `dailyResults` collection)
+// ------------------------------------------------------------
+// Har trading method ka roz ka result (date PKT + method) ek doc
+// mein save hota hai: doc ID "2026-12-28_gold-momentum".
+// Page khulne par methods.js aaj ke sab methods ke results yahan
+// bhejta hai; din ke andar trade band/open ho to wohi doc update
+// ho jata hai (merge), is liye har date ka aakhri hisaab mehfooz
+// rehta hai. Parhna sirf master (admin tab), likhna sirf verified
+// member — rules mein fields/numbers ki sakht checking hai.
+// Returns {saved:true} ya {saved:false, reason} — kabhi throw
+// nahi karta, taake page kabhi na ruke.
+export async function saveDailyResult(payload) {
+  try {
+    if (!payload || !payload.date || !payload.methodId) {
+      return { saved: false, reason: "no-key" };
+    }
+    const { auth } = await getAuth();
+    const user = auth && auth.currentUser;
+    if (!user || !user.emailVerified) return { saved: false, reason: "not-verified" };
+    const got = await getDb();
+    if (!got) return { saved: false, reason: "not-configured" };
+    const { db, fs } = got;
+    const docId = (String(payload.date) + "_" + String(payload.methodId))
+      .replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 200);
+    await fs.setDoc(fs.doc(db, "dailyResults", docId), {
+      date: String(payload.date),
+      methodId: String(payload.methodId),
+      methodName: String(payload.methodName || ""),
+      symbol: String(payload.symbol || ""),
+      chart: String(payload.chart || ""),
+      timeframe: String(payload.timeframe || "4h"),
+      total: Number(payload.total) || 0,
+      profit: Number(payload.profit) || 0,
+      loss: Number(payload.loss) || 0,
+      open: Number(payload.open) || 0,
+      netR: Math.round((Number(payload.netR) || 0) * 100) / 100,
+      success: Number(payload.success) || 0,
+      trades: (payload.trades || []).slice(0, 20).map((t) => ({
+        time: String(t.time || ""),
+        direction: t.direction === "BUY" ? "BUY" : "SELL",
+        chart: String(t.chart || ""),
+        symbol: String(t.symbol || ""),
+        timeframe: String(t.timeframe || ""),
+        entry: Number(t.entry) || 0,
+        sl: Number(t.sl) || 0,
+        tp: Number(t.tp) || 0,
+        r: Math.round((Number(t.r) || 0) * 100) / 100,
+        open: !!t.open
+      })),
+      updatedBy: user.uid,
+      updatedAt: fs.serverTimestamp()
+    }, { merge: true });
+    return { saved: true, docId };
+  } catch (e) {
+    return { saved: false, reason: (e && e.code) || "write-failed" };
+  }
+}
