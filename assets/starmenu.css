@@ -1,4 +1,4 @@
-/* Star Menu + bottom bar — professional glass/gold (2026-12-28m)
+/* Star Menu + bottom bar — professional glass/gold (2026-12-28n)
    Self-contained: method pages load this directly, and starmenu.js also
    injects the same rules so the menu is never unstyled on any page. */
 .menuoverlay{position:fixed;inset:0;background:rgba(2,6,16,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:100000;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -50,7 +50,7 @@ nav.bottomnav a:active{color:#f6d58a}
 @media(prefers-reduced-motion:reduce){.menudrawer,.menuoverlay{transition:none}}
 body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
-/* ===== Moving animations — real/live smooth (2026-12-28m) ===== */
+/* ===== Moving animations — real/live smooth (2026-12-28n) ===== */
 @keyframes starBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes starRing{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
 @keyframes starShine{0%{transform:translateX(-140%) rotate(20deg)}55%,100%{transform:translateX(240%) rotate(20deg)}}
@@ -112,12 +112,12 @@ nav.bottomnav a:active{transform:scale(.94)}
   .menudrawer,.menuoverlay,.mgroup-panel,.menudrawer .mlink,.chipscroll button{transition:none!important}
 }
 
-/* ===== Star Menu image button — bull/bear artwork (2026-12-28m) ===== */
+/* ===== Star Menu video button — bull/bear artwork (2026-12-28n) ===== */
 body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 .bottominner{justify-content:center!important}
 .starwrap{flex:0 0 auto!important;display:flex!important;justify-content:center!important;padding-bottom:6px}
 .starbtn{width:min(244px,72vw)!important;height:112px!important;border-radius:20px!important;margin-top:-42px!important;overflow:hidden!important;position:relative!important;padding:0!important;
- background:#050b18 url("/assets/star-menu.jpg?v=20261228m") center 47%/cover no-repeat!important;
+ background:#050b18!important;
  border:2px solid rgba(246,213,138,.95)!important;color:#fff!important;
  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px rgba(232,182,76,.5),-10px 0 24px rgba(255,45,45,.28),10px 0 24px rgba(0,230,118,.28)!important;
  animation:starBreathe 2.6s ease-in-out infinite,smPulse 2.6s ease-in-out infinite!important;transition:transform .18s ease,box-shadow .3s ease!important}
@@ -128,6 +128,7 @@ body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 .starbtn:active{animation:none!important;transform:scale(.96)!important}
 .starbtn:focus-visible{outline:3px solid #f6d58a!important;outline-offset:3px!important}
 .starlabel{display:none!important}
+.sm-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;object-fit:cover;object-position:center 47%;pointer-events:none;border-radius:18px}
 .sm-shine{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:18px;
  background:radial-gradient(circle at 50% 38%,rgba(255,220,120,.28),transparent 34%),linear-gradient(180deg,rgba(255,255,255,.10),transparent 38%,rgba(0,0,0,.22));
  animation:smSheen 2.6s ease-in-out infinite}
