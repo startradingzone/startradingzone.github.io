@@ -81,6 +81,7 @@ select:focus,textarea:focus{border-color:var(--gold)}
 .mini:hover{border-color:var(--gold)}.mini.danger{border-color:rgba(234,57,67,.6);color:#ffb3b9}.mini.gold{background:var(--gold);color:#231a05;border-color:var(--gold)}
 .plhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 10px}
 .plhead h3{margin:0;color:var(--gold2);font-size:1.1rem;flex:1;min-width:160px}
+.pos{color:#9be8cd;font-weight:800}.neg{color:#ffb3b9;font-weight:800}.dayhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 10px}.dayhead h3{margin:0;color:var(--gold2);font-size:1.15rem;flex:1;min-width:200px}
 .help{background:rgba(232,182,76,.08);border-left:4px solid var(--gold);padding:13px 15px;border-radius:0 14px 14px 0;margin:14px 0;color:#d7e3ef;font-size:.95rem}
 </style>
 </head>
@@ -140,6 +141,7 @@ select:focus,textarea:focus{border-color:var(--gold)}
 <div class="tabs">
 <button class="tab on" id="tabOverview" type="button">📊 Overview</button>
 <button class="tab" id="tabLessons" type="button">🎓 Lessons</button>
+<button class="tab" id="tabResults" type="button">📅 Daily Results</button>
 </div>
 <div id="overviewPane">
 
@@ -172,6 +174,20 @@ select:focus,textarea:focus{border-color:var(--gold)}
 </table></div>
 <p class="note">Visit counting is page ke lagne ke baad se shuru hoti hai. Har page load = 1 visit. Passwords yahan kabhi nazar nahi aate — wo Firebase mein encrypted hote hain.</p>
 </div><!-- /overviewPane -->
+
+<div id="resultsPane" hidden>
+<h2>📅 Daily Results — Sab Trading Methods</h2>
+<p class="sub">Har method ka roz ka result date wise yahan save hota hai. Koi bhi member page khole to aaj ka hisaab khud save/update ho jata hai. Har trade: time, chart/symbol, timeframe, entry, SL, TP aur result.</p>
+<div class="msg" id="resMsg" role="alert"></div>
+<div class="tools">
+<input id="resSearch" type="search" placeholder="🔍 Search: date, method, Gold, BTC…">
+<button class="pill" id="resCsvBtn" type="button">⬇️ Export CSV</button>
+<button class="pill" id="resRefreshBtn" type="button">🔄 Refresh Results</button>
+</div>
+<div id="resSummary"></div>
+<div id="resList"><div class="empty">Loading…</div></div>
+<p class="note">Note: Result usi waqt save hota hai jab koi verified member website ka page khole. Jis din koi page na khule, us din ka record nahi banega. Open trade ka R live price par hota hai, band hone par final ho jata hai.</p>
+</div><!-- /resultsPane -->
 
 <div id="lessonsPane" hidden>
 <h2>🎓 Lessons Manager</h2>
@@ -434,15 +450,125 @@ function lecErr(e) {
     : "⚠️ Kuch problem ho gayi. Internet check karke dobara try karein. (" + esc((e && e.code) || "error") + ")", "err");
 }
 
-$("tabOverview").onclick = () => switchTab(false);
-$("tabLessons").onclick = () => switchTab(true);
-function switchTab(lessons) {
-  $("overviewPane").hidden = lessons;
-  $("lessonsPane").hidden = !lessons;
-  $("tabOverview").classList.toggle("on", !lessons);
-  $("tabLessons").classList.toggle("on", lessons);
-  if (lessons && !lessonsLoaded) loadLessons();
+$("tabOverview").onclick = () => switchTab("overview");
+$("tabLessons").onclick = () => switchTab("lessons");
+$("tabResults").onclick = () => switchTab("results");
+function switchTab(which) {
+  $("overviewPane").hidden = which !== "overview";
+  $("lessonsPane").hidden = which !== "lessons";
+  $("resultsPane").hidden = which !== "results";
+  $("tabOverview").classList.toggle("on", which === "overview");
+  $("tabLessons").classList.toggle("on", which === "lessons");
+  $("tabResults").classList.toggle("on", which === "results");
+  if (which === "lessons" && !lessonsLoaded) loadLessons();
+  if (which === "results" && !resultsLoaded) loadResults();
 }
+
+// ---------- Daily Results ----------
+let dailyResults = [];
+let resultsLoaded = false;
+function resNote(text, kind) { msg($("resMsg"), text, kind); }
+function fmtNum(v) { const n = Number(v); return isNaN(n) ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+function fmtR(v) { const n = Number(v) || 0; return (n >= 0 ? "+" : "") + n.toFixed(2) + "R"; }
+async function loadResults() {
+  resNote("⏳ Daily results load ho rahe hain…", "info");
+  try {
+    const got = await getDb();
+    if (!got) throw new Error("setup");
+    const { db, fs } = got;
+    const snap = await fs.getDocs(fs.query(fs.collection(db, "dailyResults"), fs.orderBy("date", "desc"), fs.limit(1000)));
+    dailyResults = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    resultsLoaded = true;
+    renderResults();
+    resNote("✅ " + dailyResults.length + " daily record(s) load ho gaye.", "ok");
+  } catch (e) {
+    const denied = e && (e.code === "permission-denied" || /permission/i.test(e.message || ""));
+    resNote(denied
+      ? "⚠️ Firestore rules mein dailyResults ki ijazat abhi publish nahi hui. Rules publish hone ke baad results save aur nazar aayenge."
+      : "⚠️ Results load nahi hue. Internet check karke Refresh dabayein. (" + esc((e && e.code) || "error") + ")", "err");
+    $("resList").innerHTML = '<div class="empty">Abhi koi daily result save nahi hua.</div>';
+  }
+}
+function renderResults() {
+  const q = $("resSearch").value.trim().toLowerCase();
+  const rows = dailyResults.filter((r) => !q ||
+    [r.date, r.methodName, r.methodId, r.chart, r.symbol].some((v) => String(v || "").toLowerCase().includes(q)));
+  // All-time summary per method
+  const byMethod = {};
+  dailyResults.forEach((r) => {
+    const k = r.methodName || r.methodId || "?";
+    byMethod[k] = byMethod[k] || { days: 0, total: 0, profit: 0, loss: 0, netR: 0 };
+    byMethod[k].days++; byMethod[k].total += Number(r.total) || 0;
+    byMethod[k].profit += Number(r.profit) || 0; byMethod[k].loss += Number(r.loss) || 0;
+    byMethod[k].netR += Number(r.netR) || 0;
+  });
+  const names = Object.keys(byMethod);
+  $("resSummary").innerHTML = names.length
+    ? '<div class="tblwrap"><table style="min-width:640px"><thead><tr><th>Method</th><th>Din</th><th>Trades</th><th>Profit</th><th>Loss</th><th>Success</th><th>Net R</th></tr></thead><tbody>' +
+      names.map((n) => { const m = byMethod[n], cl = m.profit + m.loss;
+        return "<tr><td><b>" + esc(n) + "</b></td><td>" + m.days + "</td><td>" + m.total + "</td><td>" + m.profit +
+        "</td><td>" + m.loss + "</td><td>" + (cl ? Math.round(m.profit / cl * 100) + "%" : "—") +
+        '</td><td class="' + (m.netR >= 0 ? "pos" : "neg") + '">' + fmtR(m.netR) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>"
+    : "";
+  if (!rows.length) {
+    $("resList").innerHTML = '<div class="empty">' +
+      (dailyResults.length ? "Search se koi result nahi mila." : "Abhi koi daily result save nahi hua. Website ka koi page khulte hi aaj ka result yahan save ho jayega.") + "</div>";
+    return;
+  }
+  const byDate = {};
+  rows.forEach((r) => { (byDate[r.date] = byDate[r.date] || []).push(r); });
+  $("resList").innerHTML = Object.keys(byDate).sort().reverse().map((date) => {
+    const day = byDate[date];
+    const dTotal = day.reduce((a, r) => a + (Number(r.total) || 0), 0);
+    const dNet = day.reduce((a, r) => a + (Number(r.netR) || 0), 0);
+    const nice = new Date(date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return '<div class="dayhead"><h3>📅 ' + esc(nice) + " (" + esc(date) + ')</h3>' +
+      '<span class="badge prov">' + dTotal + ' trades</span>' +
+      '<span class="badge ' + (dNet >= 0 ? "yes" : "no") + '">Net ' + fmtR(dNet) + "</span></div>" +
+      day.map((r) => {
+        const trades = Array.isArray(r.trades) ? r.trades : [];
+        const tradeRows = trades.length
+          ? trades.map((t) => "<tr><td>" + esc(t.time || "—") + " PKT</td>" +
+              "<td><b>" + esc(t.chart || r.chart || "—") + "</b><br><small>" + esc(t.symbol || r.symbol || "") + "</small></td>" +
+              "<td>" + esc(t.timeframe || r.timeframe || "4h") + "</td>" +
+              '<td><b class="' + (t.direction === "BUY" ? "pos" : "neg") + '">' + esc(t.direction || "") + "</b></td>" +
+              "<td>" + fmtNum(t.entry) + "</td><td>" + fmtNum(t.sl) + "</td><td>" + fmtNum(t.tp) + "</td>" +
+              '<td class="' + ((Number(t.r) || 0) >= 0 ? "pos" : "neg") + '">' +
+              (t.open ? "⏳ Open " : (Number(t.r) > 0 ? "✅ Profit " : "❌ Loss ")) + fmtR(t.r) + "</td></tr>").join("")
+          : '<tr><td colspan="8" class="empty">Is din is method ka koi trade nahi mila.</td></tr>';
+        return '<div class="card" style="margin:0 0 14px;padding:18px">' +
+          "<b>" + esc(r.methodName || r.methodId) + "</b> · " + esc(r.chart || "") +
+          " (" + esc(r.symbol || "") + ") · " + esc(r.timeframe || "4h") +
+          " — Trades: <b>" + (Number(r.total) || 0) + "</b> · ✅ Profit: <b>" + (Number(r.profit) || 0) +
+          "</b> · ❌ Loss: <b>" + (Number(r.loss) || 0) + "</b> · ⏳ Open: <b>" + (Number(r.open) || 0) +
+          "</b> · Success: <b>" + (Number(r.success) || 0) + '%</b> · Net: <b class="' +
+          ((Number(r.netR) || 0) >= 0 ? "pos" : "neg") + '">' + fmtR(r.netR) + "</b>" +
+          '<div class="tblwrap" style="margin-top:12px"><table style="min-width:820px"><thead><tr>' +
+          "<th>Time (PKT)</th><th>Chart / Symbol</th><th>Timeframe</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>Result</th>" +
+          "</tr></thead><tbody>" + tradeRows + "</tbody></table></div></div>";
+      }).join("");
+  }).join("");
+}
+$("resSearch").addEventListener("input", renderResults);
+$("resRefreshBtn").onclick = () => { resultsLoaded = false; loadResults(); };
+$("resCsvBtn").onclick = () => {
+  const head = ["Date", "Method", "Chart", "Symbol", "Timeframe", "Time PKT", "Direction", "Entry", "SL", "TP", "Result R", "Open"];
+  const cell = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const rows = [];
+  dailyResults.forEach((r) => {
+    const trades = Array.isArray(r.trades) ? r.trades : [];
+    if (!trades.length) rows.push([r.date, r.methodName, r.chart, r.symbol, r.timeframe, "", "NO TRADE", "", "", "", r.netR, ""].map(cell).join(","));
+    trades.forEach((t) => rows.push([r.date, r.methodName, t.chart || r.chart, t.symbol || r.symbol,
+      t.timeframe || r.timeframe, t.time, t.direction, t.entry, t.sl, t.tp, t.r, t.open ? "Yes" : "No"].map(cell).join(",")));
+  });
+  const blob = new Blob(["\ufeff" + head.map(cell).join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "daily-results.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
 
 async function loadLessons() {
   lecNote("⏳ Lectures load ho rahe hain…", "info");
