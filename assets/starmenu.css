@@ -1,4 +1,4 @@
-/* Star Menu + bottom bar — professional glass/gold (2026-12-28k)
+/* Star Menu + bottom bar — professional glass/gold (2026-12-28m)
    Self-contained: method pages load this directly, and starmenu.js also
    injects the same rules so the menu is never unstyled on any page. */
 .menuoverlay{position:fixed;inset:0;background:rgba(2,6,16,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:100000;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -50,7 +50,7 @@ nav.bottomnav a:active{color:#f6d58a}
 @media(prefers-reduced-motion:reduce){.menudrawer,.menuoverlay{transition:none}}
 body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
-/* ===== Moving animations — real/live smooth (2026-12-28k) ===== */
+/* ===== Moving animations — real/live smooth (2026-12-28m) ===== */
 @keyframes starBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes starRing{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
 @keyframes starShine{0%{transform:translateX(-140%) rotate(20deg)}55%,100%{transform:translateX(240%) rotate(20deg)}}
@@ -112,29 +112,27 @@ nav.bottomnav a:active{transform:scale(.94)}
   .menudrawer,.menuoverlay,.mgroup-panel,.menudrawer .mlink,.chipscroll button{transition:none!important}
 }
 
-/* ===== Bull/Bear Star Menu — moving CSS/SVG design (2026-12-28k) ===== */
-.starwrap{flex:1.7!important;padding-bottom:6px}
-.starbtn{width:min(196px,46vw)!important;height:64px!important;border-radius:18px!important;margin-top:-24px!important;overflow:hidden!important;position:relative!important;
- background:radial-gradient(circle at 50% 38%,rgba(246,213,138,.95),rgba(232,182,76,.35) 24%,transparent 46%),linear-gradient(90deg,#3a0508 0%,#160a18 34%,#071426 50%,#062015 68%,#031a0c 100%)!important;
- border:2px solid rgba(246,213,138,.9)!important;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(232,182,76,.45),inset 0 0 24px rgba(0,0,0,.65)!important;color:#fff!important}
-.starbtn::before{inset:0!important;border-radius:18px!important;border:1px solid rgba(255,243,207,.65)!important;animation:smGlow 2.4s ease-in-out infinite!important}
-.starbtn::after{top:-20%!important;bottom:-20%!important;width:34%!important;border-radius:0!important;z-index:6}
+/* ===== Star Menu image button — bull/bear artwork (2026-12-28m) ===== */
+body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
+.bottominner{justify-content:center!important}
+.starwrap{flex:0 0 auto!important;display:flex!important;justify-content:center!important;padding-bottom:6px}
+.starbtn{width:min(244px,72vw)!important;height:112px!important;border-radius:20px!important;margin-top:-42px!important;overflow:hidden!important;position:relative!important;padding:0!important;
+ background:#050b18 url("/assets/star-menu.jpg?v=20261228m") center 47%/cover no-repeat!important;
+ border:2px solid rgba(246,213,138,.95)!important;color:#fff!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px rgba(232,182,76,.5),-10px 0 24px rgba(255,45,45,.28),10px 0 24px rgba(0,230,118,.28)!important;
+ animation:starBreathe 2.6s ease-in-out infinite,smPulse 2.6s ease-in-out infinite!important;transition:transform .18s ease,box-shadow .3s ease!important}
+.starbtn::before{content:""!important;position:absolute!important;inset:0!important;border-radius:18px!important;border:1px solid rgba(255,243,207,.7)!important;pointer-events:none!important;z-index:3!important;animation:smGlow 2.4s ease-in-out infinite!important}
+.starbtn::after{content:""!important;position:absolute!important;top:-25%!important;bottom:-25%!important;left:0!important;width:34%!important;border-radius:0!important;pointer-events:none!important;z-index:4!important;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)!important;animation:starShine 3.8s ease-in-out infinite!important}
+.starbtn:hover{box-shadow:0 14px 36px rgba(0,0,0,.65),0 0 34px rgba(232,182,76,.75),-12px 0 30px rgba(255,45,45,.4),12px 0 30px rgba(0,230,118,.4)!important}
+.starbtn:active{animation:none!important;transform:scale(.96)!important}
+.starbtn:focus-visible{outline:3px solid #f6d58a!important;outline-offset:3px!important}
 .starlabel{display:none!important}
-.sm-art{position:absolute;inset:0;display:block;overflow:hidden;border-radius:16px}
-.sm-art svg{width:100%;height:100%;display:block}
-.sm-bear{animation:smBear 1.8s ease-in-out infinite;transform-origin:38px 42px;filter:drop-shadow(0 0 7px rgba(255,45,45,.95))}
-.sm-bull{animation:smBull 1.8s ease-in-out infinite;transform-origin:182px 42px;filter:drop-shadow(0 0 7px rgba(0,255,120,.9))}
-.sm-coin{animation:smCoin 2.2s ease-in-out infinite;transform-origin:110px 29px;filter:drop-shadow(0 0 10px rgba(255,205,60,.95))}
-.sm-star{animation:smStar 2.2s ease-in-out infinite;transform-origin:110px 29px}
-.sm-candle{animation:smCandle 1.15s ease-in-out infinite alternate}
-.sm-candle.c2{animation-delay:.25s}.sm-candle.c3{animation-delay:.5s}.sm-candle.c4{animation-delay:.15s}.sm-candle.c5{animation-delay:.4s}
-.sm-sweep{animation:smSweep 3.4s ease-in-out infinite}
-@keyframes smBear{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(3px) rotate(-2deg)}}
-@keyframes smBull{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-3px) rotate(2deg)}}
-@keyframes smCoin{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes smStar{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
-@keyframes smCandle{from{opacity:.45}to{opacity:1}}
-@keyframes smGlow{0%,100%{box-shadow:inset 0 0 12px rgba(255,45,45,.35),inset 0 0 18px rgba(0,255,120,.22)}50%{box-shadow:inset 0 0 26px rgba(255,45,45,.65),inset 0 0 30px rgba(0,255,120,.45)}}
-@keyframes smSweep{0%{transform:translateX(-90px);opacity:0}35%{opacity:.8}70%,100%{transform:translateX(90px);opacity:0}}
-@media(max-width:380px){.starbtn{width:min(172px,48vw)!important;height:58px!important}}
-@media(prefers-reduced-motion:reduce){.sm-bear,.sm-bull,.sm-coin,.sm-star,.sm-candle,.sm-sweep{animation:none!important}}
+.sm-shine{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:18px;
+ background:radial-gradient(circle at 50% 38%,rgba(255,220,120,.28),transparent 34%),linear-gradient(180deg,rgba(255,255,255,.10),transparent 38%,rgba(0,0,0,.22));
+ animation:smSheen 2.6s ease-in-out infinite}
+@keyframes smPulse{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.14) saturate(1.18)}}
+@keyframes smSheen{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes smGlow{0%,100%{box-shadow:inset 0 0 12px rgba(255,45,45,.32),inset 0 0 18px rgba(0,255,120,.22)}50%{box-shadow:inset 0 0 28px rgba(255,45,45,.6),inset 0 0 32px rgba(0,255,120,.42)}}
+@media(max-width:380px){.starbtn{width:min(220px,74vw)!important;height:102px!important;margin-top:-38px!important}}
+@media(prefers-reduced-motion:reduce){.starbtn,.starbtn::before,.starbtn::after,.sm-shine{animation:none!important}}
