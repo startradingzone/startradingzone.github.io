@@ -354,12 +354,12 @@ nav.bottomnav a:active{transform:scale(.94)}
 }
 
 
-/* ===== Star Menu image button — bull/bear artwork (2026-12-28m) ===== */
+/* ===== Star Menu video button — bull/bear artwork (2026-12-28n) ===== */
 body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 .bottominner{justify-content:center!important}
 .starwrap{flex:0 0 auto!important;display:flex!important;justify-content:center!important;padding-bottom:6px}
 .starbtn{width:min(244px,72vw)!important;height:112px!important;border-radius:20px!important;margin-top:-42px!important;overflow:hidden!important;position:relative!important;padding:0!important;
- background:#050b18 url("/assets/star-menu.jpg?v=20261228m") center 47%/cover no-repeat!important;
+ background:#050b18!important;
  border:2px solid rgba(246,213,138,.95)!important;color:#fff!important;
  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px rgba(232,182,76,.5),-10px 0 24px rgba(255,45,45,.28),10px 0 24px rgba(0,230,118,.28)!important;
  animation:starBreathe 2.6s ease-in-out infinite,smPulse 2.6s ease-in-out infinite!important;transition:transform .18s ease,box-shadow .3s ease!important}
@@ -370,6 +370,7 @@ body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 .starbtn:active{animation:none!important;transform:scale(.96)!important}
 .starbtn:focus-visible{outline:3px solid #f6d58a!important;outline-offset:3px!important}
 .starlabel{display:none!important}
+.sm-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;object-fit:cover;object-position:center 47%;pointer-events:none;border-radius:18px}
 .sm-shine{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:18px;
  background:radial-gradient(circle at 50% 38%,rgba(255,220,120,.28),transparent 34%),linear-gradient(180deg,rgba(255,255,255,.10),transparent 38%,rgba(0,0,0,.22));
  animation:smSheen 2.6s ease-in-out infinite}
@@ -379,6 +380,17 @@ body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:380px){.starbtn{width:min(220px,74vw)!important;height:102px!important;margin-top:-38px!important}}
 @media(prefers-reduced-motion:reduce){.starbtn,.starbtn::before,.starbtn::after,.sm-shine{animation:none!important}}
 
+
+/* ===== Star Menu landscape responsive - screen hisaab auto adjust (2026-12-28o) ===== */
+:root{--sm-w:clamp(196px,64vw,300px)}
+@media(min-width:768px){:root{--sm-w:clamp(280px,38vw,340px)}}
+@media(min-width:1200px){:root{--sm-w:clamp(300px,24vw,340px)}}
+@media(max-height:500px) and (orientation:landscape){:root{--sm-w:clamp(170px,28vw,230px)}}
+nav.bottomnav{padding-top:10px}
+.bottominner{max-width:100%!important;padding:0 12px;box-sizing:border-box}
+.starwrap{width:100%;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.starbtn{width:var(--sm-w)!important;height:auto!important;aspect-ratio:11/5!important;margin-top:0!important;max-width:calc(100vw - 24px)!important}
+body{padding-bottom:calc(var(--sm-w) * 0.4545 + 36px + env(safe-area-inset-bottom,0px))!important}
 </style>
 <!-- Site-wide login guard: sirf verified login walay users -->
 <script>document.documentElement.style.visibility="hidden";</script>
@@ -453,6 +465,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var btn=document.getElementById('starMenuBtn'),drawer=document.getElementById('menuDrawer'),
       overlay=document.getElementById('menuOverlay'),close=document.getElementById('menuClose');
   var groups=drawer.querySelectorAll('.mgroup');
+  var smVideo=btn.querySelector('.sm-video');if(smVideo){smVideo.muted=true;var smPlay=smVideo.play();if(smPlay&&smPlay.catch)smPlay.catch(function(){});}
   function setGroup(btn,open){var panel=document.getElementById(btn.getAttribute('aria-controls'));if(!panel)return;btn.setAttribute('aria-expanded',open?'true':'false');panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',open?'false':'true');}
   function closeGroups(){groups.forEach(function(btn){setGroup(btn,false)});}
   groups.forEach(function(btn){btn.addEventListener('click',function(){setGroup(btn,btn.getAttribute('aria-expanded')!=='true')})});
@@ -523,7 +536,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <nav class="bottomnav" aria-label="Bottom">
   <div class="bottominner">
     <div class="starwrap">
-      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein"><span class="sm-shine" aria-hidden="true"></span></button>
+      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein"><video class="sm-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/assets/star-menu.mp4?v=20261228o" type="video/mp4"></video><span class="sm-shine" aria-hidden="true"></span></button>
       <span class="starlabel">Star Menu</span>
     </div>
   </div>
