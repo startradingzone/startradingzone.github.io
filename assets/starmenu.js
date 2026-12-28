@@ -4,6 +4,13 @@ var links=
 '<div class="menulabel">Trading</div>'+
 '<a class="mlink hot" href="/ict-smc-signals/"><span class="ic">🎯</span>ICT/SMC Signals</a>'+
 '<a class="mlink" href="/star-method/"><span class="ic">⭐</span>Star Method</a>'+
+'<div class="menulabel">⭐ 50%+ Methods (4h)</div>'+
+'<a class="mlink" href="/star-method/gold-momentum/"><span class="ic">🥇</span><span>Gold Momentum<small data-method-stat="gold-momentum" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
+'<a class="mlink" href="/star-method/gold-donchian/"><span class="ic">📦</span><span>Gold Donchian<small data-method-stat="gold-donchian" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
+'<a class="mlink" href="/star-method/gold-nykz/"><span class="ic">🗽</span><span>Gold NY Killzone<small data-method-stat="gold-nykz" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
+'<a class="mlink" href="/star-method/gold-fvg/"><span class="ic">🧲</span><span>Gold FVG + Volume<small data-method-stat="gold-fvg" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
+'<a class="mlink" href="/star-method/gold-widerange/"><span class="ic">🌊</span><span>Gold Wide Range<small data-method-stat="gold-widerange" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
+'<a class="mlink" href="/star-method/btc-ema-cross/"><span class="ic">₿</span><span>BTC EMA Cross<small data-method-stat="btc-ema-cross" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>'+
 '<a class="mlink" href="/"><span class="ic">📈</span>Live Chart</a>'+
 '<a class="mlink" href="/lessons/"><span class="ic">🎓</span>ICT/SMC Lessons</a>'+
 '<a class="mlink" href="/gold-order-flow/"><span class="ic">🔥</span>Order Flow</a>'+
@@ -51,5 +58,6 @@ function init(){
   drawer.querySelectorAll('a.mlink').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 }
+if(!window.StarMethods){var ms=document.createElement('script');ms.src='/assets/methods.js?v=20261228c';document.head.appendChild(ms);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
