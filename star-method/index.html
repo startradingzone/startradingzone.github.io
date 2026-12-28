@@ -34,6 +34,8 @@ h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
 .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cards.single{grid-template-columns:1fr}
+[hidden]{display:none!important}
 @media(max-width:860px){.grid,.cards{grid-template-columns:1fr}.livebar{margin-left:0;width:100%}}
 .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}.sub{color:var(--mut);font-size:.88rem}
@@ -121,11 +123,12 @@ setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){l
 <div class="lv tp"><div class="k">TARGET</div><div class="v" id="selTP">—</div></div>
 </div>
 <ul class="check" id="selCheck"></ul>
+<p class="sub" id="selBacktest" style="text-align:left"></p>
 </div>
 </section>
 </div>
 
-<div class="cards">
+<div class="cards" id="methodCards">
 <section class="signal none" id="goldCard">
 <div class="tag">🥇 GOLD — STAR SESSION BREAK • 15m</div>
 <div class="big" id="goldBig">…</div>
@@ -266,13 +269,26 @@ function paint(prefix,r,dec){
  document.getElementById(prefix+"TP").textContent=fmt(r.tp,dec);
  document.getElementById(prefix+"Check").innerHTML=checkHtml(r.checks);
 }
+var BACKTEST={gold:"Backtest (~83 din, cost ke baad): 70 trades, 41.4% win, +11.4R, max drawdown \u22126.6R. Unseen test: 23 trades, 47.8% win, +8.16R. Past data hai, guarantee nahi.",
+ btc:"Backtest 15m (cost ke baad): 180 trades, 47.8% win, +20.6R, max drawdown \u221210.92R. 1h: 109 trades, +8.28R. Past data hai, guarantee nahi."};
+/* Jo method upar selected card mein hai, woh neeche repeat nahi hoga —
+   neeche sirf doosra method dikhega. */
+function syncCards(){
+ var gold=document.getElementById("goldCard"),btc=document.getElementById("btcCard"),
+     wrap=document.getElementById("methodCards"),note=document.getElementById("selBacktest");
+ gold.hidden=state.key==="XAUUSD";
+ btc.hidden=state.key==="BTCUSD";
+ wrap.classList.toggle("single",gold.hidden||btc.hidden);
+ note.textContent=state.key==="XAUUSD"?BACKTEST.gold:state.key==="BTCUSD"?BACKTEST.btc:"";
+ note.hidden=!note.textContent;
+}
 function load(){
  var jobs=[klines("PAXGUSDT","15m"),klines("BTCUSDT",state.tf)];
  if(state.key!=="XAUUSD"&&state.key!=="BTCUSD")jobs.push(klines(state.sym,state.tf));
  Promise.all(jobs).then(function(all){
   state.gold=analyzeGold(all[0]);
   state.btc=analyzeBTC(all[1],state.tf);
-  paint("gold",state.gold,2);paint("btc",state.btc,1);
+  paint("gold",state.gold,2);paint("btc",state.btc,1);syncCards();
   document.getElementById("btcTag").textContent="₿ BTC — STAR POC PULLBACK • "+state.tf;
   document.getElementById("btcTpK").textContent="TARGET 1:"+state.btc.rr;
   if(state.key==="XAUUSD"){state.chartCandles=all[0];state.chartRes=state.gold;
@@ -322,13 +338,13 @@ function draw(){
  hline(r.price,"rgba(255,255,255,.55)",[2,3],"");
 }
 document.addEventListener("stz-symbol-change",function(e){var s=e.detail.symbol;
- state.key=s.key;state.sym=s.feed;state.label=s.label;state.dec=s.dec;load();});
+ state.key=s.key;state.sym=s.feed;state.label=s.label;state.dec=s.dec;syncCards();load();});
 document.getElementById("tfSeg").addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b)return;
  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
  b.classList.add("on");state.tf=b.dataset.tf;load();});
 window.addEventListener("resize",draw);
-load();setInterval(load,15000);
+syncCards();load();setInterval(load,15000);
 var lastPrice=null;
 function tick(){api("/api/v3/ticker/price?symbol="+state.sym).then(function(d){
  var price=parseFloat(d.price);if(!price)return;
@@ -355,6 +371,6 @@ try {
 }
 </script>
 <script type="module" src="/assets/track.js"></script>
-<script src="/assets/starmenu.js?v=20261228b"></script>
+<script src="/assets/starmenu.js?v=20261228f"></script>
 </body>
 </html>
