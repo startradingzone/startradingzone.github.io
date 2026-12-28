@@ -106,7 +106,7 @@ function updateMenu(){
     if(METHODS[id].sym!==sym)return;
     var s=todayStats(id,K);
     document.querySelectorAll('[data-method-stat="'+id+'"]').forEach(function(el){
-      el.textContent='Aaj: '+s.total+' trades • ✅'+s.profit+' profit • ❌'+s.loss+' loss'+(s.open?' • ⏳'+s.open+' open':'');
+      var closed=s.profit+s.loss;el.textContent='Aaj: '+s.total+' trades • ✅'+s.profit+' profit • ❌'+s.loss+' loss'+(closed?' • Success '+Math.round(s.profit/closed*100)+'%':'')+(s.open?' • ⏳'+s.open+' open':'');
     });
    });
   }).catch(function(){});
@@ -156,9 +156,6 @@ function draw(K,X,levels,markers,extra){
 }
 function renderPage(){
  var id=document.body.getAttribute('data-method');if(!id||!METHODS[id])return;
- var others=document.getElementById('others');
- if(others)others.innerHTML=Object.keys(METHODS).filter(function(x){return x!==id;}).map(function(x){
-   return '<a class="other glass" href="'+METHODS[x].href+'">'+METHODS[x].icon+' '+METHODS[x].name+'<small data-method-stat="'+x+'">Aaj: load…</small></a>';}).join('');
  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'long',year:'numeric'});
  var sym=METHODS[id].sym,K=null;
  function load(){
@@ -186,6 +183,7 @@ function renderPage(){
    document.getElementById('tLoss').textContent=st.loss;
    document.getElementById('tOpen').textContent=st.open;
    document.getElementById('tR').textContent=(st.net>=0?'+':'')+st.net.toFixed(2)+'R';
+   var closedToday=st.profit+st.loss,succEl=document.getElementById('tSuccess');if(succEl)succEl.textContent=closedToday?Math.round(st.profit/closedToday*100)+'%':'–';
    document.getElementById('todayList').innerHTML=st.list.length?st.list.map(function(t){
      var time=new Date(t.entryTime).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'});
      return '<div class="trow"><span>'+time+' PKT</span><b class="'+(t.dir===1?'pos':'neg')+'">'+(t.dir===1?'BUY':'SELL')+'</b><span>Entry '+fmt(t.entry)+'</span><b class="'+(t.r>=0?'pos':'neg')+'">'+(t.open?'⏳ Open ':'')+(t.r>=0?'+':'')+t.r.toFixed(2)+'R</b></div>';
