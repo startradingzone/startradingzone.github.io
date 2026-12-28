@@ -1,4 +1,4 @@
-/* Star Menu + bottom bar — professional glass/gold (2026-12-28f)
+/* Star Menu + bottom bar — professional glass/gold (2026-12-28h)
    Self-contained: method pages load this directly, and starmenu.js also
    injects the same rules so the menu is never unstyled on any page. */
 .menuoverlay{position:fixed;inset:0;background:rgba(2,6,16,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:100000;opacity:0;pointer-events:none;transition:opacity .25s ease}
