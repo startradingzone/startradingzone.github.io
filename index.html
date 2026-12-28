@@ -321,8 +321,11 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   <div class="menuhead"><b>⭐ Star Menu</b><button class="menuclose" id="menuClose" type="button" aria-label="Close menu">✕</button></div>
 <div class="menulabel">Trading</div>
 <a class="mlink hot" href="/ict-smc-signals/"><span class="ic">🎯</span>ICT/SMC Signals</a>
+<button class="mlink mgroup" type="button" aria-expanded="false" aria-controls="starMethodPanel"><span class="ic">⭐</span><span>Star Method<small>Gold aur BTC — 2 methods</small></span><span class="chev" aria-hidden="true">▾</span></button>
+<div class="mgroup-panel" id="starMethodPanel" aria-hidden="true"><div class="mgroup-inner">
 <a class="mlink" href="/star-method/gold/"><span class="ic">🥇</span>Star Method — Gold</a>
 <a class="mlink" href="/star-method/btc/"><span class="ic">₿</span>Star Method — BTC</a>
+</div></div>
 <button class="mlink mgroup" type="button" aria-expanded="false" aria-controls="starSignalPanel"><span class="ic">⭐</span><span>Star Signal<small>50%+ Methods (4h) — 6 methods</small></span><span class="chev" aria-hidden="true">▾</span></button>
 <div class="mgroup-panel" id="starSignalPanel" aria-hidden="true"><div class="mgroup-inner">
 <a class="mlink" href="/star-method/gold-momentum/"><span class="ic">🥇</span><span>Gold Momentum<small data-method-stat="gold-momentum" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
@@ -360,11 +363,12 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 document.addEventListener('DOMContentLoaded',function(){
   var btn=document.getElementById('starMenuBtn'),drawer=document.getElementById('menuDrawer'),
       overlay=document.getElementById('menuOverlay'),close=document.getElementById('menuClose');
-  var groupBtn=drawer.querySelector('.mgroup'),groupPanel=drawer.querySelector('.mgroup-panel');
-  function setGroup(open){if(!groupBtn||!groupPanel)return;groupBtn.setAttribute('aria-expanded',open?'true':'false');groupPanel.classList.toggle('open',open);groupPanel.setAttribute('aria-hidden',open?'false':'true');}
-  if(groupBtn)groupBtn.addEventListener('click',function(){setGroup(groupBtn.getAttribute('aria-expanded')!=='true')});
+  var groups=drawer.querySelectorAll('.mgroup');
+  function setGroup(btn,open){var panel=document.getElementById(btn.getAttribute('aria-controls'));if(!panel)return;btn.setAttribute('aria-expanded',open?'true':'false');panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',open?'false':'true');}
+  function closeGroups(){groups.forEach(function(btn){setGroup(btn,false)});}
+  groups.forEach(function(btn){btn.addEventListener('click',function(){setGroup(btn,btn.getAttribute('aria-expanded')!=='true')})});
   function setMenu(open){
-    if(!open)setGroup(false);
+    if(!open)closeGroups();
     drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
     drawer.setAttribute('aria-hidden',open?'false':'true');
