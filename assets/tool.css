@@ -233,3 +233,65 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 }
 
 .toolhead{max-width:1280px;margin:auto;padding:10px 12px 0}.toolhead h1{font-size:clamp(20px,5vw,28px);margin:6px 0 2px}.backlink{color:#f6d58a;text-decoration:none;font-weight:800;font-size:14px}.article{max-width:860px;margin:auto;padding:10px 16px 30px;line-height:1.65;color:#d7e3ef}.article h2{color:#f6d58a}.article a{color:#f6d58a}header{top:33px}
+
+/* ===== Moving animations — real/live smooth (2026-12-28j) ===== */
+@keyframes starBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes starRing{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@keyframes starShine{0%{transform:translateX(-140%) rotate(20deg)}55%,100%{transform:translateX(240%) rotate(20deg)}}
+@keyframes starSpinSlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes navRise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes goldLine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes linkIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes chipGlow{0%,100%{box-shadow:0 0 0 0 rgba(232,182,76,.0),0 4px 14px rgba(232,182,76,.25)}50%{box-shadow:0 0 0 5px rgba(232,182,76,.16),0 6px 20px rgba(232,182,76,.45)}}
+@keyframes labelGlow{0%,100%{text-shadow:0 0 0 rgba(246,213,138,0)}50%{text-shadow:0 0 12px rgba(246,213,138,.85)}}
+nav.bottomnav{animation:navRise .65s cubic-bezier(.22,1,.36,1) both}
+nav.bottomnav::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(232,182,76,.9),#fff3cf,rgba(232,182,76,.9),transparent);
+  background-size:200% 100%;animation:goldLine 3.2s linear infinite}
+nav.bottomnav a{transition:color .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+nav.bottomnav a b{animation:iconFloat 3s ease-in-out infinite}
+nav.bottomnav a:last-child b{animation-delay:1.5s}
+nav.bottomnav a:hover b,nav.bottomnav a:active b{animation:none;transform:translateY(-4px) scale(1.18)}
+nav.bottomnav a:active{transform:scale(.94)}
+.starbtn{position:relative;overflow:visible;animation:starBreathe 2.6s ease-in-out infinite;transition:box-shadow .3s ease}
+.starbtn::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(232,182,76,.75);pointer-events:none;animation:starRing 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.starbtn::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:38%;border-radius:50%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:starShine 3.8s ease-in-out infinite}
+.starbtn:hover{box-shadow:0 12px 32px rgba(232,182,76,.7),0 0 0 3px rgba(232,182,76,.8)}
+.starbtn:active{animation:none;transform:scale(.9) rotate(-14deg);transition:transform .12s ease}
+.starlabel{animation:labelGlow 2.6s ease-in-out infinite}
+.menuoverlay{transition:opacity .38s cubic-bezier(.22,1,.36,1)}
+.menudrawer{transition:transform .5s cubic-bezier(.22,1,.36,1),visibility .5s}
+.menudrawer.open .mlink,.menudrawer.open .menulabel,.menudrawer.open .menuhead{animation:linkIn .5s cubic-bezier(.22,1,.36,1) both}
+.menudrawer.open .mlink:nth-of-type(1){animation-delay:.05s}.menudrawer.open .mlink:nth-of-type(2){animation-delay:.09s}
+.menudrawer.open .mlink:nth-of-type(3){animation-delay:.13s}.menudrawer.open .mlink:nth-of-type(4){animation-delay:.17s}
+.menudrawer.open .mlink:nth-of-type(5){animation-delay:.21s}.menudrawer.open .mlink:nth-of-type(6){animation-delay:.25s}
+.menudrawer.open .mlink:nth-of-type(7){animation-delay:.29s}.menudrawer.open .mlink:nth-of-type(8){animation-delay:.33s}
+.menudrawer .mlink{transition:transform .28s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease}
+.menudrawer .mlink:hover{transform:translateX(5px)}
+.menudrawer .mlink:active{transform:scale(.97)}
+.menudrawer .mlink .ic{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.menudrawer .mlink:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.mgroup-panel{transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+.mgroup-panel.open .mgroup-inner .mlink{animation:linkIn .45s cubic-bezier(.22,1,.36,1) both}
+.mgroup-panel.open .mgroup-inner .mlink:nth-child(2){animation-delay:.06s}
+.mgroup-panel.open .mgroup-inner .mlink:nth-child(3){animation-delay:.12s}
+.mgroup-panel.open .mgroup-inner .mlink:nth-child(4){animation-delay:.18s}
+.mgroup-panel.open .mgroup-inner .mlink:nth-child(5){animation-delay:.24s}
+.mgroup-panel.open .mgroup-inner .mlink:nth-child(6){animation-delay:.3s}
+.menudrawer button.mlink .chev{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.chipscroll button,.chip{animation:chipIn .55s cubic-bezier(.22,1,.36,1) both;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.chipscroll button:nth-child(2){animation-delay:.05s}.chipscroll button:nth-child(3){animation-delay:.1s}
+.chipscroll button:nth-child(4){animation-delay:.15s}.chipscroll button:nth-child(5){animation-delay:.2s}
+.chipscroll button:nth-child(6){animation-delay:.25s}.chipscroll button:nth-child(7){animation-delay:.3s}
+.chipscroll button:nth-child(8){animation-delay:.35s}
+.chipscroll button:hover,.chip:hover{transform:translateY(-2px) scale(1.04)}
+.chipscroll button:active,.chip:active{transform:scale(.92)}
+.chipscroll button.active,button.active.chip{animation:chipIn .55s cubic-bezier(.22,1,.36,1) both,chipGlow 2.2s ease-in-out .6s infinite}
+@media(prefers-reduced-motion:reduce){
+  nav.bottomnav,nav.bottomnav::before,nav.bottomnav a b,.starbtn,.starbtn::before,.starbtn::after,.starlabel,
+  .menudrawer.open .mlink,.mgroup-panel.open .mlink,.chipscroll button,.chip{animation:none!important}
+  .menudrawer,.menuoverlay,.mgroup-panel,.menudrawer .mlink,.chipscroll button{transition:none!important}
+}
