@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://startradingzone.github.io/fundamentals/">
 <script>document.documentElement.style.visibility="hidden";</script>
 <script type="module">import{guardPage}from"/assets/auth.js";guardPage();setTimeout(()=>{if(document.documentElement.style.visibility==="hidden")location.replace("/login/?next="+encodeURIComponent(location.pathname))},12000)</script>
-<link rel="stylesheet" href="/assets/starmenu.css?v=20261228u">
+<link rel="stylesheet" href="/assets/starmenu.css?v=20261228v">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#173a63,transparent),linear-gradient(180deg,#071426,#040b16);color:#eaf1fb;padding-bottom:130px}
 .wrap{max-width:1100px;margin:auto;padding:18px 14px}h1{font-size:clamp(28px,6vw,46px);margin:8px 0}h1 span{color:#f6d58a}h2{color:#f6d58a;margin:26px 0 10px}.sub{color:#a9bccd}
@@ -14,6 +14,12 @@
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #1e3a57;text-align:left}th{color:#f6d58a}
 .widget{height:560px;border-radius:18px;overflow:hidden;border:1px solid rgba(232,182,76,.35);background:#0b1c33}.widget iframe{width:100%;height:100%}
 a{color:#f6d58a}.warn{border-left:4px solid #ff5252;background:rgba(255,82,82,.08);padding:12px 16px;border-radius:0 14px 14px 0}
+
+.simple{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.scard{background:#0b1c33;border:1px solid #23405f;border-radius:16px;padding:14px;line-height:1.55}
+.scard b{font-size:17px}.red{border-left:6px solid #ff5252}.yellow{border-left:6px solid #ffd54f}.green{border-left:6px solid #2ee66b}.grey{border-left:6px solid #90a4ae}
+.news-card{background:#0b1c33;border:1px solid #23405f;border-radius:16px;padding:14px;margin:10px 0;line-height:1.55}
+.news-card .time{font-size:20px;font-weight:900;color:#f6d58a}.asar{background:rgba(246,213,138,.08);border-radius:12px;padding:10px;margin-top:8px}
 </style></head><body><div class="wrap">
 <p><a href="/">← Live Chart</a></p><h1>🥇 <span>Gold Fundamentals</span></h1>
 <p class="sub">Economic calendar, live news, DXY, rates, CPI, NFP, FOMC — Sirf XAUUSD (Gold) par asar samjho. Red news par trade se pehle rukna seekho.</p>
@@ -29,8 +35,20 @@ a{color:#f6d58a}.warn{border-left:4px solid #ff5252;background:rgba(255,82,82,.0
 {"symbols":[{"proName":"TVC:DXY","title":"DXY Dollar Index"},{"proName":"OANDA:XAUUSD","title":"Gold"},{"proName":"TVC:US10Y","title":"US 10Y Yield"},{"proName":"ECONOMICS:USINTR","title":"Fed Rate"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
 </script></div>
 
-<h2>📅 Economic Calendar — CPI, NFP, FOMC</h2>
-<p class="mut">Red folder = high impact. News se 15 minute pehle aur baad mein naya trade na lo, spread barh jata hai.</p>
+
+<h2>📰 News Samajhna Asan Hai</h2>
+<p class="mut">Calendar English mein hota hai, ghabrana nahi. Sirf 3 cheezain dekho: <b>rang</b>, <b>time (Pakistan time)</b>, aur <b>Gold par asar</b>. Neeche har news ke card mein asar Roman Urdu mein likha hai.</p>
+<div class="simple">
+<div class="scard red"><b>🔴 Laal (Red) News</b><br>Bari news hai. Gold tez upar/neeche ho sakta hai.<br><b>Trade na lo</b> — news se 15 minute pehle aur 15 minute baad ruk jao.</div>
+<div class="scard yellow"><b>🟡 Peeli (Yellow) News</b><br>Darmiyani news hai. Thoda move aa sakta hai.<br><b>Ehtiyaat karo</b> — setup mazboot ho tab hi socho, lot chhota rakho.</div>
+<div class="scard green"><b>🟢 Hari (Green) News</b><br>Chhoti news hai. Aam tor par Gold par bara asar nahi hota.<br>Apne method ke setup par chalo.</div>
+<div class="scard grey"><b>🕐 Time = Pakistan Time</b><br>Calendar ka time aap ke mobile ke Pakistan time (PKT) mein dikhta hai. Masalan <b>23:00</b> matlab raat 11 baje, <b>18:55</b> matlab shaam 6:55.</div>
+</div>
+<div class="scard"><b>News card kaisay parhain?</b><br>1️⃣ Pehle rang dekho — laal hai to ruk jao.<br>2️⃣ Phir time dekho — news kitne baje hai (PKT).<br>3️⃣ Phir neeche “Gold par asar” parho — news achi aaye to Gold kidhar, buri aaye to kidhar.</div>
+<h2>📅 Aaj / Is Haftay Ki News — Simple Cards</h2>
+<div id="newsCards"><p class="mut">News load ho rahi hai…</p></div>
+<h2>📅 English Calendar (sirf time dekhne ke liye) —  — CPI, NFP, FOMC</h2>
+<p class="mut">🔴 Laal = bari news, trade na lo. 🟡 Peeli = ehtiyaat. 🟢 Hari = chhoti news. Time Pakistan time (PKT) hai.</p>
 <div class="widget"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
 {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us"}
@@ -64,5 +82,45 @@ async function load(){await Promise.all([px("PAXGUSDT","gold","goldCh")]);docume
 load();setInterval(load,30000);
 </script>
 <script type="module" src="/assets/track.js"></script>
-<script src="/assets/starmenu.js?v=20261228u"></script>
+<script src="/assets/starmenu.js?v=20261228v"></script>
+
+<script>
+const ASSET="Gold";
+const DICT=[
+[/cpi|inflation/i,"CPI — Mehngai ki report","Mehngai zyada aaye to Dollar mazboot, __A__ neeche dabao mein. Mehngai kam aaye to __A__ upar ja sakta hai."],
+[/nfp|non-farm|employment change|unemployment rate/i,"NFP — America ki Jobs report","Jobs zyada/mazboot aayein to Dollar upar, __A__ neeche. Jobs kamzor aayein to __A__ upar."],
+[/fomc|federal funds|interest rate|fed/i,"FOMC / Fed — Interest Rate ka faisla","Rate kam (cut) ya naram baat ho to __A__ upar. Rate zyada ya sakht baat ho to __A__ neeche. Sab se bari news hai."],
+[/unemployment claims/i,"Unemployment Claims — Berozgar logo ki darkhwastain","Darkhwastain zyada = jobs kamzor = __A__ ko support. Darkhwastain kam = Dollar mazboot = __A__ par dabao."],
+[/retail sales/i,"Retail Sales — Logo ki khareedari","Khareedari zyada = economy mazboot = Dollar upar, __A__ dabao mein. Khareedari kam = __A__ ko support."],
+[/pmi|ism/i,"PMI — Factory / Business ki halat","50 se upar = business barh raha hai, Dollar mazboot, __A__ dabao mein. 50 se neeche = kamzori, __A__ ko support."],
+[/gdp/i,"GDP — Economy ki growth","Growth zyada = Dollar mazboot, __A__ dabao mein. Growth kam = __A__ ko support."],
+[/note auction|bond auction|bill auction/i,"Note/Bond Auction — America ka qarz bechna","Ye chhoti news hai, aam tor par __A__ par bara asar nahi hota. Trade apne setup par karo."],
+[/redbook/i,"Redbook — Dukaano ki haftawar sale","Chhoti news hai, __A__ par aam tor par bara asar nahi hota."],
+[/case-shiller|hpi|home price|housing|building permits/i,"Gharo ki qeemat / Housing news","Chhoti news hai, __A__ par aam tor par bara asar nahi hota."],
+[/crude oil|inventories/i,"Oil ki report","Oil ki khabar hai, __A__ par seedha bara asar aam tor par nahi hota."],
+[/bank holiday/i,"Bank Holiday — Bank band hai","Market mein logo ki tadaad kam hogi, move sust ya achanak ho sakta hai. Ehtiyaat karo."],
+[/speaks|speech/i,"Bari shakhsiyat ki taqreer","Baat sakht ho to Dollar upar, __A__ neeche. Baat naram ho to __A__ upar. Taqreer ke waqt ehtiyaat karo."],
+[/trade balance|wholesale inventories|goods trade/i,"Trade / Stock ki chhoti report","Chhoti news hai, __A__ par aam tor par bara asar nahi hota."],
+];
+function explain(t){for(const [re,name,asar] of DICT){if(re.test(t))return{name,asar:asar.replaceAll("__A__",ASSET)}}return{name:t,asar:"America ki news hai. Result umeed se zyada mazboot aaye to Dollar upar aur "+ASSET+" dabao mein; kamzor aaye to "+ASSET+" ko support mil sakta hai."}}
+function rang(imp){imp=(imp||"").toLowerCase();if(imp==="high")return["red","🔴 Laal — Bari news, trade na lo"];if(imp==="medium")return["yellow","🟡 Peeli — Darmiyani news, ehtiyaat karo"];if(imp==="holiday")return["grey","⚪ Chhutti — Market sust hoga"];return["green","🟢 Hari — Chhoti news"]}
+async function newsCards(){
+ const box=document.getElementById("newsCards");if(!box)return;
+ const urls=["https://nfs.faireconomy.media/ff_calendar_thisweek.json","https://api.allorigins.win/raw?url="+encodeURIComponent("https://nfs.faireconomy.media/ff_calendar_thisweek.json")];
+ let data=null;
+ for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(Array.isArray(d)){data=d;break}}catch(e){}}
+ if(!data){box.innerHTML='<div class="scard yellow"><b>News cards load nahi hue</b><br>Neeche English calendar mein sirf rang aur time dekho: 🔴 laal = bari news, trade na lo. 🟡 peeli = ehtiyaat. 🟢 hari = chhoti news. Time Pakistan time (PKT) hai.</div>';return}
+ const now=Date.now()-6*3600*1000;
+ const rows=data.filter(x=>x.country==="USD"&&new Date(x.date).getTime()>now).slice(0,14);
+ if(!rows.length){box.innerHTML='<div class="scard">Is haftay America ki koi bari news baaki nahi hai.</div>';return}
+ box.innerHTML=rows.map(x=>{
+   const d=new Date(x.date),e=explain(x.title),[cls,label]=rang(x.impact);
+   const din=d.toLocaleDateString("en-PK",{timeZone:"Asia/Karachi",weekday:"long",day:"numeric",month:"long"});
+   const waqt=d.toLocaleTimeString("en-PK",{timeZone:"Asia/Karachi",hour:"numeric",minute:"2-digit",hour12:true});
+   const num=(x.forecast||x.previous)?`<div class="mut">Umeed (Forecast): ${x.forecast||"—"} &nbsp;|&nbsp; Pichli dafa (Previous): ${x.previous||"—"}</div>`:"";
+   return `<div class="news-card ${cls}"><div class="time">🕐 ${waqt} PKT</div><div class="mut">${din}</div><b>${e.name}</b><div>${label}</div>${num}<div class="asar"><b>${ASSET} par asar:</b> ${e.asar}</div></div>`;
+ }).join("");
+}
+newsCards();
+</script>
 </body></html>
