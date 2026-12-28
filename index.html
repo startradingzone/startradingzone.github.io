@@ -215,6 +215,16 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .menudrawer a.mlink:hover,.menudrawer a.mlink:active{background:var(--btn);border-color:var(--btnline)}
 .menudrawer a.mlink .ic{width:24px;text-align:center;font-size:17px;flex:0 0 auto}
 .menudrawer a.mlink.hot{background:linear-gradient(90deg,rgba(232,182,76,.2),rgba(232,182,76,.06));border-color:rgba(232,182,76,.55);color:#f6d58a}
+.menudrawer button.mlink{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;color:#f6d58a;font:inherit;font-size:15.5px;font-weight:700;padding:13px 12px;border-radius:12px;border:1px solid rgba(232,182,76,.55);background:linear-gradient(90deg,rgba(232,182,76,.2),rgba(232,182,76,.06));text-align:left;cursor:pointer;margin-bottom:2px}
+.menudrawer button.mlink small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:2px}
+.menudrawer button.mlink .ic{width:24px;text-align:center;font-size:17px;flex:0 0 auto}
+.menudrawer button.mlink .chev{margin-left:auto;color:#f6d58a;font-size:18px;transition:transform .25s ease}
+.menudrawer button.mlink[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.mgroup-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.mgroup-panel.open{grid-template-rows:1fr}
+.mgroup-inner{overflow:hidden;min-height:0;padding-left:14px}
+.mgroup-inner a.mlink{padding:10px 12px;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.mgroup-panel,.menudrawer button.mlink .chev{transition:none}}
 .menulang{padding:8px 12px}
 .menulang .langbar{font-size:14px}
 @media(max-width:420px){.brand .sub{display:none}.menubtn{padding:11px 13px}}
@@ -312,13 +322,15 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 <div class="menulabel">Trading</div>
 <a class="mlink hot" href="/ict-smc-signals/"><span class="ic">🎯</span>ICT/SMC Signals</a>
 <a class="mlink" href="/star-method/"><span class="ic">⭐</span>Star Method</a>
-<div class="menulabel">⭐ 50%+ Methods (4h)</div>
+<button class="mlink mgroup" type="button" aria-expanded="false" aria-controls="starSignalPanel"><span class="ic">⭐</span><span>Star Signal<small>50%+ Methods (4h) — 6 methods</small></span><span class="chev" aria-hidden="true">▾</span></button>
+<div class="mgroup-panel" id="starSignalPanel" aria-hidden="true"><div class="mgroup-inner">
 <a class="mlink" href="/star-method/gold-momentum/"><span class="ic">🥇</span><span>Gold Momentum<small data-method-stat="gold-momentum" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <a class="mlink" href="/star-method/gold-donchian/"><span class="ic">📦</span><span>Gold Donchian<small data-method-stat="gold-donchian" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <a class="mlink" href="/star-method/gold-nykz/"><span class="ic">🗽</span><span>Gold NY Killzone<small data-method-stat="gold-nykz" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <a class="mlink" href="/star-method/gold-fvg/"><span class="ic">🧲</span><span>Gold FVG + Volume<small data-method-stat="gold-fvg" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <a class="mlink" href="/star-method/gold-widerange/"><span class="ic">🌊</span><span>Gold Wide Range<small data-method-stat="gold-widerange" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <a class="mlink" href="/star-method/btc-ema-cross/"><span class="ic">₿</span><span>BTC EMA Cross<small data-method-stat="btc-ema-cross" style="display:block;color:#9fb3c8;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
+</div></div>
 <a class="mlink" href="/xauusd-live-chart/"><span class="ic">📈</span>Live Chart</a>
 <a class="mlink" href="/lessons/"><span class="ic">🎓</span>ICT/SMC Lessons</a>
 <a class="mlink" href="/gold-order-flow/"><span class="ic">🔥</span>Order Flow</a>
@@ -347,7 +359,11 @@ header{top:33px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 document.addEventListener('DOMContentLoaded',function(){
   var btn=document.getElementById('starMenuBtn'),drawer=document.getElementById('menuDrawer'),
       overlay=document.getElementById('menuOverlay'),close=document.getElementById('menuClose');
+  var groupBtn=drawer.querySelector('.mgroup'),groupPanel=drawer.querySelector('.mgroup-panel');
+  function setGroup(open){if(!groupBtn||!groupPanel)return;groupBtn.setAttribute('aria-expanded',open?'true':'false');groupPanel.classList.toggle('open',open);groupPanel.setAttribute('aria-hidden',open?'false':'true');}
+  if(groupBtn)groupBtn.addEventListener('click',function(){setGroup(groupBtn.getAttribute('aria-expanded')!=='true')});
   function setMenu(open){
+    if(!open)setGroup(false);
     drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
     drawer.setAttribute('aria-hidden',open?'false':'true');
@@ -618,6 +634,6 @@ function googleTranslateElementInit(){
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <script type="module" src="/assets/track.js?v=20261227e"></script>
-<script src="/assets/methods.js?v=20261228c"></script>
+<script src="/assets/methods.js?v=20261228e"></script>
 </body>
 </html>
