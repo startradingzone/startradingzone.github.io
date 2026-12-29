@@ -12,23 +12,23 @@
 <meta property="og:description" content="Apna backtested method: Gold Session Break aur BTC POC Pullback, live checklist ke saath.">
 <meta property="og:url" content="https://startradingzone.github.io/star-method/">
 <style>
-:root{--navy:#071426;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943;--grey:#8b98a9}
+:root{--navy:#eef9ff;--panel:#ffffff;--panel2:#f7fcff;--gold:#0284c7;--gold2:#0369a1;--ink:#142033;--mut:#5b6b80;--line:#dde0e5;--green:#16c784;--red:#ea3943;--grey:#8a99ad}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55;padding-bottom:76px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(3,105,161,.14),transparent 60%),linear-gradient(180deg,var(--navy),#eef9ff);color:var(--ink);line-height:1.55;padding-bottom:76px}
 a{color:var(--gold2)}
-header{position:relative;top:auto!important;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10}
+header{position:relative;top:auto!important;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
 .bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.logo{font-weight:800;letter-spacing:.04em;color:#142033;text-decoration:none}.logo span{color:var(--gold)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
-.pill.solid{background:var(--gold);color:#231a05}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(3,105,161,.08)}
+.pill.solid{background:var(--gold);color:#142033}
 main{max-width:1100px;margin:auto;padding:24px 16px 48px}
 h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .g{color:var(--gold)}
 .lead{color:var(--mut);font-size:1.05rem;max-width:780px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
 .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem}
-.seg button.on{background:var(--gold);color:#231a05}
+.seg button.on{background:var(--gold);color:#142033}
 .livebar{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
@@ -37,8 +37,8 @@ h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .
 .cards.single{grid-template-columns:1fr}
 [hidden]{display:none!important}
 @media(max-width:860px){.grid,.cards{grid-template-columns:1fr}.livebar{margin-left:0;width:100%}}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}.sub{color:var(--mut);font-size:.88rem}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(15,23,42,.10)}
+.card h2{margin:0 0 4px;font-size:1.05rem;color:#142033}.sub{color:var(--mut);font-size:.88rem}
 #chart{width:100%;height:420px;display:block}@media(max-width:560px){#chart{height:320px}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:.82rem;margin-top:8px}
 .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px}
@@ -50,36 +50,37 @@ h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}h1 .
 .signal.none .big{color:var(--grey)}
 .signal .why{color:var(--mut);font-size:.93rem;min-height:1.4em}
 .levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
-.lv{background:#081a2e;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.lv{background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
 .lv .k{font-size:.72rem;letter-spacing:.12em;color:var(--mut);font-weight:700}
 .lv .v{font-size:1.05rem;font-weight:800;margin-top:3px;word-break:break-all}
 .lv.entry .v{color:var(--gold2)}.lv.sl .v{color:var(--red)}.lv.tp .v{color:var(--green)}
 .check{list-style:none;margin:14px 0 0;padding:0;text-align:left}
-.check li{display:flex;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(8,26,46,.55);font-size:.94rem}
+.check li{display:flex;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(240,249,255,.55);font-size:.94rem}
 .check .ic{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:rgba(139,152,169,.18);color:var(--grey)}
 .check li.ok .ic{background:rgba(22,199,132,.18);color:var(--green)}
 .check li.bad .ic{background:rgba(234,57,67,.16);color:var(--red)}
 .check small{display:block;color:var(--mut)}
-.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#d7e3ef}
+.note{border-left:4px solid var(--gold);background:rgba(3,105,161,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#142033}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
-.how b{color:var(--gold2)}.err{color:#ff9aa2}
+.how b{color:var(--gold2)}.err{color:#be123c}
 footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
 footer a{margin:0 6px}
 .livebar{white-space:normal;line-height:1.4}
 @media(max-width:640px){.bar{flex-wrap:nowrap;padding:10px 12px}.pills .pill{display:none}.pills #logoutBtn{display:inline-block}.logo{white-space:nowrap;font-size:.95rem}main{padding:14px 10px 40px}.controls{gap:8px}.controls [data-symbol-selector]{width:100%}}
-#priceLine{font-size:1.15rem;font-weight:800;color:#fff}#priceLine.up{color:var(--green)}#priceLine.down{color:var(--red)}
+#priceLine{font-size:1.15rem;font-weight:800;color:#142033}#priceLine.up{color:var(--green)}#priceLine.down{color:var(--red)}
 
 .chooser{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 @media(max-width:700px){.chooser{grid-template-columns:1fr}}
-.choose{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.choose{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:0 14px 34px rgba(15,23,42,.10)}
 .choose:hover{border-color:var(--gold)}
-.choose .ic{font-size:2.4rem}.choose h2{margin:.3em 0 .2em;color:#fff}.choose p{color:var(--mut);margin:.2em 0}
+.choose .ic{font-size:2.4rem}.choose h2{margin:.3em 0 .2em;color:#142033}.choose p{color:var(--mut);margin:.2em 0}
 .choose .go{color:var(--gold2);font-weight:800;margin-top:12px;display:inline-block}
 .vid{width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border-radius:12px}
 </style>
 <script>document.documentElement.style.visibility="hidden";
 setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
-<link rel="stylesheet" href="/assets/tool.css?v=20261227d">
+<link rel="stylesheet" href="/assets/tool.css?v=20261229o42">
+<link rel="stylesheet" href="/assets/ocean42.css?v=20261229o42">
 </head>
 <body>
 <header><div class="bar">
@@ -108,7 +109,7 @@ setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){l
 </footer>
 <script type="module">
 try {
-  const m = await import("/assets/auth.js?v=20261227g");
+  const m = await import("/assets/auth.js?v=20261229o42");
   m.guardPage({
     bannerEl: document.getElementById("authBanner"),
     userEl: document.getElementById("authUser"),
@@ -118,7 +119,7 @@ try {
   location.replace("/login/?next=" + encodeURIComponent(location.pathname + location.search));
 }
 </script>
-<script type="module" src="/assets/track.js"></script>
-<script src="/assets/starmenu.js?v=20261228g"></script>
+<script type="module" src="/assets/track.js?v=20261229o42"></script>
+<script src="/assets/starmenu.js?v=20261229o42"></script>
 </body>
 </html>
