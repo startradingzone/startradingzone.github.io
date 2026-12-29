@@ -454,6 +454,8 @@ function lecErr(e) {
 $("tabOverview").onclick = () => switchTab("overview");
 $("tabLessons").onclick = () => switchTab("lessons");
 $("tabResults").onclick = () => switchTab("results");
+if (location.hash === "#daily-results") switchTab("results");
+window.addEventListener("hashchange", () => { if (location.hash === "#daily-results") switchTab("results"); });
 function switchTab(which) {
   $("overviewPane").hidden = which !== "overview";
   $("lessonsPane").hidden = which !== "lessons";
