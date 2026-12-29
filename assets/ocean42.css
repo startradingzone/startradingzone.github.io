@@ -97,3 +97,13 @@ nav.bottomnav a:active{color:#0369a1!important}
 .starlabel{color:#0369a1!important;animation:none!important}
 :focus-visible{outline:2px solid #0369a1;outline-offset:2px}
 ::-webkit-scrollbar-thumb{background:#c4cad3;border-radius:999px}
+
+/* Global fix 2026-12-29: grey bar + side cut (sab pages)
+   tool.css ki .bar (grey progress bar, height:12px, overflow:hidden)
+   header ki .bar se takrati thi — Lessons, Risk Calculator aur
+   Star Method pages par oopar grey bar banta tha aur header ka
+   content side se kat jata tha. Header .bar ko hamesha normal rakho. */
+header .bar{height:auto!important;background:transparent!important;
+  border-radius:0!important;overflow:visible!important}
+html,body{overflow-x:clip;max-width:100%}
+img,video,canvas,iframe,svg{max-width:100%}
