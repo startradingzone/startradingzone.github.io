@@ -17,10 +17,13 @@
 })();
 var $=function(id){return document.getElementById(id)};
 var state={}, heatHist=[], lastTrades=[], journal=[], loading=false, lastShownPrice=null, loadSeq=0;
-var SYM=(window.STZ?STZ.get():{key:'XAUUSD',label:'Gold (XAUUSD)',icon:'🥇',feed:'PAXGUSDT',tv:'OANDA:XAUUSD',dec:2,levelDec:0,bucket:1,unit:'oz',whale:2,absorb:3});
+var SYM=(window.STZ?STZ.get():{key:'XAUUSD',label:'Gold (XAUUSD)',icon:'🥇',feed:'PAXGUSDT',tv:'BINANCE:PAXGUSDT',dec:2,levelDec:0,bucket:1,unit:'oz',whale:2,absorb:3});
 function applySymbol(sym,fromTV){
   SYM=sym; heatHist=[]; lastTrades=[]; lastShownPrice=null; state={};
   (document.getElementById('priceLabel')||{}).textContent=sym.icon+' '+sym.label.toUpperCase()+' Live Price';
+  var srcEl=document.getElementById('priceSource');
+  if(srcEl)srcEl.textContent='Source: Binance '+sym.feed+' — chart bhi isi feed par hai'
+    +(sym.key==='XAUUSD'?' • Broker XAUUSD se thora farq ho sakta hai':'');
   Array.prototype.forEach.call(document.querySelectorAll('.symname'),function(el){el.textContent=sym.label;});
   $('price').textContent='Loading…'; $('price').style.color='';
   if(!fromTV&&window.__setTvSymbol)window.__setTvSymbol(sym.tv);
@@ -165,7 +168,19 @@ $('dlj').addEventListener('click',function(){
 renderJ();calc();
 
 function load(){
-  var seq=++loadSeq, feed=SYM.feed;
+  var seq=++loadSeq, feed=SYM.feed, sym=SYM;
+  /* Price foran selected currency ki: halka ticker pehle, baqi data baad mein.
+     BTC select ho to BTC price hi aayegi, Gold ki nahi — seq guard purani
+     currency ka jawab ignore kar deta hai. */
+  api('/api/v3/ticker/price?symbol='+feed).then(function(d){
+    if(seq!==loadSeq)return;
+    var p=+d.price;
+    if(!p)return;
+    $('price').textContent='$'+fmt(p,sym.dec);
+    if(lastShownPrice!==null&&p!==lastShownPrice)$('price').style.color=p>lastShownPrice?'#00c896':'#ff5c5c';
+    lastShownPrice=p;
+    $('livedot').style.background='#00c896';
+  }).catch(function(){});
   Promise.all([
     api('/api/v3/klines?symbol='+feed+'&interval=15m&limit=320'),
     api('/api/v3/aggTrades?symbol='+feed+'&limit=1000'),

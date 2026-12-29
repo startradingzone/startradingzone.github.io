@@ -1,13 +1,15 @@
-/* Global symbol selector — poori website ek hi selected symbol par chalti hai.
+/* Price aur chart EK HI feed par: tv = BINANCE:<feed> (Gold=PAXGUSDT),
+   taake oopar wali price aur chart ki price mein farq na aaye.
+   Global symbol selector — poori website ek hi selected symbol par chalti hai.
    Choice localStorage "stz-symbol" mein save hoti hai; har page wahi symbol kholta hai.
    Free Binance feed pairs: Gold=PAXGUSDT, BTC, EUR, GBP, ETH.
    USD/JPY ka free Binance pair nahi hai, is liye wo list mein nahi. */
 (function () {
   var SYMBOLS = [
-    { key: "XAUUSD", icon: "🥇", short: "Gold", label: "Gold (XAUUSD)", feed: "PAXGUSDT", tv: "OANDA:XAUUSD", dec: 2, levelDec: 0, bucket: 1, unit: "oz", whale: 2, absorb: 3 },
+    { key: "XAUUSD", icon: "🥇", short: "Gold", label: "Gold (XAUUSD)", feed: "PAXGUSDT", tv: "BINANCE:PAXGUSDT", dec: 2, levelDec: 0, bucket: 1, unit: "oz", whale: 2, absorb: 3 },
     { key: "BTCUSD", icon: "₿", short: "BTC", label: "Bitcoin (BTC)", feed: "BTCUSDT", tv: "BINANCE:BTCUSDT", dec: 1, levelDec: 0, bucket: 10, unit: "BTC", whale: 0.5, absorb: 1 },
-    { key: "EURUSD", icon: "€", short: "EUR/USD", label: "EUR/USD", feed: "EURUSDT", tv: "OANDA:EURUSD", dec: 5, levelDec: 4, bucket: 0.0005, unit: "EUR", whale: 50000, absorb: 80000 },
-    { key: "GBPUSD", icon: "£", short: "GBP/USD", label: "GBP/USD", feed: "GBPUSDT", tv: "OANDA:GBPUSD", dec: 5, levelDec: 4, bucket: 0.0005, unit: "GBP", whale: 50000, absorb: 80000 },
+    { key: "EURUSD", icon: "€", short: "EUR/USD", label: "EUR/USD", feed: "EURUSDT", tv: "BINANCE:EURUSDT", dec: 5, levelDec: 4, bucket: 0.0005, unit: "EUR", whale: 50000, absorb: 80000 },
+    { key: "GBPUSD", icon: "£", short: "GBP/USD", label: "GBP/USD", feed: "GBPUSDT", tv: "BINANCE:GBPUSDT", dec: 5, levelDec: 4, bucket: 0.0005, unit: "GBP", whale: 50000, absorb: 80000 },
     { key: "ETHUSD", icon: "Ξ", short: "ETH", label: "Ethereum (ETH)", feed: "ETHUSDT", tv: "BINANCE:ETHUSDT", dec: 2, levelDec: 0, bucket: 1, unit: "ETH", whale: 20, absorb: 30 }
   ];
   function byKey(k) {
