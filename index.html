@@ -527,13 +527,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <div id="tvchart"></div>
       </div>
       <details class="collapse">
-        <summary>📊 Indicators <span class="sumstatus" id="indstatus" role="status">Clean chart — no indicators applied.</span></summary>
-        <div class="collapsebody">
-          <div id="indtoggles"></div>
-          <button id="indclear" type="button">🧹 All off — Clean chart</button>
-        </div>
-      </details>
-      <details class="collapse">
         <summary>⚙️ Chart Settings</summary>
         <div class="collapsebody">
           <div class="tvtoolbar" aria-label="Chart toolbar">
@@ -576,32 +569,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 var tvSymbol=(window.STZ?STZ.get().tv:'BINANCE:PAXGUSDT'),tvInterval='15',tvStyle='1';
-/* Indicators default OFF — the chart loads clean.
-   They apply only when toggled in the side panel. */
-var INDICATORS=[
-  ['EMA','STD;EMA'],
-  ['RSI','STD;RSI'],
-  ['MACD','STD;MACD'],
-  ['VWAP','STD;VWAP'],
-  ['Volume','STD;Volume'],
-  ['Bollinger Bands','STD;Bollinger_Bands'],
-  ['Stochastic','STD;Stochastic'],
-  ['ATR','STD;ATR']
-];
-var tvStudiesOn={};
-function selectedStudies(){
-  return INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
-    .map(function(ind){return ind[1];});
-}
-function updateIndStatus(){
-  var names=INDICATORS.filter(function(ind){return tvStudiesOn[ind[1]];})
-    .map(function(ind){return ind[0];});
-  document.getElementById('indstatus').textContent=names.length
-    ? 'Applied: '+names.join(', ')
-    : 'Clean chart — no indicators applied.';
-}
 var tvWidget=null;
-function loadTV(){
+   function loadTV(){
   try{
     document.getElementById('tvchart').innerHTML='';
     tvWidget=new TradingView.widget({
@@ -609,7 +578,7 @@ function loadTV(){
       timezone:'Asia/Karachi',theme:'light',style:tvStyle,locale:'en',
       allow_symbol_change:true /* chart search ON (Usama: "On kro") */,enable_publishing:false,
       hide_side_toolbar:false,withdateranges:true,
-      studies:selectedStudies(),
+      studies:[],
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
     });
     hookTvSymbolChange(tvWidget);
@@ -650,38 +619,6 @@ function hookTvSymbolChange(w){
     });
   }catch(e){}
 }
-(function buildIndToggles(){
-  var box=document.getElementById('indtoggles');
-  INDICATORS.forEach(function(ind){
-    var name=ind[0],id=ind[1];
-    var b=document.createElement('button');
-    b.type='button';
-    b.className='indbtn';
-    b.setAttribute('aria-pressed','false');
-    b.innerHTML='<span>'+name+'</span><span class="pill">OFF</span>';
-    b.addEventListener('click',function(){
-      tvStudiesOn[id]=!tvStudiesOn[id];
-      b.classList.toggle('on',!!tvStudiesOn[id]);
-      b.setAttribute('aria-pressed',tvStudiesOn[id]?'true':'false');
-      b.querySelector('.pill').textContent=tvStudiesOn[id]?'ON':'OFF';
-      updateIndStatus();
-      loadTV();
-    });
-    box.appendChild(b);
-  });
-  document.getElementById('indclear').addEventListener('click',function(){
-    if(!selectedStudies().length)return;
-    tvStudiesOn={};
-    Array.prototype.forEach.call(box.children,function(b){
-      b.classList.remove('on');
-      b.setAttribute('aria-pressed','false');
-      b.querySelector('.pill').textContent='OFF';
-    });
-    updateIndStatus();
-    loadTV();
-  });
-  updateIndStatus();
-})();
 function chipGroup(elId,items,onPick,initial){
   var box=document.getElementById(elId);
   items.forEach(function(item,idx){
