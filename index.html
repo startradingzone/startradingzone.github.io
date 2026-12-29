@@ -374,6 +374,7 @@ nav.bottomnav a:active{transform:scale(.94)}
     <div data-symbol-selector></div>
     <div class="price" id="price">Loading…</div>
     <div class="sub"><span class="live" id="livedot"></span><span id="clock">PKT —</span> <span id="updated"></span></div>
+    <div class="sub" id="priceSource">Source: Binance PAXGUSDT — chart bhi isi feed par hai • Broker XAUUSD se thora farq ho sakta hai</div>
   </div>
   <div class="sigwrap">
     <a class="socialbtn sig" href="/ict-smc-signals/">🎯 ICT/SMC Signals</a>
@@ -454,7 +455,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <div class="grid">
     <section class="card wide" id="chart-sec">
-      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">OANDA:XAUUSD</span><span class="livebadge">LIVE</span></h2>
+      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">BINANCE:PAXGUSDT</span><span class="livebadge">LIVE</span></h2>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
@@ -473,7 +474,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <form class="symbolsearch" id="symbolSearch">
               <label class="sr-only" for="symbolInput">Symbol search</label>
               <span class="searchicon" aria-hidden="true">⌕</span>
-              <input id="symbolInput" type="search" placeholder="Search symbol — XAUUSD, EURUSD, BINANCE:BTCUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <input id="symbolInput" type="search" placeholder="Search — Gold, BTC, EURUSD, GBPUSD, ETH" autocomplete="off" autocapitalize="characters" spellcheck="false">
               <button type="submit">Open Chart</button>
             </form>
             <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
@@ -487,7 +488,7 @@ document.addEventListener('DOMContentLoaded',function(){
                 <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
               </div>
             </div>
-            <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>OANDA:XAUUSD</b></div>
+            <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>BINANCE:PAXGUSDT</b></div>
           </div>
         </div>
       </details>
@@ -510,11 +511,11 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </nav>
 
-<script src="/assets/symbol.js?v=20261227e"></script>
-<script src="/assets/tools.js?v=20261227e"></script>
+<script src="/assets/symbol.js?v=20261229a"></script>
+<script src="/assets/tools.js?v=20261229a"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-var tvSymbol=(window.STZ?STZ.get().tv:'OANDA:XAUUSD'),tvInterval='15',tvStyle='1';
+var tvSymbol=(window.STZ?STZ.get().tv:'BINANCE:PAXGUSDT'),tvInterval='15',tvStyle='1';
 /* Indicators default OFF — the chart loads clean.
    They apply only when toggled in the side panel. */
 var INDICATORS=[
@@ -545,7 +546,7 @@ function loadTV(){
     new TradingView.widget({
       container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
       timezone:'Asia/Karachi',theme:'dark',style:tvStyle,locale:'en',
-      allow_symbol_change:true,enable_publishing:false,
+      allow_symbol_change:false /* symbol sirf site selector se badle, taake price hamesha selected currency ki aaye */,enable_publishing:false,
       hide_side_toolbar:false,withdateranges:true,
       studies:selectedStudies(),
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
@@ -606,17 +607,17 @@ function chipGroup(elId,items,onPick,initial){
   });
 }
 var WATCHLIST=[
-  ['Metals',[['Gold','OANDA:XAUUSD'],['Silver','OANDA:XAGUSD']]],
-  ['Forex Majors',[['EUR/USD','OANDA:EURUSD'],['GBP/USD','OANDA:GBPUSD'],
-    ['USD/JPY','OANDA:USDJPY'],['AUD/USD','OANDA:AUDUSD'],['USD/CAD','OANDA:USDCAD'],
-    ['USD/CHF','OANDA:USDCHF'],['NZD/USD','OANDA:NZDUSD']]],
-  ['Crypto',[['BTC','BINANCE:BTCUSDT'],['ETH','BINANCE:ETHUSDT']]],
-  ['Energy / Indices',[['Oil','TVC:USOIL'],['US100','OANDA:NAS100USD'],['US30','OANDA:US30USD']]]
+  ['Site Symbols — price inhi ki aati hai',[['Gold','BINANCE:PAXGUSDT'],['BTC','BINANCE:BTCUSDT'],
+    ['EUR/USD','BINANCE:EURUSDT'],['GBP/USD','BINANCE:GBPUSDT'],['ETH','BINANCE:ETHUSDT']]]
 ];
 function updateSymbolUI(){
   document.getElementById('chartSymbolTitle').textContent=tvSymbol;
-  document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'
-    +'.';
+  var feedNote='';
+  if(window.STZ){var cur=STZ.get();
+    feedNote=(tvSymbol===cur.tv)
+      ? ' — price aur chart ek hi feed par hain (Binance '+cur.feed+').'
+      : ' — note: oopar wali price '+cur.label+' (Binance '+cur.feed+') ki hai, chart alag symbol par hai.';}
+  document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'+feedNote;
   Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
     var on=b.getAttribute('data-symbol')===tvSymbol;
     b.classList.toggle('active',on);
@@ -668,13 +669,18 @@ window.__setTvSymbol=function(sym){ if(sym!==tvSymbol){tvSymbol=sym;document.get
 function normalizeSymbol(raw){
   var s=String(raw||'').trim().toUpperCase().replace(/[\s\/]+/g,'');
   if(!/^[A-Z0-9][A-Z0-9._-]*(:[A-Z0-9][A-Z0-9._-]*)?$/.test(s))return null;
-  return s.indexOf(':')>=0?s:'OANDA:'+s;
+  /* Site symbols hamesha usi Binance feed par khulte hain jis par price hai */
+  var ALIAS={XAUUSD:'BINANCE:PAXGUSDT',GOLD:'BINANCE:PAXGUSDT',PAXGUSDT:'BINANCE:PAXGUSDT',
+    EURUSD:'BINANCE:EURUSDT',EURUSDT:'BINANCE:EURUSDT',GBPUSD:'BINANCE:GBPUSDT',GBPUSDT:'BINANCE:GBPUSDT',
+    BTCUSD:'BINANCE:BTCUSDT',BTCUSDT:'BINANCE:BTCUSDT',ETHUSD:'BINANCE:ETHUSDT',ETHUSDT:'BINANCE:ETHUSDT'};
+  if(ALIAS[s])return ALIAS[s];
+  return null; /* sirf site symbols — jo select ho, price bhi usi ki aaye */
 }
 document.getElementById('symbolSearch').addEventListener('submit',function(e){
   e.preventDefault();
   var sym=normalizeSymbol(document.getElementById('symbolInput').value);
   if(!sym){
-    document.getElementById('symbolStatus').innerHTML='<span class="err">Symbol not recognised — try XAUUSD, EURUSD or BINANCE:BTCUSDT.</span>';
+    document.getElementById('symbolStatus').innerHTML='<span class="err">Sirf ye select karein: Gold, BTC, EUR/USD, GBP/USD, ETH — price inhi ki aati hai.</span>';
     return;
   }
   setSymbol(sym);
