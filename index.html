@@ -374,6 +374,18 @@ main{padding:6px 8px 4px}
 #tvchart{height:calc(100dvh - 215px);min-height:540px;max-height:none}
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 @media(max-width:900px){.toprow .pricelabel{display:none}}
+/* Chart search visible + price sync (2026-12-29) */
+.charthead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.charthead h2{margin:0!important;flex:1 1 auto;min-width:0}
+.chartsearch{flex:0 1 400px;display:flex;gap:6px;align-items:center;margin-left:auto}
+.chartsearch input{margin:0;flex:1;min-width:0;min-height:38px;padding:8px 12px;font-size:14px;border-radius:999px;text-transform:uppercase}
+.chartsearch button{flex:0 0 auto;min-height:38px;padding:8px 16px;border-radius:999px;background:#0369a1;border-color:#0369a1;color:#ffffff;font-weight:800}
+@media(max-width:640px){
+  .charthead{flex-wrap:nowrap;gap:8px}
+  #chart-sec .charthead h2{display:none!important} /* mobile par search poori width, symbol chart ke andar nazar aata hai */
+  .chartsearch{flex:1 1 auto;min-width:0}
+  .chartsearch button{padding:8px 11px}
+}
 @media(max-width:640px){
   .toprow{min-height:56px;padding:5px 8px;gap:8px}
   .toprow .brand .logo{display:none}
@@ -490,7 +502,25 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <div class="grid">
     <section class="card wide" id="chart-sec">
-      <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">BINANCE:PAXGUSDT</span><span class="livebadge">LIVE</span></h2>
+      <div class="charthead">
+        <h2>📈 Live Pro Chart — <span id="chartSymbolTitle">BINANCE:PAXGUSDT</span><span class="livebadge">LIVE</span></h2>
+        <form class="symbolsearch chartsearch" id="symbolSearch" role="search">
+          <label class="sr-only" for="symbolInput">Symbol search</label>
+          <span class="searchicon" aria-hidden="true">🔍</span>
+          <input id="symbolInput" type="search" list="symbolSuggestions" placeholder="Search — Gold, BTC, EURUSD, GBPUSD, ETH" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <datalist id="symbolSuggestions">
+            <option value="Gold"></option>
+            <option value="XAUUSD"></option>
+            <option value="BTC"></option>
+            <option value="Bitcoin"></option>
+            <option value="EURUSD"></option>
+            <option value="GBPUSD"></option>
+            <option value="ETH"></option>
+            <option value="Ethereum"></option>
+          </datalist>
+          <button type="submit">Search</button>
+        </form>
+      </div>
       <div class="chartrow">
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
@@ -506,12 +536,6 @@ document.addEventListener('DOMContentLoaded',function(){
         <summary>⚙️ Chart Settings</summary>
         <div class="collapsebody">
           <div class="tvtoolbar" aria-label="Chart toolbar">
-            <form class="symbolsearch" id="symbolSearch">
-              <label class="sr-only" for="symbolInput">Symbol search</label>
-              <span class="searchicon" aria-hidden="true">⌕</span>
-              <input id="symbolInput" type="search" placeholder="Search — Gold, BTC, EURUSD, GBPUSD, ETH" autocomplete="off" autocapitalize="characters" spellcheck="false">
-              <button type="submit">Open Chart</button>
-            </form>
             <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
             <div class="toolgrid">
               <div class="toolblock">
@@ -527,7 +551,7 @@ document.addEventListener('DOMContentLoaded',function(){
           </div>
         </div>
       </details>
-      <p class="hint">Drawing tools chart ke left toolbar mein hain • Baqi tools ⭐ Star Menu mein.</p>
+      <p class="hint">🔍 Chart search on hai — Gold, BTC, EUR/USD, GBP/USD ya ETH select karein, oopar wali price bhi usi currency ki aayegi • Drawing tools chart ke left toolbar mein hain • Baqi tools ⭐ Star Menu mein.</p>
     </section>
 </main>
 
@@ -575,20 +599,55 @@ function updateIndStatus(){
     ? 'Applied: '+names.join(', ')
     : 'Clean chart — no indicators applied.';
 }
+var tvWidget=null;
 function loadTV(){
   try{
     document.getElementById('tvchart').innerHTML='';
-    new TradingView.widget({
+    tvWidget=new TradingView.widget({
       container_id:'tvchart',symbol:tvSymbol,interval:tvInterval,
       timezone:'Asia/Karachi',theme:'light',style:tvStyle,locale:'en',
-      allow_symbol_change:false /* symbol sirf site selector se badle, taake price hamesha selected currency ki aaye */,enable_publishing:false,
+      allow_symbol_change:true /* chart search ON (Usama: "On kro") */,enable_publishing:false,
       hide_side_toolbar:false,withdateranges:true,
       studies:selectedStudies(),
       width:'100%',height:document.getElementById('tvchart').clientHeight||540
     });
+    hookTvSymbolChange(tvWidget);
   }catch(e){
     document.getElementById('tvchart').innerHTML='<div style="padding:20px;color:#0284c7">Chart failed to load — check your internet and refresh the page.</div>';
   }
+}
+/* Chart ke andar search se symbol badle to price sync rakho:
+   site symbol (Gold/BTC/EUR/GBP/ETH) mile to poori site usi par kar do
+   (setSymbol -> STZ.set -> oopar wali price bhi usi currency ki),
+   aur chart usi Binance feed par rakho jis par price hai.
+   Site se bahir ka symbol ho to chart wapas selected currency par. */
+function hookTvSymbolChange(w){
+  if(!w)return;
+  var onChange=function(data){
+    try{
+      var raw='';
+      if(typeof data==='string')raw=data;
+      else if(data)raw=(data.exchange?data.exchange+':':'')+(data.name||data.symbol||data.ticker||'');
+      if(!raw)return;
+      var mapped=normalizeSymbol(raw);
+      if(mapped){
+        if(mapped!==tvSymbol)setSymbol(mapped);
+      }else if(raw.toUpperCase()!==tvSymbol){
+        document.getElementById('symbolStatus').innerHTML='<span class="err">Sirf Gold, BTC, EUR/USD, GBP/USD, ETH select karein — price inhi ki aati hai. Chart wapas '+tvSymbol+' par kar diya.</span>';
+        loadTV();
+      }
+    }catch(e){}
+  };
+  try{ if(typeof w.onSymbolChange==='function')w.onSymbolChange(onChange); }catch(e){}
+  try{
+    if(typeof w.onChartReady==='function')w.onChartReady(function(){
+      try{
+        var ch=(typeof w.activeChart==='function')?w.activeChart()
+          :(typeof w.chart==='function'?w.chart():null);
+        if(ch&&typeof ch.onSymbolChanged==='function')ch.onSymbolChanged().subscribe(null,onChange);
+      }catch(e){}
+    });
+  }catch(e){}
 }
 (function buildIndToggles(){
   var box=document.getElementById('indtoggles');
@@ -703,11 +762,18 @@ window.__setTvSymbol=function(sym){ if(sym!==tvSymbol){tvSymbol=sym;document.get
 })();
 function normalizeSymbol(raw){
   var s=String(raw||'').trim().toUpperCase().replace(/[\s\/]+/g,'');
-  if(!/^[A-Z0-9][A-Z0-9._-]*(:[A-Z0-9][A-Z0-9._-]*)?$/.test(s))return null;
-  /* Site symbols hamesha usi Binance feed par khulte hain jis par price hai */
-  var ALIAS={XAUUSD:'BINANCE:PAXGUSDT',GOLD:'BINANCE:PAXGUSDT',PAXGUSDT:'BINANCE:PAXGUSDT',
-    EURUSD:'BINANCE:EURUSDT',EURUSDT:'BINANCE:EURUSDT',GBPUSD:'BINANCE:GBPUSDT',GBPUSDT:'BINANCE:GBPUSDT',
-    BTCUSD:'BINANCE:BTCUSDT',BTCUSDT:'BINANCE:BTCUSDT',ETHUSD:'BINANCE:ETHUSDT',ETHUSDT:'BINANCE:ETHUSDT'};
+  if(s.indexOf(':')>-1)s=s.split(':').pop(); /* OANDA:XAUUSD / BINANCE:BTCUSDT -> sirf ticker */
+  s=s.replace(/\.P$/,'');
+  if(!/^[A-Z0-9][A-Z0-9._-]*$/.test(s))return null;
+  /* Site symbols hamesha usi Binance feed par khulte hain jis par price hai,
+     taake jo currency select ho, price bhi usi ki aaye */
+  var ALIAS={XAUUSD:'BINANCE:PAXGUSDT',XAU:'BINANCE:PAXGUSDT',GOLD:'BINANCE:PAXGUSDT',
+    GOLDUSD:'BINANCE:PAXGUSDT',PAXG:'BINANCE:PAXGUSDT',PAXGUSDT:'BINANCE:PAXGUSDT',
+    BTC:'BINANCE:BTCUSDT',BITCOIN:'BINANCE:BTCUSDT',BTCUSD:'BINANCE:BTCUSDT',
+    BTCUSDT:'BINANCE:BTCUSDT',XBTUSD:'BINANCE:BTCUSDT',
+    ETH:'BINANCE:ETHUSDT',ETHEREUM:'BINANCE:ETHUSDT',ETHUSD:'BINANCE:ETHUSDT',ETHUSDT:'BINANCE:ETHUSDT',
+    EUR:'BINANCE:EURUSDT',EURUSD:'BINANCE:EURUSDT',EURUSDT:'BINANCE:EURUSDT',
+    GBP:'BINANCE:GBPUSDT',GBPUSD:'BINANCE:GBPUSDT',GBPUSDT:'BINANCE:GBPUSDT'};
   if(ALIAS[s])return ALIAS[s];
   return null; /* sirf site symbols — jo select ho, price bhi usi ki aaye */
 }
