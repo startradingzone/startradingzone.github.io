@@ -43,16 +43,24 @@ footer{background:#040a14;border-top:1px solid #1d2c44;padding:52px 0 118px}.foo
 @media(max-width:920px){.menu{display:none}.grid,.app{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.cards,.steps,.trust{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.nav .btn{padding:9px 11px}.logo span.txt{display:none}.hero{padding-top:32px}.row2{grid-template-columns:1fr}section{padding:48px 0}
 .mobilecta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:35}.mobilecta .btn{box-shadow:0 14px 34px #000b}}
+
+.ticker{display:flex;gap:28px;overflow:auto;white-space:nowrap;padding:11px 0;color:#cbd8ea;font-size:13px}.ticker b{color:#fff}
+.heroChart{margin-top:26px;border:1px solid #263b5e;border-radius:20px;padding:18px;background:linear-gradient(180deg,#0d1e36,#081426)}
+.bars{display:flex;align-items:end;gap:7px;height:120px;margin-top:14px}.bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#f7d774,#b98218)}
+.acct{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.acct .featured{border-color:#f5c451;transform:translateY(-8px)}
+ul.clean{list-style:none;padding:0}ul.clean li{margin:10px 0;color:#b9c6da}ul.clean li:before{content:'✓ ';color:#f5c451;font-weight:900}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.icon{font-size:30px}
+@media(max-width:920px){.acct,.split{grid-template-columns:1fr}.acct .featured{transform:none}}
 </style></head><body>
 <header>
 <div class="topbar"><div class="wrap"><span>Education-first account opening preview</span><span>Trading involves risk — read the risk disclosure before applying.</span></div></div>
 <div class="wrap nav">
 <a class="logo" href="index.html"><span class="mark">★</span><span class="txt">STAR FOREX ZONE<small>TRADE • LEARN • GROW</small></span></a>
-<nav class="menu" aria-label="Main"><a href="#markets">Markets</a><a href="#platforms">Platforms</a><a href="#education">Education</a><a href="#regulation">Regulation</a><a href="#faq">FAQ</a></nav>
+<nav class="menu" aria-label="Main"><a href="markets.html">Markets</a><a href="platforms.html">Platforms</a><a href="education.html">Education</a><a href="#accounts">Accounts</a><a href="#regulation">Regulation</a><a href="about.html">About</a><a href="#faq">FAQ</a></nav>
 <div class="spacer"></div>
 <select id="lang" aria-label="Language" style="width:auto;padding:10px"><option>English</option><option>اردو</option><option>العربية</option></select>
 <a class="btn" href="login.html">Login</a><a class="btn gold" href="demo.html">Demo Account</a>
-</div></header>
+</div><div class="wrap ticker" aria-label="Demo market ticker"><span><b>XAUUSD</b> 3,592.20 <span class="down">−1.23%</span></span><span><b>BTCUSD</b> 97,420 <span class="up">+2.10%</span></span><span><b>EURUSD</b> 1.0842 <span class="up">+0.18%</span></span><span><b>GBPUSD</b> 1.2715 <span class="down">−0.07%</span></span><span class="badge">DEMO DATA</span></div></header>
 
 <main>
 <div class="hero"><div class="wrap grid">
@@ -60,7 +68,7 @@ footer{background:#040a14;border-top:1px solid #1d2c44;padding:52px 0 118px}.foo
 <p class="lead">Gold, major currencies and crypto markets in one focused workspace — with education, risk tools and transparent account steps before you trade.</p>
 <ul class="ticks"><li>Start on demo, move live only when ready</li><li>Documents, costs and risks explained up front</li><li>Mobile-first charts, fundamentals and daily results</li></ul>
 <div class="trust"><div><b>Demo first</b><span class="muted small">Practise before real money</span></div><div><b>Clear steps</b><span class="muted small">OTP + documents in production</span></div><div><b>Risk aware</b><span class="muted small">No profit promises</span></div></div>
-<p class="muted small" style="margin-top:18px"><strong>Preview page:</strong> account creation is not connected yet. This page stores no password.</p></div>
+<div class="heroChart"><strong>Gold workspace preview</strong> <span class="badge">DEMO DATA</span><div class="bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div><p class="muted small">Chart, fundamentals, method signals and daily results — one calm dashboard.</p></div><p class="muted small" style="margin-top:18px"><strong>Preview page:</strong> account creation is not connected yet. This page stores no password.</p></div>
 
 <form class="card" id="open" novalidate>
 <h2 style="font-size:30px">Create account</h2><p class="muted">A few minutes to apply. Identity verification may be required before live trading.</p>
@@ -111,6 +119,16 @@ footer{background:#040a14;border-top:1px solid #1d2c44;padding:52px 0 118px}.foo
 <article class="card"><h3>Risk guide</h3><p class="muted">Position sizing, stop loss, drawdown and journaling so one trade cannot end the account.</p></article>
 </div></div></section>
 
+<section id="accounts"><div class="wrap"><div class="eyebrow">ACCOUNT TYPES</div><h2>Choose how you start</h2><div class="acct">
+<article class="card"><h3>Demo</h3><div class="num">$0</div><ul class="clean"><li>Virtual funds</li><li>Learn platform safely</li><li>Education included</li></ul><a class="btn" href="demo.html">Open Demo</a></article>
+<article class="card featured"><span class="badge">START HERE</span><h3 style="margin-top:10px">Live Individual</h3><div class="num">Apply</div><ul class="clean"><li>Identity verification</li><li>Risk disclosure first</li><li>Costs shown before trading</li></ul><a class="btn gold" href="#open">Create Account</a></article>
+<article class="card"><h3>Company</h3><div class="num">Apply</div><ul class="clean"><li>Business documents</li><li>Ownership checks</li><li>Compliance review</li></ul><a class="btn" href="#open">Apply as Company</a></article></div></div></section>
+<section class="alt"><div class="wrap split"><article class="card"><div class="icon">⚡</div><h2 style="font-size:30px">Fast, clear execution education</h2><p class="muted">Understand market orders, pending orders, stop loss, take profit, slippage and spread before live trading.</p></article>
+<article class="card"><div class="icon">🛡️</div><h2 style="font-size:30px">Safety before deposits</h2><p class="muted">Verify the real licence, legal entity and withdrawal terms independently. No licence or award is claimed on this preview.</p></article></div></section>
+<section><div class="wrap"><div class="eyebrow">FUNDING TRANSPARENCY</div><h2>Deposits & withdrawals</h2><div class="cards">
+<article class="card"><h3>Before funding</h3><p class="muted">Confirm account approval, fees, minimums and processing times in writing.</p></article>
+<article class="card"><h3>Same-name payments</h3><p class="muted">Production broker should only accept payments matching the verified account holder.</p></article>
+<article class="card"><h3>Withdrawals</h3><p class="muted">Clear timelines, documents and charges must be published before clients deposit.</p></article></div></div></section>
 <section id="regulation"><div class="wrap"><div class="eyebrow">REGULATION</div><h2>Regulation &amp; trust</h2>
 <div class="notice"><strong>No licence is claimed on this preview.</strong><p class="muted">Before accepting deposits or live clients, publish the broker’s real legal entity, regulator, licence number and a link to the regulator’s register here. Awards are shown only when real and verifiable — none are claimed here. Never deposit with a firm whose licence you cannot verify independently.</p></div>
 </div></section>
@@ -128,9 +146,9 @@ footer{background:#040a14;border-top:1px solid #1d2c44;padding:52px 0 118px}.foo
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="index.html"><span class="mark">★</span><span>STAR FOREX ZONE</span></a><p class="muted">Education-first market workspace.</p>
 <p class="social"><a href="#" aria-label="YouTube">YouTube</a><a href="#" aria-label="WhatsApp">WhatsApp</a><a href="#" aria-label="Telegram">Telegram</a></p></div>
-<div><h3>Platforms</h3><a href="#platforms">Web Trader</a><a href="#platforms">Mobile App</a><a href="demo.html">Demo</a><a href="login.html">Login</a></div>
-<div><h3>Products</h3><a href="#markets">Gold</a><a href="#markets">Forex</a><a href="#markets">Crypto</a><a href="#markets">Currencies</a></div>
-<div><h3>Education</h3><a href="#education">ICT / SMC</a><a href="#education">Fundamentals</a><a href="#education">Risk Guide</a><a href="#faq">FAQ</a></div>
+<div><h3>Platforms</h3><a href="platforms.html">Web Trader</a><a href="#platforms">Mobile App</a><a href="demo.html">Demo</a><a href="login.html">Login</a></div>
+<div><h3>Products</h3><a href="markets.html">Gold</a><a href="#markets">Forex</a><a href="#markets">Crypto</a><a href="#markets">Currencies</a></div>
+<div><h3>Education</h3><a href="education.html">ICT / SMC</a><a href="#education">Fundamentals</a><a href="#education">Risk Guide</a><a href="#faq">FAQ</a></div>
 <div><h3>Company &amp; Legal</h3><a href="#regulation">Regulation</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="risk-disclosure.html">Risk Disclosure</a></div>
 </div>
 <p class="risk"><strong>Risk warning:</strong> Forex and CFDs are complex, leveraged instruments and carry a high risk of losing money rapidly. Past performance is not a reliable indicator of future results. Only trade money you can afford to lose. Services may not be available in restricted countries or where prohibited by local law; check eligibility before applying.</p>
