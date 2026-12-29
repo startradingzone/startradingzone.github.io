@@ -83,6 +83,49 @@ footer a{margin:0 6px}
 setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
 <link rel="stylesheet" href="/assets/tool.css?v=20261229o42">
 <link rel="stylesheet" href="/assets/ocean42.css?v=20261229o42">
+<style>
+/* Signal page responsive fix (2026-12-29):
+   tool.css ki .bar (grey progress bar) aur .live (8px dot) classes
+   is page ki header .bar aur live-status .live se takra rahi theen —
+   isi se oopar grey bar banta tha aur page side se kat raha tha.
+   Ye overrides sab se aakhir mein hain taake yehi jeetein. */
+html,body{overflow-x:clip;max-width:100%}
+[hidden]{display:none!important}
+header{top:0}
+header .bar{height:auto;background:transparent;overflow:visible;max-width:1100px;width:100%}
+main{width:100%;max-width:1100px;padding:24px 16px 110px}
+#authBanner{width:calc(100% - 32px)}
+.grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.grid>*,.card,.signal,.controls>*,.check li>span{min-width:0}
+.controls{max-width:100%}
+.controls .live{width:auto;height:auto;background:transparent;border-radius:0;
+  margin:0 0 0 auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.controls .live .dot{flex:0 0 auto}
+[data-symbol-selector]{max-width:100%;overflow-x:auto}
+.seg{max-width:100%;overflow-x:auto}
+.seg button{flex:0 0 auto}
+#chart{max-width:100%}
+.levels{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lv{min-width:0}
+.lv .v{overflow-wrap:anywhere}
+.check li{overflow-wrap:anywhere}
+.how{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+img,canvas,video{max-width:100%}
+@media(max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .controls .live{margin-left:0;width:100%}
+}
+@media(max-width:560px){
+  main{padding:18px 12px 110px}
+  header .bar{padding:10px 12px}
+  .pills .pill:not(#logoutBtn):not(#authUser){display:none}
+  .levels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lv.entry{grid-column:1/-1}
+  .signal{padding:18px 14px}
+  .seg button{padding:8px 12px}
+  .zlab{gap:8px;flex-wrap:wrap}
+}
+</style>
 </head>
 <body>
 <header><div class="bar">
