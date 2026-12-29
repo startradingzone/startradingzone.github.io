@@ -12,16 +12,16 @@
 <meta property="og:description" content="Live ICT/SMC setup dashboard for Gold: sweep, MSS, FVG, premium/discount, entry, SL and target checklist.">
 <meta property="og:url" content="https://startradingzone.github.io/ict-smc-signals/">
 <style>
-:root{--navy:#071426;--navy2:#0a1d33;--panel:#0e243c;--panel2:#0b1e34;--gold:#e8b64c;--gold2:#f6d58a;--ink:#eaf1f8;--mut:#a9bccd;--line:#1e3a57;--green:#16c784;--red:#ea3943;--grey:#8b98a9}
+:root{--navy:#eef9ff;--navy2:#f7fcff;--panel:#ffffff;--panel2:#f7fcff;--gold:#0284c7;--gold2:#0369a1;--ink:#142033;--mut:#5b6b80;--line:#dde0e5;--green:#16c784;--red:#ea3943;--grey:#8a99ad}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),#050d18);color:var(--ink);line-height:1.55}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(3,105,161,.14),transparent 60%),linear-gradient(180deg,var(--navy),#eef9ff);color:var(--ink);line-height:1.55}
 a{color:var(--gold2)}
-header{position:sticky;top:0;background:rgba(7,20,38,.96);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(6px)}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10;backdrop-filter:blur(6px)}
 .bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.logo{font-weight:800;letter-spacing:.04em;color:#142033;text-decoration:none}.logo span{color:var(--gold)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(232,182,76,.08)}
-.pill:hover{background:rgba(232,182,76,.2)}.pill.solid{background:var(--gold);color:#231a05}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(3,105,161,.08)}
+.pill:hover{background:rgba(3,105,161,.2)}.pill.solid{background:var(--gold);color:#142033}
 main{max-width:1100px;margin:auto;padding:24px 16px 48px}
 h1{font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
 h1 .g{color:var(--gold)}
@@ -29,21 +29,21 @@ h1 .g{color:var(--gold)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
 .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.92rem}
-.seg button.on{background:var(--gold);color:#231a05}
+.seg button.on{background:var(--gold);color:#142033}
 .live{margin-left:auto;color:var(--mut);font-size:.88rem;display:flex;align-items:center;gap:7px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
 .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.live{margin-left:0}}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.card h2{margin:0 0 4px;font-size:1.05rem;color:#fff}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(15,23,42,.10)}
+.card h2{margin:0 0 4px;font-size:1.05rem;color:#142033}
 .sub{color:var(--mut);font-size:.88rem}
 #chart{width:100%;height:420px;display:block}
 @media(max-width:560px){#chart{height:320px}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:.82rem;margin-top:8px}
 .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:5px;border-radius:2px}
 .legend .fvg i{border-top:10px solid rgba(22,199,132,.35)}
-.legend .liq i{border-top:2px dashed #7fb3e8}
+.legend .liq i{border-top:2px dashed #0369a1}
 .signal{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));transition:all .4s}
 .signal .tag{font-size:.8rem;letter-spacing:.22em;color:var(--mut);font-weight:700}
 .signal .big{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:900;letter-spacing:.03em;line-height:1.1;margin:6px 0}
@@ -54,12 +54,12 @@ h1 .g{color:var(--gold)}
 .signal.none .big{color:var(--grey)}
 .signal .why{color:var(--mut);font-size:.93rem;min-height:1.4em}
 .levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
-.lv{background:#081a2e;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.lv{background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
 .lv .k{font-size:.72rem;letter-spacing:.14em;color:var(--mut);font-weight:700}
 .lv .v{font-size:1.12rem;font-weight:800;margin-top:3px;word-break:break-all}
 .lv.entry .v{color:var(--gold2)}.lv.sl .v{color:var(--red)}.lv.tp .v{color:var(--green)}
 .check{list-style:none;margin:14px 0 0;padding:0;text-align:left}
-.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(8,26,46,.55);font-size:.94rem}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(240,249,255,.55);font-size:.94rem}
 .check .ic{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;background:rgba(139,152,169,.18);color:var(--grey)}
 .check li.ok .ic{background:rgba(22,199,132,.18);color:var(--green)}
 .check li.bad .ic{background:rgba(234,57,67,.16);color:var(--red)}
@@ -69,10 +69,10 @@ h1 .g{color:var(--gold)}
 .zb .eq{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
 .zb .ptr{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--gold);transform:translate(-50%,-50%);transition:left .5s}
 .zlab{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem;margin-top:6px}
-.note{border-left:4px solid var(--gold);background:rgba(232,182,76,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#d7e3ef}
+.note{border-left:4px solid var(--gold);background:rgba(3,105,161,.08);padding:14px 16px;border-radius:0 14px 14px 0;margin:20px 0;color:#142033}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
 .how .card{padding:16px}.how b{color:var(--gold2)}
-.err{color:#ff9aa2}
+.err{color:#be123c}
 footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--mut);font-size:.9rem}
 footer a{margin:0 6px}
 </style>
@@ -81,7 +81,8 @@ footer a{margin:0 6px}
 /* Failsafe: agar auth module kisi wajah se load na ho (purani cached
    file, network), page hamesha black na rahe — 12s baad login par bhejo. */
 setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){location.replace("/login/?next="+encodeURIComponent(location.pathname+location.search));}},12000);</script>
-<link rel="stylesheet" href="/assets/tool.css?v=20261227d">
+<link rel="stylesheet" href="/assets/tool.css?v=20261229o42">
+<link rel="stylesheet" href="/assets/ocean42.css?v=20261229o42">
 </head>
 <body>
 <header><div class="bar">
@@ -118,7 +119,7 @@ setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){l
 <div class="legend">
 <span class="fvg"><i></i>FVG entry zone</span>
 <span class="liq"><i></i>Liquidity (swing high/low)</span>
-<span><i style="border-top-color:#f6d58a"></i>Entry</span>
+<span><i style="border-top-color:#0369a1"></i>Entry</span>
 <span><i style="border-top-color:#ea3943"></i>Stop Loss</span>
 <span><i style="border-top-color:#16c784"></i>Target (1:2)</span>
 </div>
@@ -166,7 +167,7 @@ setTimeout(function(){if(document.documentElement.style.visibility==="hidden"){l
 <p>© 2026 Star Trading Charts. Educational content only — not financial advice. Trading involves risk; no profit is guaranteed.</p>
 </footer>
 
-<script src="/assets/symbol.js"></script>
+<script src="/assets/symbol.js?v=20261229o42"></script>
 <script>
 "use strict";
 /* ===== ICT/SMC detection logic (pure functions, unit-tested) ===== */
@@ -274,15 +275,15 @@ function draw(){
  var m=(hi-lo)*0.06||1;hi+=m;lo-=m;
  function Y(p){return padT+(hi-p)/(hi-lo)*ch;}
  var step=cw/c.length,bw=Math.max(2,step*0.62);
- x.strokeStyle="rgba(120,150,190,.14)";x.fillStyle="#8fa9c4";x.font="11px system-ui";x.lineWidth=1;
+ x.strokeStyle="rgba(91,107,128,.14)";x.fillStyle="#5b6b80";x.font="11px system-ui";x.lineWidth=1;
  for(var g=0;g<=4;g++){var p=lo+(hi-lo)*g/4,y=Y(p);x.beginPath();x.moveTo(0,y);x.lineTo(cw,y);x.stroke();x.fillText(fmt(p),cw+8,y+4);}
  if(r&&r.fvg){x.fillStyle=r.dir>0?"rgba(22,199,132,.16)":"rgba(234,57,67,.16)";
   x.fillRect(0,Y(r.fvg.hi),cw,Math.max(2,Y(r.fvg.lo)-Y(r.fvg.hi)));}
  function hline(p,color,dash,label){if(p==null)return;x.strokeStyle=color;x.setLineDash(dash||[]);x.lineWidth=1.4;
   x.beginPath();x.moveTo(0,Y(p));x.lineTo(cw,Y(p));x.stroke();x.setLineDash([]);
   x.fillStyle=color;x.font="bold 11px system-ui";x.fillText(label,cw+8,Y(p)-4);}
- if(r){hline(r.liqHi,"#7fb3e8",[5,4],"LIQ");hline(r.liqLo,"#7fb3e8",[5,4],"LIQ");
-  hline(r.entry,"#f6d58a",[],"ENTRY");hline(r.sl,"#ea3943",[],"SL");hline(r.tp,"#16c784",[],"TP 1:2");}
+ if(r){hline(r.liqHi,"#0369a1",[5,4],"LIQ");hline(r.liqLo,"#0369a1",[5,4],"LIQ");
+  hline(r.entry,"#0369a1",[],"ENTRY");hline(r.sl,"#ea3943",[],"SL");hline(r.tp,"#16c784",[],"TP 1:2");}
  c.forEach(function(k,i){var cx=i*step+step/2,up=k.c>=k.o,col=up?"#16c784":"#ea3943";
   x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
   x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
@@ -331,7 +332,7 @@ load();setInterval(load,30000);
    — page black reh jata tha. Dynamic import + fallback se guard hamesha
    chalega, queue function ho ya na ho. */
 try {
-  const m = await import("/assets/auth.js?v=20261227g");
+  const m = await import("/assets/auth.js?v=20261229o42");
   window.__queueSignalAlert = m.queueSignalAlert || null;
   m.guardPage({
     bannerEl: document.getElementById("authBanner"),
@@ -342,7 +343,7 @@ try {
   location.replace("/login/?next=" + encodeURIComponent(location.pathname + location.search));
 }
 </script>
-<script type="module" src="/assets/track.js"></script>
-<script src="/assets/starmenu.js?v=20261227f"></script>
+<script type="module" src="/assets/track.js?v=20261229o42"></script>
+<script src="/assets/starmenu.js?v=20261229o42"></script>
 </body>
 </html>
