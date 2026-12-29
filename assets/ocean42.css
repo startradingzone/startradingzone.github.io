@@ -1,0 +1,99 @@
+/* Design 42 — Ocean Pearl Light (2026-12-29)
+   Poori site ka light ocean theme. Sample 42-ocean-pearl-light ke rang:
+   bg #eef9ff, panel white, accent #0369a1, accent2 #22d3ee, text #142033.
+   Ye file har page mein sab se aakhir mein load hoti hai taake purane
+   inline dark styles par yehi theme jeete. Layout/logic nahi badalta. */
+:root{
+  --bg:#eef9ff;--bg2:#e2edf2;--panel:#ffffff;--panel2:#f7fcff;--panel3:#f2faff;
+  --card:#ffffff;--navy:#eef9ff;--navy2:#e2edf2;
+  --line:#dde0e5;--line2:#c4cad3;--btn:#ffffff;--btnline:#c4cad3;
+  --ink:#142033;--text:#142033;--muted:#5b6b80;--mut:#5b6b80;--muted2:#8a99ad;--grey:#8a99ad;
+  --gold:#0369a1;--gold2:#0369a1;--accent:#0369a1;--accent2:#22d3ee;--blue:#2f81f7;
+  --green:#0a9d6c;--red:#e0314f;--r:24px;color-scheme:light;
+}
+html{color-scheme:light}
+body{background:linear-gradient(180deg,#eef9ff 0%,#e2edf2 100%)!important;color:#142033!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+::selection{background:rgba(34,211,238,.35)}
+a{color:#0369a1}
+h1,h2,h3,h4{color:#142033}
+.logo{color:#142033!important}.logo span{color:#0369a1!important}
+header svg rect{fill:#0369a1}
+header{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);
+  border-bottom:1px solid #dde0e5!important;box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.topnav a{color:#5b6b80!important}.topnav a:hover{background:#f2faff!important;color:#142033!important}
+.sub,.hint,.muted,.mut,.lead,.note,.small,footer{color:#5b6b80!important}
+.price,.big{color:#142033}
+.card,.glass,.scard,.chartcard,.news-card,.login-card,.widget,details,.article{
+  background:#ffffff!important;border:1px solid #dde0e5!important;border-radius:24px!important;
+  box-shadow:0 10px 28px rgba(15,23,42,.08)!important;color:#142033}
+.glass{transform:none!important}
+.orb{opacity:.16!important}.o1{background:#22d3ee!important}.o2{background:#0369a1!important}
+button,.pill,.chip,.seg button,.tab{
+  background:#ffffff!important;color:#142033!important;border:1px solid #c4cad3!important}
+button:hover,.pill:hover,.chip:hover{border-color:#0369a1!important}
+button.active,button.on,.pill.on,.pill.active,.chip.active,.seg button.on,.tabs button.on,.tab.on,
+.indbtn.on,.stzsym button.on{
+  background:linear-gradient(145deg,#22d3ee,#0369a1)!important;color:#ffffff!important;border-color:#0369a1!important}
+.btn,.socialbtn.sig{
+  background:linear-gradient(145deg,#22d3ee,#0369a1)!important;color:#ffffff!important;border:0!important;
+  box-shadow:0 10px 24px rgba(3,105,161,.28)}
+.btn:disabled{opacity:.55}
+input,select,textarea{
+  background:#ffffff!important;color:#142033!important;border:1px solid #c4cad3!important;color-scheme:light}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid rgba(34,211,238,.55)!important;border-color:#0369a1!important}
+::placeholder{color:#8a99ad}
+table{color:#142033}
+th{background:#f2faff!important;color:#142033!important;border-color:#dde0e5!important}
+td{border-color:#dde0e5!important}
+canvas,#tvchart,#chart{background:#ffffff!important;border:1px solid #dde0e5;border-radius:16px}
+video{background:#000}
+.pos,.green,.up{color:#047857!important}
+.neg,.red,.dn{color:#be123c!important}
+.badge.hi{background:#ffe4e6!important;color:#be123c!important}
+.badge.med{background:#e0f2fe!important;color:#0369a1!important}
+.badge.low{background:#d1fae5!important;color:#047857!important}
+.socialbtn.wa{color:#047857!important}
+.warn{background:#f0f9ff!important;border-left-color:#0369a1!important;color:#142033}
+.msg.err{color:#be123c!important}.msg.ok{color:#047857!important}.msg.info{color:#0369a1!important}
+.stats div,.todaygrid div,.levels div,.level,.trow,.check li{
+  background:#f7fcff!important;border:1px solid #dde0e5!important;color:#142033}
+.stats b,.todaygrid b,.levels b{color:#0369a1!important}
+.rank,.tag{color:#0369a1!important}
+.back{color:#0369a1!important;border-color:#c4cad3!important;background:#ffffff!important}
+.tvtoolbar,.indpanel{background:#f7fcff!important;border:1px solid #dde0e5!important}
+.indbtn .pill{background:#e2edf2!important;color:#5b6b80!important}
+.indbtn.on .pill{background:#ffffff!important;color:#0369a1!important}
+.searchicon,.symbolstatus b{color:#0369a1!important}
+.livebadge{background:#0a9d6c!important;color:#ffffff!important}
+.tradingview-widget-container{background:#ffffff;border-radius:16px;overflow:hidden}
+/* Star Menu + bottom bar — injected styles ke baad bhi light rahe */
+.menuoverlay{background:rgba(20,32,51,.45)!important}
+.menudrawer{background:rgba(255,255,255,.98)!important;color:#142033!important;
+  border-left:1px solid #dde0e5!important;box-shadow:-18px 0 44px rgba(15,23,42,.16)!important}
+.menuhead{border-bottom:1px solid #dde0e5!important}
+.menuhead b{color:#0369a1!important}
+.menuclose{background:#f2faff!important;border:1px solid #c4cad3!important;color:#142033!important}
+.menulabel{color:#8a99ad!important}
+.menudrawer a.mlink,.menudrawer button.mlink{
+  background:#f7fcff!important;border:1px solid #dde0e5!important;color:#142033!important}
+.menudrawer a.mlink:hover,.menudrawer a.mlink:active,.menudrawer button.mlink:hover{
+  background:#e0f2fe!important;border-color:#0369a1!important}
+.menudrawer a.mlink.hot,.menudrawer button.mlink{
+  background:linear-gradient(90deg,rgba(34,211,238,.18),rgba(3,105,161,.08))!important;
+  border-color:rgba(3,105,161,.45)!important;color:#0369a1!important}
+.menudrawer .mlink small{color:#5b6b80!important}
+.menudrawer button.mlink .chev{color:#0369a1!important}
+nav.bottomnav{background:rgba(255,255,255,.96)!important;border-top:1px solid #dde0e5!important;
+  box-shadow:0 -8px 28px rgba(15,23,42,.10)!important}
+nav.bottomnav::before{background:linear-gradient(90deg,transparent,rgba(34,211,238,.9),#0369a1,rgba(34,211,238,.9),transparent)!important;background-size:200% 100%!important}
+nav.bottomnav a{color:#5b6b80!important}
+nav.bottomnav a:active{color:#0369a1!important}
+.starbtn{background:linear-gradient(145deg,#22d3ee,#0369a1)!important;color:#ffffff!important;
+  border:3px solid #eef9ff!important;box-shadow:0 10px 26px rgba(3,105,161,.35)!important}
+.starbtn::before{border-color:rgba(34,211,238,.75)!important}
+.starbtn:hover{box-shadow:0 12px 32px rgba(3,105,161,.45)!important}
+.starlabel{color:#0369a1!important;animation:none!important}
+:focus-visible{outline:2px solid #0369a1;outline-offset:2px}
+::-webkit-scrollbar-thumb{background:#c4cad3;border-radius:999px}

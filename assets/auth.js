@@ -271,7 +271,7 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
         // Naam left, Logout right, mobile-first professional look.
         const bar = document.createElement("div");
         bar.id = "stc-user-bar";
-        bar.style.cssText = "position:sticky;top:0;z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;background:rgba(6,17,38,.97);border-bottom:1px solid rgba(232,182,76,.45);padding:4px 12px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:.8rem;color:#f6d58a";
+        bar.style.cssText = "position:sticky;top:0;z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;background:rgba(255,255,255,.97);border-bottom:1px solid rgba(3,105,161,.45);padding:4px 12px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:.8rem;color:#0369a1";
         const label = document.createElement("span");
         label.textContent = "👤 " + (user.displayName || user.email || "");
         label.title = user.email || "";
@@ -279,7 +279,7 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = "Logout";
-        btn.style.cssText = "background:#e8b64c;color:#0a1a3a;border:0;border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:.78rem;line-height:1.3;flex:none;font-family:inherit";
+        btn.style.cssText = "background:#0284c7;color:#142033;border:0;border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:.78rem;line-height:1.3;flex:none;font-family:inherit";
         btn.onclick = async () => {
           await signOutUser();
           location.replace("/login/?next=" + next);

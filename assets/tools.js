@@ -62,7 +62,7 @@ function drawChart(c,sw){
   var max=Math.max.apply(null,d.map(function(v){return v.h}));
   var pad=(max-min)*.08;min-=pad;max+=pad;
   var Y=function(p){return 25+(max-p)/(max-min)*390},W=x.width/d.length;
-  g.strokeStyle='#132c52';g.lineWidth=1;
+  g.strokeStyle='#dde0e5';g.lineWidth=1;
   for(var i=0;i<6;i++){g.beginPath();g.moveTo(0,25+i*78);g.lineTo(x.width,25+i*78);g.stroke();}
   d.forEach(function(v,i){var cx=i*W+W/2;
     g.strokeStyle=v.c>=v.o?'#00c896':'#ff5c5c';g.fillStyle=g.strokeStyle;
@@ -71,11 +71,11 @@ function drawChart(c,sw){
   });
   g.setLineDash([7,6]);g.font='20px Arial';
   sw.hi.forEach(function(v){if(v.h<min||v.h>max)return;
-    g.strokeStyle='#ffc107';g.fillStyle='#ffc107';
+    g.strokeStyle='#0369a1';g.fillStyle='#0369a1';
     g.beginPath();g.moveTo(0,Y(v.h));g.lineTo(x.width,Y(v.h));g.stroke();
     g.fillText('BSL '+fmt(v.h,SYM.levelDec),12,Y(v.h)-6);});
   sw.lo.forEach(function(v){if(v.l<min||v.l>max)return;
-    g.strokeStyle='#4da3ff';g.fillStyle='#4da3ff';
+    g.strokeStyle='#2f81f7';g.fillStyle='#2f81f7';
     g.beginPath();g.moveTo(0,Y(v.l));g.lineTo(x.width,Y(v.l));g.stroke();
     g.fillText('SSL '+fmt(v.l,SYM.levelDec),12,Y(v.l)+22);});
   g.setLineDash([]);
@@ -103,9 +103,9 @@ function drawHeat(depth,price){
     draw(h.asks,'rgba(255,92,92,A)');
   });
   var py=20+(max-price)/(max-min)*440;
-  g.strokeStyle='#fff';g.lineWidth=2;
+  g.strokeStyle='#142033';g.lineWidth=2;
   g.beginPath();g.moveTo(0,py);g.lineTo(x.width,py);g.stroke();
-  g.fillStyle='#fff';g.font='bold 22px Arial';
+  g.fillStyle='#142033';g.font='bold 22px Arial';
   g.fillText('$'+fmt(price,SYM.dec),14,Math.max(24,py-10));
   /* Volume dots: executed market orders */
   var recent=lastTrades.slice(-220);
@@ -285,8 +285,8 @@ function load(){
       var p=row[0],v=row[1],y=8+i*17.5,tot=v.b+v.s;
       vg.fillStyle='#00c896';vg.fillRect(150,y,(v.b/vmax)*720,12);
       vg.fillStyle='#ff5c5c';vg.fillRect(150+(v.b/vmax)*720,y,(v.s/vmax)*720,12);
-      if(+p===+poc[0]){vg.strokeStyle='#ffc107';vg.lineWidth=2;vg.strokeRect(148,y-2,724,16);}
-      vg.fillStyle='#cfe0f2';vg.font='17px Arial';
+      if(+p===+poc[0]){vg.strokeStyle='#0369a1';vg.lineWidth=2;vg.strokeRect(148,y-2,724,16);}
+      vg.fillStyle='#142033';vg.font='17px Arial';
       vg.fillText('$'+fmt(+p,SYM.levelDec),10,y+12);
       vg.fillText(fmt(tot,2),890,y+12);
     });
