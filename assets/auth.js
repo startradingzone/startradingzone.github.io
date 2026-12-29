@@ -219,7 +219,7 @@ export function safeNext(raw, fallback = "/ict-smc-signals/") {
 // (head mein chhoti inline script), verified user par hi reveal hota hai
 // taake signed-out visitor ko content ki jhalak bhi na mile.
 // Placeholder mode: no lock — page reveal + banner (if given).
-export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = null } = {}) {
+export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = null, showUser = true } = {}) {
   const reveal = () => { document.documentElement.style.visibility = ""; };
   if (!isConfigured) {
     reveal();
@@ -254,7 +254,7 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
         // Verify ho gaya — neeche user/logout dikha kar page khula rakhein.
       }
       reveal();
-      if (userEl) {
+      if (showUser && userEl) {
         userEl.hidden = false;
         userEl.textContent = "👤 " + (user.displayName ? user.displayName + " · " : "") + user.email;
       }
@@ -265,7 +265,7 @@ export async function guardPage({ bannerEl = null, userEl = null, logoutBtn = nu
           location.replace("/login/?next=" + next);
         };
       }
-      if (!userEl && !document.getElementById("stc-user-bar")) {
+      if (showUser && !userEl && !document.getElementById("stc-user-bar")) {
         // Slim top strip (page flow mein, header ke oopar) — content
         // par overlap NAHI karta, title hamesha saaf nazar aata hai.
         // Naam left, Logout right, mobile-first professional look.
