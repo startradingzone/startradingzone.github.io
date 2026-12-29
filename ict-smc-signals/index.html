@@ -93,6 +93,12 @@ html,body{overflow-x:clip;max-width:100%}
 [hidden]{display:none!important}
 header{top:0}
 header .bar{height:auto;background:transparent;overflow:visible;max-width:1100px;width:100%}
+/* Header ek line (2026-12-29): logo text + email pill hata diye,
+   baaki pills ek hi line mein, mobile par side scroll */
+header .bar{flex-wrap:nowrap;justify-content:flex-start;padding:10px 16px}
+header .pills{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header .pills::-webkit-scrollbar{display:none}
+header .pill{white-space:nowrap;flex:0 0 auto}
 main{width:100%;max-width:1100px;padding:24px 16px 110px}
 #authBanner{width:calc(100% - 32px)}
 .grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
@@ -118,7 +124,6 @@ img,canvas,video{max-width:100%}
 @media(max-width:560px){
   main{padding:18px 12px 110px}
   header .bar{padding:10px 12px}
-  .pills .pill:not(#logoutBtn):not(#authUser){display:none}
   .levels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .lv.entry{grid-column:1/-1}
   .signal{padding:18px 14px}
@@ -129,12 +134,10 @@ img,canvas,video{max-width:100%}
 </head>
 <body>
 <header><div class="bar">
-<a class="logo" href="https://startradingzone.github.io/">STAR <span>TRADING CHARTS</span></a>
 <nav class="pills">
 <a class="pill" href="https://startradingzone.github.io/">Live Charts</a>
 <a class="pill" href="https://startradingzone.github.io/smc-ict-setup-engine/">SMC/ICT Setup Engine</a>
 <a class="pill" href="https://startradingzone.github.io/gold-order-flow/">Gold Order Flow</a>
-<span class="pill" id="authUser" hidden></span>
 <button class="pill" id="logoutBtn" type="button" hidden style="cursor:pointer;font:inherit">Logout</button>
 <a class="pill solid" href="https://startradingzone.github.io/star-trading-zone-apk/">📱 Download APK</a>
 </nav></div></header>
@@ -375,11 +378,11 @@ load();setInterval(load,30000);
    — page black reh jata tha. Dynamic import + fallback se guard hamesha
    chalega, queue function ho ya na ho. */
 try {
-  const m = await import("/assets/auth.js?v=20261229o42");
+  const m = await import("/assets/auth.js?v=20261229sig2");
   window.__queueSignalAlert = m.queueSignalAlert || null;
   m.guardPage({
     bannerEl: document.getElementById("authBanner"),
-    userEl: document.getElementById("authUser"),
+    showUser: false,
     logoutBtn: document.getElementById("logoutBtn")
   });
 } catch (e) {
