@@ -98,10 +98,12 @@ function explain(t){for(const [re,name,asar] of DICT){if(re.test(t))return{name,
 function rang(imp){imp=(imp||"").toLowerCase();if(imp==="high")return["red","🔴 Laal — Bari news, trade na lo"];if(imp==="medium")return["yellow","🟡 Peeli — Darmiyani news, ehtiyaat karo"];if(imp==="holiday")return["grey","⚪ Chhutti — Market sust hoga"];return["green","🟢 Hari — Chhoti news"]}
 async function newsCards(){
  const box=document.getElementById("newsCards");if(!box)return;
- const urls=["https://nfs.faireconomy.media/ff_calendar_thisweek.json","https://api.allorigins.win/raw?url="+encodeURIComponent("https://nfs.faireconomy.media/ff_calendar_thisweek.json")];
+ const FEED="https://nfs.faireconomy.media/ff_calendar_thisweek.json";
+ const urls=["news.json?v=20261229n","https://api.allorigins.win/raw?url="+encodeURIComponent(FEED),"https://api.allorigins.win/get?url="+encodeURIComponent(FEED),"https://cors.eu.org/"+FEED,"https://test.cors.workers.dev/?"+FEED,FEED];
  let data=null;
- for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(Array.isArray(d)){data=d;break}}catch(e){}}
- if(!data){box.innerHTML='<div class="scard yellow"><b>News load nahi hui</b><br>Internet check karke page dobara kholo. Sirf '+ASSET+' ko hilane wali bari news yahan aati hai, chhoti news nahi.</div>';return}
+ try{const c=JSON.parse(localStorage.getItem("stz-news")||"null");if(c&&Date.now()-c.t<6*3600*1000&&Array.isArray(c.d))data=c.d}catch(e){}
+ if(!data)for(const u of urls){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);const r=await fetch(u,{signal:ctl.signal});if(!r.ok)continue;let d=await r.json();if(d&&typeof d.contents==="string")d=JSON.parse(d.contents);if(Array.isArray(d)&&d.length){data=d;try{localStorage.setItem("stz-news",JSON.stringify({t:Date.now(),d}))}catch(e){}break}}catch(e){}}
+ if(!data){box.innerHTML='<div class="scard yellow"><b>News load nahi hui</b><br>Internet check karke dobara try karo. <button onclick="newsCards()" style="padding:8px 16px;border-radius:10px;border:0;background:#0369a1;color:#fff;font-weight:700">Dobara Try Karo</button></div>';return}
  const now=Date.now()-6*3600*1000;
  const rows=data.filter(x=>x.country==="USD"&&new Date(x.date).getTime()>now&&["high","medium"].includes((x.impact||"").toLowerCase())&&RELEVANT.test(x.title)).slice(0,14);
  if(!rows.length){box.innerHTML='<div class="scard">Is haftay Gold ko hilane wali koi bari news baaki nahi hai. Chhoti news yahan nahi dikhayi jati.</div>';return}
@@ -114,5 +116,6 @@ async function newsCards(){
  }).join("");
 }
 newsCards();
+setTimeout(async()=>{try{const F="https://nfs.faireconomy.media/ff_calendar_thisweek.json";const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(F));if(!r.ok)return;const d=await r.json();if(Array.isArray(d)&&d.length){localStorage.setItem("stz-news",JSON.stringify({t:Date.now(),d}));newsCards()}}catch(e){}},3000);
 </script>
 </body></html>
