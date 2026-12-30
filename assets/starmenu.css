@@ -111,3 +111,6 @@ nav.bottomnav a:active{transform:scale(.94)}
   .menudrawer.open .mlink,.mgroup-panel.open .mlink,.chipscroll button,.chip{animation:none!important}
   .menudrawer,.menuoverlay,.mgroup-panel,.menudrawer .mlink,.chipscroll button{transition:none!important}
 }
+
+.starbtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.menuhead .site-logo{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px}
