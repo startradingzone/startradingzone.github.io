@@ -8,90 +8,70 @@
 <link rel="canonical" href="https://startradingzone.github.io/login/">
 <meta name="robots" content="noindex, follow">
 <style>
-:root{--gold:#ffc400;--gold2:#ffdf6b;--blue:#1e7bff;--cyan:#38b6ff;--ink:#f4f8ff;--mut:#c7d6ee;--line:rgba(56,150,255,.55);--green:#22c55e;--red:#fb7185}
+:root{--gold:#ffc400;--gold2:#ffe27a;--cyan:#38b6ff;--ink:#f6f9ff;--mut:#c9d8f2;--line:rgba(64,156,255,.65)}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:#01030d}
+body{margin:0;font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:#01030d url("/assets/login-bg.jpg?v=20261230b") center top/cover no-repeat fixed}
 a{color:var(--gold)}
-/* ===== Background A to Z: candles, world map dots, earth, streaks ===== */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-background:
- radial-gradient(900px 520px at 85% -10%,rgba(20,90,255,.38),transparent 62%),
- radial-gradient(760px 560px at -12% 108%,rgba(255,150,30,.30),transparent 58%),
- radial-gradient(700px 480px at 8% -12%,rgba(0,140,255,.30),transparent 60%),
- linear-gradient(180deg,#02061c 0%,#01030d 55%,#00020a 100%)}
-.bg svg{position:absolute;inset:0;width:100%;height:100%}
-.mapdots{position:absolute;top:2%;right:-4%;width:62%;height:340px;opacity:.75;
-background-image:radial-gradient(rgba(70,150,255,.95) 1.6px,transparent 1.7px);background-size:13px 13px;
--webkit-mask-image:radial-gradient(58% 90% at 62% 42%,#000 30%,transparent 72%),radial-gradient(34% 70% at 22% 60%,#000 25%,transparent 70%);
-mask-image:radial-gradient(58% 90% at 62% 42%,#000 30%,transparent 72%),radial-gradient(34% 70% at 22% 60%,#000 25%,transparent 70%)}
-.earth{position:absolute;left:-240px;bottom:-300px;width:560px;height:560px;border-radius:50%;
-background:radial-gradient(circle at 72% 22%,rgba(255,190,90,.95),rgba(255,120,20,.55) 16%,rgba(20,70,200,.55) 42%,rgba(2,10,40,.95) 72%);
-box-shadow:0 0 120px 40px rgba(255,140,30,.35),inset -40px -30px 90px rgba(0,0,20,.8)}
-.earth::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.55;
-background-image:radial-gradient(rgba(255,210,130,.95) 1.3px,transparent 1.4px);background-size:11px 11px;
--webkit-mask-image:radial-gradient(circle at 74% 30%,#000 8%,transparent 55%);mask-image:radial-gradient(circle at 74% 30%,#000 8%,transparent 55%)}
-.streak{position:absolute;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#38b6ff,#bfe9ff,transparent);filter:drop-shadow(0 0 8px #1e7bff);opacity:.9}
-.s1{width:56%;left:-8%;top:9%;transform:rotate(-24deg)}
-.s2{width:44%;right:-10%;top:16%;transform:rotate(-18deg)}
-.s3{width:52%;right:-14%;bottom:8%;transform:rotate(-26deg)}
-.s4{width:38%;left:-12%;bottom:22%;transform:rotate(-20deg);opacity:.6}
-.stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) .8px,transparent .9px),radial-gradient(rgba(140,200,255,.8) .7px,transparent .8px);background-size:120px 120px,83px 83px;background-position:10px 20px,40px 60px;opacity:.5}
-main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:34px 18px 26px;width:100%}
-.shell{width:100%;max-width:1060px;display:grid;grid-template-columns:370px 1fr;gap:18px}
-.panel{border:1.5px solid var(--line);border-radius:30px;background:linear-gradient(165deg,rgba(6,22,64,.92),rgba(2,8,32,.94) 60%,rgba(4,18,58,.92));box-shadow:0 0 0 1px rgba(90,180,255,.15),0 0 34px rgba(20,110,255,.45),inset 0 0 44px rgba(10,70,220,.18);backdrop-filter:blur(6px)}
-.side{padding:34px 32px 26px;display:flex;flex-direction:column}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:44px 18px 30px;width:100%}
+.shell{width:100%;max-width:1040px;display:grid;grid-template-columns:352px 1fr;filter:drop-shadow(0 0 34px rgba(18,105,255,.45))}
+.panel{border:1.5px solid var(--line);background:linear-gradient(168deg,rgba(5,20,62,.97),rgba(2,8,34,.97) 58%,rgba(5,26,78,.97));box-shadow:inset 0 0 46px rgba(10,80,230,.22)}
+.side{border-radius:28px 0 0 28px;border-right:0;padding:36px 34px 28px;display:flex;flex-direction:column}
+.formcard{border-radius:0 28px 28px 0;padding:42px 46px 34px;min-width:0;background:linear-gradient(168deg,rgba(5,20,62,.97),rgba(2,8,34,.97) 55%,rgba(6,44,120,.97));box-shadow:inset 0 -70px 90px -40px rgba(0,140,255,.55),inset 0 0 46px rgba(10,80,230,.22)}
 .logo-star{display:flex;justify-content:center}
-.brand{text-align:center;font-size:1.72rem;font-weight:900;letter-spacing:.02em;line-height:1.22;margin-top:4px}
+.logo-star img{width:128px;height:auto;display:block;mix-blend-mode:screen}
+.brand{text-align:center;font-size:1.78rem;font-weight:900;letter-spacing:.01em;line-height:1.24;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .brand .y{color:var(--gold)}
 .brand .zone{display:flex;align-items:center;gap:14px;justify-content:center}
-.brand .zone::before,.brand .zone::after{content:"";height:3px;width:56px;background:var(--gold);border-radius:99px}
-.tag{margin:18px 0 0;color:var(--mut);font-size:1rem;line-height:1.65}
-.features{margin-top:26px;display:flex;flex-direction:column}
-.feat{display:flex;align-items:center;gap:16px;padding:17px 2px;border-top:1px solid rgba(90,160,255,.22)}
-.feat .ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.4)}
-.feat b{display:block;font-size:1.14rem;font-weight:700}
-.feat span{color:var(--mut);font-size:.92rem}
-.feat .chev{margin-left:auto;color:var(--cyan);font-size:1.5rem;font-weight:300}
-.bullwrap{margin-top:18px;display:flex;justify-content:center}
-.risknote{margin-top:auto;padding-top:20px;border-left:3px solid var(--gold);padding-left:14px;color:var(--mut);font-size:.9rem;font-style:italic;line-height:1.6}
-.formcard{padding:38px 42px 32px;min-width:0}
-.titlewrap{display:flex;align-items:center;gap:16px}
-.lockic{flex:none;width:58px;height:58px;border:1.5px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(20,90,255,.16);box-shadow:0 0 18px rgba(30,123,255,.5)}
-.formcard h1{margin:0;font-size:2.5rem;font-weight:800;line-height:1.15}
-.formcard h1 .g{color:var(--gold)}
-.sub{color:var(--mut);font-size:1.02rem;line-height:1.6;margin:14px 0 24px}
-.tabs{display:flex;background:rgba(4,16,52,.85);border:1.5px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-bottom:8px}
-.tabs button{flex:1;border:0;background:transparent!important;color:var(--ink);font-weight:800;padding:14px;border-radius:999px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:9px}
-.tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#151515;box-shadow:0 6px 20px rgba(255,196,0,.4)}
-label{display:flex;align-items:center;gap:9px;font-size:.98rem;font-weight:700;margin:19px 0 8px}
-input,select{width:100%;height:56px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);background:rgba(4,18,56,.85)!important;color:var(--ink)!important;font-size:1.05rem;outline:none;color-scheme:dark;box-shadow:inset 0 0 16px rgba(10,70,220,.25)}
-input::placeholder{color:#93a9cc}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,182,255,.35),0 0 18px rgba(30,123,255,.5)}
+.brand .zone::before,.brand .zone::after{content:"";height:3px;width:54px;background:var(--gold);border-radius:99px;box-shadow:0 0 8px rgba(255,196,0,.7)}
+.tag{margin:20px 0 0;color:var(--mut);font-size:.99rem;line-height:1.68}
+.features{margin-top:24px;display:flex;flex-direction:column}
+.feat{display:flex;align-items:center;gap:16px;padding:16px 2px;border-top:1px solid rgba(90,160,255,.25)}
+.feat:last-child{border-bottom:1px solid rgba(90,160,255,.25)}
+.feat .ic{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.feat b{display:block;font-size:1.12rem;font-weight:700}
+.feat span{color:var(--mut);font-size:.9rem;line-height:1.45;display:block}
+.feat .chev{margin-left:auto;color:var(--cyan);font-size:1.45rem;font-weight:300}
+.bullwrap{margin-top:16px;display:flex;justify-content:center}
+.bullwrap img{width:100%;max-width:300px;height:auto;display:block;mix-blend-mode:screen}
+.risknote{margin-top:auto;padding-top:18px;border-left:3px solid var(--gold);padding-left:14px;color:var(--mut);font-size:.88rem;font-style:italic;line-height:1.6}
+.titlewrap{display:flex;align-items:center;gap:18px}
+.lockic{flex:none;width:62px;height:62px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px rgba(56,182,255,.75))}
+.formcard h1{margin:0;font-size:2.62rem;font-weight:800;line-height:1.12;letter-spacing:.005em}
+.formcard h1 .g{color:var(--gold);text-shadow:0 0 18px rgba(255,196,0,.35)}
+.sub{color:var(--mut);font-size:1.02rem;line-height:1.62;margin:16px 0 26px;max-width:34em}
+.tabs{display:flex;background:rgba(3,13,44,.9);border:1.5px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-bottom:6px;box-shadow:inset 0 0 18px rgba(10,70,220,.3)}
+.tabs button{flex:1;border:0;background:transparent!important;color:var(--ink);font-weight:800;padding:15px;border-radius:999px;cursor:pointer;font-size:1.06rem;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit}
+.tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#f5a800)!important;color:#161616;box-shadow:0 6px 22px rgba(255,196,0,.45)}
+label{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:700;margin:20px 0 9px}
+label svg{flex:none}
+input,select{width:100%;height:58px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:rgba(3,15,50,.92)!important;color:var(--ink)!important;font-size:1.05rem;outline:none;color-scheme:dark;box-shadow:inset 0 0 18px rgba(10,70,220,.3);font-family:inherit}
+input::placeholder{color:#9db4d8}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,182,255,.35),0 0 20px rgba(30,123,255,.55)}
 #authForm select{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%)!important;background-position:calc(100% - 26px) 50%,calc(100% - 19px) 50%!important;background-size:7px 7px!important;background-repeat:no-repeat!important}
 .pw{position:relative}
-.pw input{padding-right:96px}
-.pw button{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:transparent!important;color:var(--ink);cursor:pointer;font-size:.95rem;font-weight:700;padding:8px 6px;display:flex;align-items:center;gap:6px}
-.btn{width:100%;margin-top:22px;padding:18px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#151515;font-size:1.14rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 28px rgba(255,196,0,.42)}
+.pw input{padding-right:104px}
+.pw button{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:0;background:transparent!important;color:var(--ink);cursor:pointer;font-size:.96rem;font-weight:700;padding:8px 4px;display:flex;align-items:center;gap:6px;font-family:inherit}
+.btn{width:100%;margin-top:24px;padding:19px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#f5a800);color:#161616;font-size:1.16rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(255,196,0,.45);font-family:inherit}
 .btn:hover{filter:brightness(1.06)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.ghost{background:rgba(4,18,56,.85);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;text-transform:none;letter-spacing:0}
+.btn.ghost{background:rgba(3,15,50,.9);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;text-transform:none;letter-spacing:0}
 .msg{display:none;margin-top:18px;padding:15px 18px;border-radius:16px;font-size:1rem}
 .msg.err{display:block;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.55);color:#fecdd3}
 .msg.ok{display:block;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.55);color:#bbf7d0}
 .msg.info{display:block;background:rgba(30,123,255,.14);border:1px solid rgba(56,182,255,.55);color:#dbeafe}
-.forgot{background:transparent!important;border:0!important;display:block;margin:15px 0 0 4px;font-size:.98rem;cursor:pointer;padding:0;color:var(--ink)}
+.forgot{background:transparent!important;border:0!important;display:block;margin:16px 0 0 4px;font-size:.99rem;cursor:pointer;padding:0;color:var(--ink);font-family:inherit}
 .forgot u{color:var(--gold);font-weight:800;text-underline-offset:3px}
-.note{color:var(--mut);font-size:.94rem;line-height:1.6;margin:18px 0 0;display:flex;gap:10px}
-.switch{margin:16px 0 0;font-size:.98rem;color:var(--mut)}
-.switch button{background:transparent!important;border:0!important;padding:0;cursor:pointer;color:var(--gold);font-size:.98rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.divider{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:.94rem;font-weight:700;margin:24px 0 0}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(120,180,255,.4)}
-.gbtn{width:100%;margin-top:16px;padding:16px;border:0;border-radius:999px;background:#fff;color:#1f1f1f;font-size:1.06rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.gbtn:hover{background:#f1f5ff}
+.note{color:var(--mut);font-size:.94rem;line-height:1.62;margin:18px 0 0;display:flex;gap:10px}
+.switch{margin:16px 0 0;font-size:.99rem;color:var(--mut)}
+.switch button{background:transparent!important;border:0!important;padding:0;cursor:pointer;color:var(--gold);font-size:.99rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+.divider{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:.94rem;font-weight:700;margin:26px 0 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(120,180,255,.45)}
+.gbtn{width:100%;margin-top:16px;padding:17px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffffff,#e9eefc);color:#1f1f1f;font-size:1.07rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:inherit}
+.gbtn:hover{filter:brightness(1.03)}
 .gbtn:disabled{opacity:.55;cursor:not-allowed}
 .gbtn svg{flex:none}
-footer{position:relative;z-index:1;padding:14px 16px 22px;text-align:center;color:var(--mut);font-size:.95rem}
+footer{position:relative;z-index:1;padding:16px 16px 24px;text-align:center;color:var(--mut);font-size:.95rem;text-shadow:0 1px 8px #000}
 footer .flinks{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 footer .flinks::before,footer .flinks::after{content:"";height:2px;width:min(180px,18vw);background:linear-gradient(90deg,transparent,var(--gold));border-radius:99px}
 footer .flinks::after{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -100,60 +80,36 @@ footer a:hover{color:var(--gold)}
 footer .sep{color:var(--cyan)}
 footer .disc{margin-top:10px}
 @media(max-width:880px){
- main{padding:16px 12px 18px;align-items:flex-start}
- .shell{grid-template-columns:1fr;gap:14px}
- .panel{border-radius:24px}
- .side{padding:22px 20px 16px}
- .logo-star svg{width:64px;height:52px}
- .brand{font-size:1.34rem}
- .brand .zone::before,.brand .zone::after{width:38px}
- .tag{margin-top:10px;font-size:.94rem;text-align:center}
- .features{margin-top:14px;flex-direction:row;gap:6px}
- .feat{flex:1;flex-direction:column;text-align:center;gap:7px;padding:12px 4px 4px}
- .feat .ic{width:40px;height:40px}
- .feat b{font-size:.86rem;line-height:1.3}
- .feat span{font-size:.72rem;line-height:1.35}
+ body{background-attachment:scroll;background-position:center top}
+ main{padding:18px 12px 20px;align-items:flex-start}
+ .shell{grid-template-columns:1fr}
+ .side{border-radius:24px 24px 0 0;border-right:1.5px solid var(--line);border-bottom:0;padding:24px 22px 8px}
+ .formcard{border-radius:0 0 24px 24px;padding:28px 22px 30px}
+ .logo-star img{width:84px}
+ .brand{font-size:1.42rem}
+ .brand .zone::before,.brand .zone::after{width:40px}
+ .tag{margin-top:12px;font-size:.93rem;text-align:center}
+ .features{margin-top:14px;flex-direction:row;gap:4px}
+ .feat{flex:1;flex-direction:column;text-align:center;gap:6px;padding:12px 2px}
+ .feat:last-child{border-bottom:0}
+ .feat .ic{width:38px;height:38px}
+ .feat b{font-size:.84rem;line-height:1.3}
+ .feat span{font-size:.7rem;line-height:1.35}
  .feat .chev{display:none}
  .bullwrap{display:none}
  .risknote{display:none}
- .formcard{padding:26px 20px 28px}
- .formcard h1{font-size:1.92rem}
- .lockic{width:48px;height:48px}
- .mapdots{width:110%;height:240px}
- .earth{left:-320px;bottom:-380px}
+ .formcard h1{font-size:2rem}
+ .lockic{width:50px;height:50px}
+ input,select{height:55px}
 }
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true">
-<div class="stars"></div>
-<div class="mapdots"></div>
-<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice">
-<g stroke-width="3">
-<g><line x1="180" y1="60" x2="180" y2="190" stroke="#22c55e"/><rect x="166" y="95" width="28" height="70" fill="#16a34a"/></g>
-<g><line x1="240" y1="110" x2="240" y2="240" stroke="#ef4444"/><rect x="226" y="140" width="28" height="72" fill="#dc2626"/></g>
-<g><line x1="300" y1="40" x2="300" y2="180" stroke="#22c55e"/><rect x="286" y="75" width="28" height="78" fill="#16a34a"/></g>
-<g><line x1="360" y1="90" x2="360" y2="220" stroke="#22c55e"/><rect x="346" y="120" width="28" height="66" fill="#16a34a"/></g>
-<g><line x1="420" y1="30" x2="420" y2="160" stroke="#ef4444"/><rect x="406" y="60" width="28" height="70" fill="#dc2626"/></g>
-<g><line x1="480" y1="0" x2="480" y2="130" stroke="#22c55e"/><rect x="466" y="28" width="28" height="74" fill="#16a34a"/></g>
-<g><line x1="540" y1="50" x2="540" y2="175" stroke="#22c55e"/><rect x="526" y="82" width="28" height="62" fill="#16a34a"/></g>
-<g><line x1="600" y1="10" x2="600" y2="140" stroke="#ef4444"/><rect x="586" y="42" width="28" height="66" fill="#dc2626"/></g>
-<g><line x1="660" y1="-10" x2="660" y2="110" stroke="#22c55e"/><rect x="646" y="16" width="28" height="66" fill="#16a34a"/></g>
-<g><line x1="1330" y1="430" x2="1330" y2="560" stroke="#22c55e"/><rect x="1317" y="462" width="26" height="64" fill="#16a34a"/></g>
-<g><line x1="1386" y1="480" x2="1386" y2="610" stroke="#ef4444"/><rect x="1373" y="512" width="26" height="64" fill="#dc2626"/></g>
-<g><line x1="1442" y1="400" x2="1442" y2="530" stroke="#22c55e"/><rect x="1429" y="432" width="26" height="64" fill="#16a34a"/></g>
-</g>
-<polyline points="120,300 300,210 470,250 640,120 820,170 1010,60" fill="none" stroke="rgba(56,182,255,.55)" stroke-width="3"/>
-</svg>
-<div class="earth"></div>
-<div class="streak s1"></div><div class="streak s2"></div><div class="streak s3"></div><div class="streak s4"></div>
-</div>
-
 <main>
 <div class="shell">
 <aside class="panel side">
-<div class="logo-star"><svg width="104" height="84" viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><path d="M60 4 L72 38 L108 40 L80 62 L90 96 L60 76 L30 96 L40 62 L12 40 L48 38 Z" fill="url(#sg)"/><path d="M14 78 Q62 52 116 20 Q70 66 22 88 Z" fill="#e8f2ff" opacity=".92"/></svg></div>
+<div class="logo-star"><img src="/assets/logo-star.png?v=20261230b" alt="Star Trading Zone logo"></div>
 <div class="brand">STAR <span class="y">TRADING</span><span class="zone">ZONE</span></div>
 <p class="tag">Live charts, ICT/SMC signals aur trading tools – sab ek hi member account se.</p>
 <div class="features">
@@ -161,26 +117,13 @@ footer .disc{margin-top:10px}
 <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffc400"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8" stroke="#151515" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div><div><b>Email Verified</b><span>Verification ke baad hi account active hota hai</span></div><div class="chev">›</div></div>
 <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc400"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" fill="#151515">₿</text></svg></div><div><b>Gold · BTC · Forex</b><span>Live chart aur signal tools</span></div><div class="chev">›</div></div>
 </div>
-<div class="bullwrap" aria-hidden="true">
-<svg width="290" height="150" viewBox="0 0 300 160">
-<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38b6ff"/><stop offset="1" stop-color="#0b3fa8"/></linearGradient></defs>
-<g fill="rgba(20,110,255,.55)"><rect x="196" y="104" width="20" height="44"/><rect x="224" y="86" width="20" height="62"/><rect x="252" y="64" width="20" height="84"/></g>
-<polyline points="188,112 232,80 282,34" fill="none" stroke="#38b6ff" stroke-width="5" stroke-linecap="round"/>
-<path d="M282 34 l-26 2 14 20z" fill="#38b6ff"/>
-<g fill="url(#bg1)">
-<path d="M38 118 q-14-34 8-52 q6-16 24-20 l-8-14 q16 2 24 12 q30-10 58 2 q22 8 26 26 l14 6 q6 14-6 20 q-10 4-20-2 l-4 30 q-1 10-12 10 l-6-34 q-26 6-50 0 l-8 32 q-2 10-13 8 q-10-2-8-14 l6-26 q-16 2-25 16z"/>
-<path d="M70 46 q-22-4-30-24 q18 0 32 12z"/>
-<path d="M108 44 q16-14 34-12 q-8 16-26 20z"/>
-</g>
-<circle cx="96" cy="66" r="4" fill="#bfe9ff"/>
-</svg>
-</div>
+<div class="bullwrap" aria-hidden="true"><img src="/assets/login-bull.png?v=20261230b" alt=""></div>
 <p class="risknote">Educational platform hai. Trading mein risk hota hai, profit guaranteed nahi.</p>
 </aside>
 
 <div class="panel formcard">
 <div class="titlewrap">
-<div class="lockic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="rgba(56,182,255,.25)"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="2" fill="#ffc400" stroke="none"/></svg></div>
+<div class="lockic"><svg width="62" height="62" viewBox="0 0 64 64"><defs><linearGradient id="hx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2a72"/><stop offset="1" stop-color="#041238"/></linearGradient></defs><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="url(#hx)" stroke="#38b6ff" stroke-width="2.4"/><rect x="21" y="29" width="22" height="17" rx="3.5" fill="#7cc4ff"/><path d="M26 29v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#7cc4ff" stroke-width="3.4"/><circle cx="32" cy="37.5" r="3" fill="#041238"/></svg></div>
 <h1 id="pageTitle">Member <span class="g">Login</span></h1>
 </div>
 <p class="sub" id="pageSub">Signal System use karne ke liye login karein. New user hain to pehle free Sign Up karein.</p>
@@ -220,15 +163,15 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 
 <form id="authForm" novalidate>
 <div id="nameRow" hidden>
-<label for="name">👤 Your Name (aapka naam)</label>
+<label for="name"><svg width="20" height="20" viewBox="0 0 24 24" fill="#dbeafe"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.6-6 8.5-6s7.3 2 8.5 6z"/></svg>Your Name (aapka naam)</label>
 <input id="name" type="text" autocomplete="name" placeholder="e.g. Usama">
 </div>
 <div id="dobRow" hidden>
-<label for="dateOfBirth">🎂 Date of Birth (paidaish ki tareekh)</label>
+<label for="dateOfBirth">Date of Birth (paidaish ki tareekh)</label>
 <input id="dateOfBirth" type="date" autocomplete="bday" min="1900-01-01" required>
 </div>
 <div id="countryRow" hidden>
-<label for="country">🌍 Country (mulk)</label>
+<label for="country">Country (mulk)</label>
 <select id="country" autocomplete="country-name" required>
 <option value="Pakistan" selected>Pakistan</option>
 <option value="India">India</option>
@@ -251,21 +194,21 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 </select>
 </div>
 <div id="cityRow" hidden>
-<label for="city">🏙️ City (sheher)</label>
+<label for="city">City (sheher)</label>
 <input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" required>
 </div>
-<label for="email">✉️ Email</label>
+<label for="email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dbeafe" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>Email</label>
 <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-<label for="password">🔒 Password</label>
+<label for="password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dbeafe" stroke-width="1.9"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.7" fill="#dbeafe" stroke="none"/></svg>Password</label>
 <div class="pw">
 <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
-<button type="button" id="togglePw" aria-label="Show or hide password">Show 👁️</button>
+<button type="button" id="togglePw" aria-label="Show or hide password"><span>Show</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
 </div>
 <div id="confirmRow" hidden>
-<label for="confirmPassword">🔒 Confirm Password (password dobara likhein)</label>
+<label for="confirmPassword"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dbeafe" stroke-width="1.9"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.7" fill="#dbeafe" stroke="none"/></svg>Confirm Password (password dobara likhein)</label>
 <div class="pw">
 <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="••••••••" required>
-<button type="button" id="toggleConfirmPw" aria-label="Show or hide confirm password">Show 👁️</button>
+<button type="button" id="toggleConfirmPw" aria-label="Show or hide confirm password"><span>Show</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
 </div>
 </div>
 <button class="forgot" id="forgotBtn" type="button">Password bhool gaye? <u>Reset karein</u></button>
@@ -284,7 +227,7 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 
 <p class="switch" id="switchLine">New user hain? <button type="button" id="switchModeBtn">Free Sign Up karein</button></p>
 
-<p class="note"><span>🛡️</span><span>Account bilkul free hai. Password safe (encrypted) store hota hai — admin bhi aapka password nahi dekh sakta.</span></p>
+<p class="note"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.9" style="flex:none;margin-top:2px"><path d="M12 2.5l7.5 2.8v5.7c0 4.8-3.2 8.9-7.5 10.5C7.7 19.9 4.5 15.8 4.5 11V5.3z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg><span>Account bilkul free hai. Password safe (encrypted) store hota hai — admin bhi aapka password nahi dekh sakta.</span></p>
 </div>
 </div>
 </main>
@@ -331,14 +274,14 @@ $("togglePw").onclick = () => {
   const p = $("password");
   const show = p.type === "password";
   p.type = show ? "text" : "password";
-  $("togglePw").textContent = show ? "Hide 👁️" : "Show 👁️";
+  $("togglePw").querySelector("span").textContent = show ? "Hide" : "Show";
 };
 
 $("toggleConfirmPw").onclick = () => {
   const p = $("confirmPassword");
   const show = p.type === "password";
   p.type = show ? "text" : "password";
-  $("toggleConfirmPw").textContent = show ? "Hide 👁️" : "Show 👁️";
+  $("toggleConfirmPw").querySelector("span").textContent = show ? "Hide" : "Show";
 };
 
 function showMsg(text, kind) {
