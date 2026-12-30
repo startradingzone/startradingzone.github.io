@@ -8,48 +8,82 @@
 <link rel="canonical" href="https://startradingzone.github.io/login/">
 <meta name="robots" content="noindex, follow">
 <style>
-:root{--navy:#eef9ff;--navy2:#f7fcff;--panel:#ffffff;--panel2:#f7fcff;--gold:#0284c7;--gold2:#0369a1;--ink:#142033;--mut:#5b6b80;--line:#dde0e5;--green:#16c784;--red:#ea3943}
+:root{--ocean:#0369a1;--ocean2:#0284c7;--cyan:#22d3ee;--ink:#142033;--mut:#5b6b80;--line:#dde0e5;--green:#0a9d6c;--red:#e0314f}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(3,105,161,.16),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(22,199,132,.10),transparent 60%),linear-gradient(180deg,var(--navy),#eef9ff);color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--gold2)}
-header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
-.bar{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;color:#142033;text-decoration:none;font-size:1.15rem}.logo span{color:var(--gold)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;
+background:radial-gradient(820px 460px at 88% -8%,rgba(34,211,238,.28),transparent 60%),radial-gradient(680px 420px at 4% 108%,rgba(3,105,161,.18),transparent 60%),linear-gradient(180deg,#eef9ff,#e2edf2)}
+a{color:var(--ocean)}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1120px;margin:auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none;font-size:1.08rem}.logo span{color:var(--ocean)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-block;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-size:.86rem;font-weight:600;background:rgba(3,105,161,.08)}
-.pill:hover{background:rgba(3,105,161,.2)}.pill.solid{background:var(--gold);color:#142033}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px 64px;min-height:calc(100vh - 70px)}
-.card{width:100%;max-width:600px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:26px;padding:48px 44px;box-shadow:0 24px 60px rgba(15,23,42,.16)}
-.card h1{margin:0 0 10px;font-size:2.4rem;line-height:1.15;text-align:center}
-.card h1 .g{color:var(--gold)}
-.sub{color:var(--mut);text-align:center;font-size:1.12rem;line-height:1.6;margin:0 0 30px}
-.tabs{display:flex;background:#ffffff;border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px;margin-bottom:30px}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:800;padding:16px;border-radius:999px;cursor:pointer;font-size:1.15rem}
-.tabs button.on{background:var(--gold);color:#142033}
-label{display:block;font-size:1rem;font-weight:700;color:var(--gold2);margin:22px 0 10px}
-input,select{width:100%;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#ffffff;color:var(--ink);font-size:1.15rem;outline:none;color-scheme:light}
-input:focus,select:focus{border-color:var(--gold)}
-select{cursor:pointer}
+.pill{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ocean);text-decoration:none;font-size:.86rem;font-weight:700;background:#fff}
+.pill:hover{border-color:var(--ocean)}
+.pill.solid{background:linear-gradient(145deg,var(--cyan),var(--ocean))!important;color:#fff!important;border-color:transparent!important}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px 56px;width:100%}
+.shell{width:100%;max-width:1040px;display:grid;grid-template-columns:340px 1fr;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(3,105,161,.16)}
+.side{position:relative;padding:44px 34px;color:#fff;background:linear-gradient(165deg,#075985 0%,var(--ocean) 45%,var(--ocean2) 78%,#0891b2 100%);display:flex;flex-direction:column}
+.side::after{content:"";position:absolute;inset:auto -30% -18% -30%;height:46%;background:radial-gradient(closest-side,rgba(34,211,238,.45),transparent 72%);pointer-events:none}
+.side .brand{font-size:1.5rem;font-weight:800;letter-spacing:.03em;line-height:1.25}
+.side .brand span{color:#a5f3fc}
+.side .tag{margin:12px 0 0;color:#e0f2fe!important;font-size:1rem;line-height:1.65}
+.side ul{list-style:none;margin:34px 0 0;padding:0;position:relative;z-index:1}
+.side li{padding:16px 0;border-top:1px solid rgba(255,255,255,.22)}
+.side li b{display:block;font-size:1.28rem;font-weight:300;letter-spacing:.02em}
+.side li span{color:#e0f2fe;font-size:.94rem}
+.side .foot{margin-top:auto;padding-top:28px;color:#bae6fd;font-size:.86rem;position:relative;z-index:1}
+.formcard{padding:44px 46px 40px;background:#fff;min-width:0}
+.formcard h1{margin:0;font-size:2.35rem;font-weight:300;line-height:1.18;letter-spacing:.01em;color:var(--ocean)}
+.formcard h1 .g{font-weight:700}
+.sub{color:var(--mut);font-size:1.02rem;line-height:1.6;margin:10px 0 26px}
+.tabs{display:flex;background:#f2faff;border:1px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-bottom:8px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:800;padding:13px;border-radius:999px;cursor:pointer;font-size:1.02rem}
+.tabs button.on{background:linear-gradient(145deg,var(--cyan),var(--ocean));color:#fff}
+label{display:block;font-size:.92rem;font-weight:700;color:var(--ink);margin:18px 0 7px}
+input,select{width:100%;height:54px;padding:0 22px;border-radius:999px;border:1px solid #c4cad3;background:#fff;color:var(--ink);font-size:1.05rem;outline:none;color-scheme:light}
+input::placeholder{color:#8a99ad}
+input:focus,select:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(34,211,238,.35)}
+#authForm select{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ocean) 50%),linear-gradient(135deg,var(--ocean) 50%,transparent 50%)!important;background-position:calc(100% - 26px) 50%,calc(100% - 19px) 50%!important;background-size:7px 7px!important;background-repeat:no-repeat!important}
 .pw{position:relative}
-.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:1rem;font-weight:700;padding:10px 12px}
-.btn{width:100%;margin-top:30px;padding:20px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#142033;font-size:1.25rem;font-weight:900;cursor:pointer}
+.pw input{padding-right:84px}
+.pw button{border:0!important;position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f2faff;color:var(--ocean);cursor:pointer;font-size:.9rem;font-weight:800;padding:9px 14px;border-radius:999px}
+.btn{width:100%;margin-top:24px;padding:17px;border:0;border-radius:999px;background:linear-gradient(145deg,var(--cyan),var(--ocean));color:#fff;font-size:1.08rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 26px rgba(3,105,161,.28)}
 .btn:hover{filter:brightness(1.06)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.msg{display:none;margin-top:20px;padding:16px 18px;border-radius:14px;font-size:1.05rem}
-.msg.err{display:block;background:rgba(234,57,67,.13);border:1px solid rgba(234,57,67,.5);color:#be123c}
-.msg.ok{display:block;background:rgba(22,199,132,.13);border:1px solid rgba(22,199,132,.5);color:#047857}
-.msg.info{display:block;background:rgba(3,105,161,.10);border:1px solid rgba(3,105,161,.5);color:var(--gold2)}
-.forgot{display:block;text-align:right;margin-top:14px;font-size:1rem;background:none;border:0;cursor:pointer;padding:0;color:var(--gold2)}
-.note{color:var(--mut);font-size:1rem;line-height:1.6;text-align:center;margin:26px 0 0}
-.divider{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:1rem;font-weight:700;margin:28px 0 0}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;text-transform:none;letter-spacing:0}
+.msg{display:none;margin-top:18px;padding:15px 18px;border-radius:16px;font-size:1rem}
+.msg.err{display:block;background:rgba(224,49,79,.09);border:1px solid rgba(224,49,79,.45);color:#be123c}
+.msg.ok{display:block;background:rgba(10,157,108,.10);border:1px solid rgba(10,157,108,.45);color:#047857}
+.msg.info{display:block;background:rgba(3,105,161,.08);border:1px solid rgba(3,105,161,.4);color:var(--ocean)}
+.forgot{background:transparent!important;border:0!important;display:block;margin:14px 0 0 4px;font-size:.96rem;background:none;border:0;cursor:pointer;padding:0;color:var(--ocean);text-decoration:underline;text-underline-offset:3px}
+.note{color:var(--mut);font-size:.94rem;line-height:1.6;margin:20px 0 0}
+.switch{margin:20px 0 0;font-size:.98rem;color:var(--mut)}
+.switch button{background:transparent!important;border:0!important;padding:0;cursor:pointer;color:var(--ocean);font-size:.98rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.divider{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:.94rem;font-weight:700;margin:26px 0 0}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.gbtn{width:100%;margin-top:18px;padding:18px;border:1px solid #dadce0;border-radius:16px;background:#fff;color:#1f1f1f;font-size:1.18rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
-.gbtn:hover{background:#f1f3f4}
+.gbtn{width:100%;margin-top:16px;padding:15px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#1f1f1f;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+.gbtn:hover{background:#f8fafc}
 .gbtn:disabled{opacity:.55;cursor:not-allowed}
 .gbtn svg{flex:none}
-footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:18px 16px;text-align:center;color:var(--mut);font-size:.9rem;background:rgba(255,255,255,.7)}
 footer a{margin:0 6px}
-@media(max-width:640px){main{padding:28px 14px 40px;align-items:flex-start}.card{max-width:100%;padding:36px 22px;border-radius:22px}.card h1{font-size:2rem}.sub{font-size:1.05rem}input,select{font-size:1.1rem;padding:16px 18px}.btn{font-size:1.18rem;padding:18px}.tabs button{font-size:1.08rem;padding:14px 8px}}
+@media(max-width:860px){
+ main{padding:18px 12px 36px;align-items:flex-start}
+ .shell{grid-template-columns:1fr;border-radius:24px}
+ .side{padding:26px 24px 20px}
+ .side .brand{font-size:1.3rem}
+ .side .tag{margin-top:8px;font-size:.96rem}
+ .side ul{display:flex;gap:0;margin-top:18px}
+ .side li{flex:1;padding:12px 8px 2px;border-top:1px solid rgba(255,255,255,.25)}
+ .side li b{font-size:1.02rem;font-weight:700}
+ .side li span{font-size:.78rem;line-height:1.35;display:block}
+ .side .foot{display:none}
+ .formcard{padding:30px 22px 32px}
+ .formcard h1{font-size:1.95rem}
+ .bar{padding:10px 14px}
+ .pill{padding:7px 12px;font-size:.8rem}
+ .pill.solid{display:none}
+}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/ocean42.css?v=20261229fix">
@@ -64,9 +98,20 @@ footer a{margin:0 6px}
 </nav></div></header>
 
 <main>
-<div class="card">
-<h1>🔐 Member <span class="g">Login</span></h1>
-<p class="sub">Signal System use karne ke liye login karein.<br>New user? Pehle free Sign Up karein.</p>
+<div class="shell">
+<aside class="side">
+<div class="brand">⭐ STAR <span>TRADING ZONE</span></div>
+<p class="tag">Live charts, ICT/SMC signals aur trading tools — sab ek hi member account se.</p>
+<ul>
+<li><b>Free Account</b><span>Sign up bilkul free hai</span></li>
+<li><b>Email Verified</b><span>Verification ke baad hi account active hota hai</span></li>
+<li><b>Gold · BTC · Forex</b><span>Live chart aur signal tools</span></li>
+</ul>
+<p class="foot">Educational platform hai. Trading mein risk hota hai, profit guaranteed nahi.</p>
+</aside>
+<div class="formcard">
+<h1 id="pageTitle">Member <span class="g">Login</span></h1>
+<p class="sub" id="pageSub">Signal System use karne ke liye login karein. New user hain to pehle free Sign Up karein.</p>
 
 <div class="tabs" role="tablist">
 <button id="tabIn" class="on" type="button">Sign In</button>
@@ -82,7 +127,7 @@ Tab tak <a href="/ict-smc-signals/">Signal System</a> open hai.
 <div id="loggedIn" hidden>
 <div class="msg ok" id="loggedInMsg"></div>
 <button class="btn" id="continueBtn" type="button">Continue →</button>
-<button class="btn" id="logoutBtn" type="button" style="background:#ffffff;color:#142033;border:1px solid var(--line)">Logout</button>
+<button class="btn ghost" id="logoutBtn" type="button">Logout</button>
 </div>
 
 <div id="verifyPanel" hidden>
@@ -96,8 +141,8 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 <b>Verify kiye baghair account active nahi hoga aur Signal page nahi khulega.</b>
 </div>
 <button class="btn" id="verifyDoneBtn" type="button">✅ Maine Verify Kar Liya</button>
-<button class="btn" id="resendBtn" type="button" style="background:#ffffff;color:#142033;border:1px solid var(--line)">📩 Dobara Verification Email Bhejein</button>
-<button class="btn" id="verifyLogoutBtn" type="button" style="background:transparent;color:var(--mut);border:1px solid var(--line)">Logout / Doosra Account</button>
+<button class="btn ghost" id="resendBtn" type="button">📩 Dobara Verification Email Bhejein</button>
+<button class="btn ghost" id="verifyLogoutBtn" type="button">Logout / Doosra Account</button>
 <div class="msg" id="verifyMsg" role="alert"></div>
 </div>
 
@@ -165,7 +210,10 @@ Hum ne aapki email <b id="verifyEmail"></b> par verification email bheji hai.<br
 <p class="note" style="margin-top:14px">Google se login par email verification automatic ho jati hai.</p>
 </div>
 
-<p class="note">Account bilkul free hai. Password safe (encrypted) store hota hai —<br>admin bhi aapka password nahi dekh sakta.</p>
+<p class="switch" id="switchLine">New user hain? <button type="button" id="switchModeBtn">Free Sign Up karein</button></p>
+
+<p class="note">Account bilkul free hai. Password safe (encrypted) store hota hai — admin bhi aapka password nahi dekh sakta.</p>
+</div>
 </div>
 </main>
 
@@ -193,10 +241,18 @@ function setMode(m) {
   $("forgotBtn").hidden = m === "up";
   $("submitBtn").textContent = m === "in" ? "Sign In" : "Create Free Account";
   $("password").autocomplete = m === "in" ? "current-password" : "new-password";
+  $("pageTitle").innerHTML = m === "in" ? 'Member <span class="g">Login</span>' : 'Create <span class="g">Free Account</span>';
+  $("pageSub").textContent = m === "in"
+    ? "Signal System use karne ke liye login karein. New user hain to pehle free Sign Up karein."
+    : "Apni details likh kar free account banayein. Email verification ke baad account active hoga.";
+  $("switchLine").firstChild.textContent = m === "in" ? "New user hain? " : "Pehle se account hai? ";
+  $("switchModeBtn").textContent = m === "in" ? "Free Sign Up karein" : "Sign In karein";
   showMsg("", "");
 }
 $("tabIn").onclick = () => setMode("in");
 $("tabUp").onclick = () => setMode("up");
+$("switchModeBtn").onclick = () => setMode(mode === "in" ? "up" : "in");
+if (new URLSearchParams(location.search).get("mode") === "up" || location.hash === "#signup") setMode("up");
 $("dateOfBirth").max = new Date().toISOString().slice(0, 10);
 
 $("togglePw").onclick = () => {
