@@ -7,7 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230369a1'/%3E%3Cpath d='M22 74 C38 74 40 52 54 46 C66 41 70 34 76 24' fill='none' stroke='%2322d3ee' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M80 12 L84 22 L94 26 L84 30 L80 40 L76 30 L66 26 L76 22 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+
 <title>Star Trading Charts | Live Gold &amp; Forex Charts</title>
 <meta name="description" content="Star Trading Charts by Star Trading Zone: free live trading charts — XAUUSD gold chart, forex charts (EUR/USD, GBP/USD), BTC, oil and indices — plus order flow, volume footprint, delta, liquidity heatmap and an SMC/ICT setup engine. Free account required.">
 <meta name="keywords" content="free trading charts, live gold chart, XAUUSD chart, forex charts, gold price chart, order flow, volume footprint, delta, liquidity heatmap, SMC, ICT, smart money concepts, EURUSD chart, BTC chart, trading charts online">
@@ -402,13 +402,13 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <script>document.documentElement.style.visibility="hidden";</script>
 <script type="module">import { guardPage } from "/assets/auth.js?v=20261229o42"; guardPage();</script>
 <link rel="stylesheet" href="/assets/ocean42.css?v=20261229fix">
-</head>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261230logo"><link rel="icon" href="/favicon.ico?v=20261230logo" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261230logo"><meta property="og:image" content="https://startradingzone.github.io/assets/og-logo.jpg?v=20261230logo"><meta name="twitter:image" content="https://startradingzone.github.io/assets/og-logo.jpg?v=20261230logo"><style>.site-logo{width:34px;height:34px;border-radius:9px;object-fit:cover;vertical-align:middle;margin-right:8px;flex:0 0 auto}.logo{display:inline-flex!important;align-items:center}.starbtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.menuhead .site-logo{width:30px;height:30px}</style></head>
 <body>
 <header>
  <div class="toprow">
   <div class="hwrap" style="padding:0">
     <div class="brand">
-      <svg width="32" height="32" viewBox="0 0 100 100" style="border-radius:8px;flex:0 0 auto;box-shadow:0 2px 10px rgba(15,23,42,.10)" role="img" aria-label="Star Trading Charts logo"><rect width="100" height="100" rx="22" fill="#ffffff"/><path d="M22 74 C38 74 40 52 54 46 C66 41 70 34 76 24" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/><path d="M80 12 L84 22 L94 26 L84 30 L80 40 L76 30 L66 26 L76 22 Z" fill="#22d3ee"/><circle cx="30" cy="70" r="4" fill="#10b981"/></svg>
+      <img class="site-logo" src="/assets/logo-icon.png?v=20261230logo" alt="Star Forex Zone logo">
       <div>
         <div class="logo">STAR <span>TRADING CHARTS</span></div>
         <div class="sub">Live Gold • Forex • Order Flow</div>
@@ -429,7 +429,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 </header>
 <div class="menuoverlay" id="menuOverlay"></div>
 <nav class="menudrawer" id="menuDrawer" aria-label="Star Menu" aria-hidden="true">
-  <div class="menuhead"><b>⭐ Star Menu</b><button class="menuclose" id="menuClose" type="button" aria-label="Close menu">✕</button></div>
+  <div class="menuhead"><b><img class="site-logo" src="/assets/logo-icon.png?v=20261230logo" alt="Star Forex Zone logo">Star Menu</b><button class="menuclose" id="menuClose" type="button" aria-label="Close menu">✕</button></div>
 <div class="menulabel">Trading</div>
 <a class="mlink hot" href="/ict-smc-signals/"><span class="ic">🎯</span><span>ICT/SMC Signals<small data-daily-stat="ict-smc-signals" style="display:block;color:#5b6b80;font-size:11.5px;font-weight:600">Aaj: load…</small></span></a>
 <button class="mlink mgroup" type="button" aria-expanded="false" aria-controls="starMethodPanel"><span class="ic">⭐</span><span>Star Method<small>Gold aur BTC — 2 methods</small></span><span class="chev" aria-hidden="true">▾</span></button>
@@ -526,26 +526,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="toolsbar" id="toolsbar" aria-hidden="true"></div>
         <div id="tvchart"></div>
       </div>
-      <details class="collapse">
-        <summary>⚙️ Chart Settings</summary>
-        <div class="collapsebody">
-          <div class="tvtoolbar" aria-label="Chart toolbar">
-            <div class="watchgroups" id="watchlist" aria-label="Watchlist"></div>
-            <div class="toolgrid">
-              <div class="toolblock">
-                <span class="tool-label">Timeframe</span>
-                <div class="chipscroll" id="timeframes" aria-label="Timeframes"></div>
-              </div>
-              <div class="toolblock">
-                <span class="tool-label">Chart type</span>
-                <div class="chipscroll" id="charttypes" aria-label="Chart types"></div>
-              </div>
-            </div>
-            <div class="symbolstatus" id="symbolStatus" role="status">Now showing: <b>BINANCE:PAXGUSDT</b></div>
-          </div>
-        </div>
-      </details>
-      <p class="hint">🔍 Chart search on hai — Gold, BTC, EUR/USD, GBP/USD ya ETH select karein, oopar wali price bhi usi currency ki aayegi • Drawing tools chart ke left toolbar mein hain • Baqi tools ⭐ Star Menu mein.</p>
+      <p class="hint" id="symbolStatus">🔍 Chart search on hai — Gold, BTC, EUR/USD, GBP/USD ya ETH select karein, oopar wali price bhi usi currency ki aayegi • Drawing tools chart ke left toolbar mein hain • Baqi tools ⭐ Star Menu mein.</p>
     </section>
 </main>
 
@@ -557,7 +538,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="bottominner">
     <a href="#chart-sec"><b>📈</b>Charts</a>
     <div class="starwrap">
-      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein">⭐</button>
+      <button class="starbtn" id="starMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrawer" aria-label="Star Menu kholein"><img src="/assets/logo-icon.png?v=20261230logo" alt="Star Menu"></button>
       <span class="starlabel">Star Menu</span>
     </div>
     <a href="/smc-ict-setup-engine/"><b>🎯</b>Setup</a>
@@ -570,7 +551,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 var tvSymbol=(window.STZ?STZ.get().tv:'BINANCE:PAXGUSDT'),tvInterval='15',tvStyle='1';
 var tvWidget=null;
-   function loadTV(){
+function loadTV(){
   try{
     document.getElementById('tvchart').innerHTML='';
     tvWidget=new TradingView.widget({
@@ -603,7 +584,7 @@ function hookTvSymbolChange(w){
       if(mapped){
         if(mapped!==tvSymbol)setSymbol(mapped);
       }else if(raw.toUpperCase()!==tvSymbol){
-        document.getElementById('symbolStatus').innerHTML='<span class="err">Sirf Gold, BTC, EUR/USD, GBP/USD, ETH select karein — price inhi ki aati hai. Chart wapas '+tvSymbol+' par kar diya.</span>';
+        setSymbolStatus('<span class="err">Sirf Gold, BTC, EUR/USD, GBP/USD, ETH select karein — price inhi ki aati hai. Chart wapas '+tvSymbol+' par kar diya.</span>');
         loadTV();
       }
     }catch(e){}
@@ -619,29 +600,7 @@ function hookTvSymbolChange(w){
     });
   }catch(e){}
 }
-function chipGroup(elId,items,onPick,initial){
-  var box=document.getElementById(elId);
-  items.forEach(function(item,idx){
-    var b=document.createElement('button');
-    b.type='button';b.textContent=item[0];
-    b.setAttribute('aria-pressed',idx===initial?'true':'false');
-    if(idx===initial)b.className='active';
-    b.addEventListener('click',function(){
-      Array.prototype.forEach.call(box.children,function(x){
-        x.classList.remove('active');
-        x.setAttribute('aria-pressed','false');
-      });
-      b.classList.add('active');
-      b.setAttribute('aria-pressed','true');
-      onPick(item[1]);
-    });
-    box.appendChild(b);
-  });
-}
-var WATCHLIST=[
-  ['Site Symbols — price inhi ki aati hai',[['Gold','BINANCE:PAXGUSDT'],['BTC','BINANCE:BTCUSDT'],
-    ['EUR/USD','BINANCE:EURUSDT'],['GBP/USD','BINANCE:GBPUSDT'],['ETH','BINANCE:ETHUSDT']]]
-];
+function setSymbolStatus(html){var el=document.getElementById('symbolStatus');if(el)el.innerHTML=html;}
 function updateSymbolUI(){
   document.getElementById('chartSymbolTitle').textContent=tvSymbol;
   var feedNote='';
@@ -649,12 +608,7 @@ function updateSymbolUI(){
     feedNote=(tvSymbol===cur.tv)
       ? ' — price aur chart ek hi feed par hain (Binance '+cur.feed+').'
       : ' — note: oopar wali price '+cur.label+' (Binance '+cur.feed+') ki hai, chart alag symbol par hai.';}
-  document.getElementById('symbolStatus').innerHTML='Now showing: <b>'+tvSymbol+'</b>'+feedNote;
-  Array.prototype.forEach.call(document.querySelectorAll('#watchlist button[data-symbol]'),function(b){
-    var on=b.getAttribute('data-symbol')===tvSymbol;
-    b.classList.toggle('active',on);
-    b.setAttribute('aria-pressed',on?'true':'false');
-  });
+  setSymbolStatus('Now showing: <b>'+tvSymbol+'</b>'+feedNote);
 }
 function setSymbol(sym){
   tvSymbol=sym;
@@ -671,33 +625,6 @@ function setSymbol(sym){
   }
 }
 window.__setTvSymbol=function(sym){ if(sym!==tvSymbol){tvSymbol=sym;document.getElementById('symbolInput').value=sym;updateSymbolUI();loadTV();} };
-(function buildWatchlist(){
-  var box=document.getElementById('watchlist');
-  WATCHLIST.forEach(function(group){
-    var wrap=document.createElement('div');
-    wrap.className='watchgroup';
-    var label=document.createElement('span');
-    label.className='tool-label';
-    label.textContent=group[0];
-    wrap.appendChild(label);
-    var row=document.createElement('div');
-    row.className='chipscroll';
-    row.setAttribute('aria-label',group[0]);
-    group[1].forEach(function(item){
-      var b=document.createElement('button');
-      b.type='button';
-      b.textContent=item[0];
-      b.title=item[1];
-      b.setAttribute('data-symbol',item[1]);
-      b.setAttribute('aria-pressed',item[1]===tvSymbol?'true':'false');
-      if(item[1]===tvSymbol)b.className='active';
-      b.addEventListener('click',function(){setSymbol(item[1]);});
-      row.appendChild(b);
-    });
-    wrap.appendChild(row);
-    box.appendChild(wrap);
-  });
-})();
 function normalizeSymbol(raw){
   var s=String(raw||'').trim().toUpperCase().replace(/[\s\/]+/g,'');
   if(s.indexOf(':')>-1)s=s.split(':').pop(); /* OANDA:XAUUSD / BINANCE:BTCUSDT -> sirf ticker */
@@ -719,17 +646,11 @@ document.getElementById('symbolSearch').addEventListener('submit',function(e){
   e.preventDefault();
   var sym=normalizeSymbol(document.getElementById('symbolInput').value);
   if(!sym){
-    document.getElementById('symbolStatus').innerHTML='<span class="err">Sirf ye select karein: Gold, BTC, EUR/USD, GBP/USD, ETH — price inhi ki aati hai.</span>';
+    setSymbolStatus('<span class="err">Sirf ye select karein: Gold, BTC, EUR/USD, GBP/USD, ETH — price inhi ki aati hai.</span>');
     return;
   }
   setSymbol(sym);
 });
-chipGroup('timeframes',
-  [['1m','1'],['5m','5'],['15m','15'],['30m','30'],['1H','60'],['4H','240'],['1D','D'],['1W','W']],
-  function(i){tvInterval=i;loadTV();},2);
-chipGroup('charttypes',
-  [['Candles','1'],['Bars','0'],['Line','2'],['Area','3'],['Heikin Ashi','8']],
-  function(s){tvStyle=s;loadTV();},0);
 updateSymbolUI();
 ['✏️','📏','↗️','⬜','🔤','🧲','🔍'].forEach(function(t){
   var b=document.createElement('button');
