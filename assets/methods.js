@@ -135,7 +135,7 @@ function updateMenu(){
 /* ---- method page ---- */
 function draw(K,X,levels,markers,extra){
  var cv=document.getElementById('chart');if(!cv)return;
- var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=520;
+ var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=parseInt(cv.dataset.stzH,10)||520; /* adjustable height */
  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';
  var g=cv.getContext('2d');g.scale(dpr,dpr);
  var data=K.slice(-90),off=K.length-data.length;
